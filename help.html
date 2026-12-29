@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>Упатство · Дневен ритам 2028</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="styles/theme.css" />
+  <style>
+    .help-lead {
+      margin: 0 0 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--contact-bg);
+      border: 1.5px solid var(--contact-border);
+      color: var(--text-body);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .help-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 10px;
+    }
+
+    .cyl-card {
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-soft);
+      border-left: 4px solid var(--day-accent);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cyl-card--day     { border-left-color: var(--day-accent); }
+    .cyl-card--food    { border-left-color: var(--green-accent); }
+    .cyl-card--workout { border-left-color: var(--purple-accent); }
+    .cyl-card--rest    { border-left-color: var(--rest-accent); }
+
+    .cyl-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--title-ink);
+    }
+
+    .cyl-desc {
+      margin: 0;
+      font-size: 13.3px;
+      font-weight: 600;
+      color: var(--text-body);
+      line-height: 1.42;
+    }
+
+    .help-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .help-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-soft);
+      font-size: 13.6px;
+      font-weight: 600;
+      color: var(--text-body);
+      line-height: 1.4;
+    }
+
+    .help-item strong {
+      color: var(--text-dark);
+      font-weight: 800;
+    }
+
+    .help-ico {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px 9px;
+    }
+
+    .legend-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: 9px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-soft);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-dark);
+      min-width: 0;
+    }
+
+    .legend-chip span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .help-note {
+      margin-top: 10px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      background: var(--tips-bg);
+      border: 1.5px solid var(--tips-border);
+      color: var(--tips-darker);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .help-grid-4 { grid-template-columns: 1fr; }
+      .legend-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 440px) {
+      .legend-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .section-card { break-inside: avoid; margin-top: 8px; }
+      .help-grid-4 { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+      .legend-grid { grid-template-columns: repeat(3, 1fr); gap: 5px; }
+      .cyl-card, .help-item, .legend-chip, .help-lead, .help-note {
+        padding: 5px 8px;
+        border-color: #94a3b8 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <main class="doc-box mode-info">
+      <div class="sticky-top-bar">
+        <header class="box-header">
+          <div class="header-left">
+            <a href="index.html" class="icon-btn" id="backBtn" aria-label="Назад">
+              <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <h1 class="box-title" id="pageTitle">УПАТСТВО</h1>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="header-btn ctx-btn--blue" id="langToggleBtn" aria-label="Јазик">
+              <i class="fa-solid fa-globe"></i>
+              <span id="langToggleLabel">MK</span>
+            </button>
+            <button type="button" class="icon-btn" id="printBtn" aria-label="Печати">
+              <i class="fa-solid fa-print"></i>
+            </button>
+          </div>
+        </header>
+        <div class="box-progress-track">
+          <div class="box-progress-fill" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <div class="box-body" id="helpContent"></div>
+    </main>
+  </div>
+
+  <script src="data/config.js"></script>
+  <script src="lang/mk.js"></script>
+  <script src="lang/en.js"></script>
+  <script src="core/i18n.js"></script>
+  <script src="core/store.js"></script>
+  <script src="core/audio.js"></script>
+  <script src="core/helpers.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var STORE = window.DR_STORE;
+      var AUDIO = window.DR_AUDIO;
+      var HELPERS = window.DR_HELPERS;
+
+      var CONTENT = {
+        mk: {
+          pageTitle: "УПАТСТВО",
+          backAria: "Назад кон почетната",
+          printAria: "Печати упатство",
+          lead: "Дневен ритам · 2028 работи 100% офлајн и без броење калории. Избери час на будење, исхрана и следи ги 4-те едноставни цилиндри во текот на денот.",
+          s1Title: "1. ЧЕТИРИ ЦИЛИНДРИ (ГЛАВЕН ЕКРАН)",
+          cylinders: [
+            {
+              cls: "cyl-card--day", ico: "fa-sun", icCls: "ic-sky",
+              title: "Ден (Цијан)",
+              desc: "Дневен преглед на 16h ритамот: Вода и чај (8 чаши × 250 ml), Суплементи/апчиња, Дневни ритуали и 10-секунден Дневен биланс (тежина, енергија, болка)."
+            },
+            {
+              cls: "cyl-card--food", ico: "fa-utensils", icCls: "ic-green",
+              title: "Храна (Зелена)",
+              desc: "7-дневен календар (3 дена назад · Денес · 3 дена напред) со Појадок, Ручек и Вечера, Неделна цел и директен пристап до Маркет и Рецепти."
+            },
+            {
+              cls: "cyl-card--workout", ico: "fa-person-running", icCls: "ic-purple",
+              title: "Вежби (Пурпурна)",
+              desc: "Дневен план за активно движење (Старт дома + Тренинг), брз прекинувач Надвор ↔ Внатре и влез во сите 74 вежби и МОЈ ФОКУС."
+            },
+            {
+              cls: "cyl-card--rest", ico: "fa-moon", icCls: "ic-rest",
+              title: "Одмор (Индиго)",
+              desc: "Автоматска пресметка за 8h сон (последно кафе, без екран, време за легнување), водено дишење 4-7-8 / 4-4-4-4, офлајн шум за сон и 9 релакс/терапија рутини."
+            }
+          ],
+          s2Title: "2. 16-ЧАСОВНА ЛЕНТА И БУДЕЊЕ",
+          timelineItems: [
+            { ico: "fa-clock", icCls: "ic-sky", html: "<strong>Будење (04:00–12:00):</strong> Избери кога стануваш и целиот ден (оброци, вода, тренинг, последно кафе и сон) автоматски се приспособува." },
+            { ico: "fa-circle-dot", icCls: "ic-ocean", html: "<strong>Чиста скала:</strong> Празните часови се прикажуваат како бројки, а само моментално активната или следната икона добива контрастен круг." },
+            { ico: "fa-sliders", icCls: "ic-purple", html: "<strong>3 шаблони:</strong> Во Поставки избери <em>16:8 Стандард</em>, <em>Класичен (Канцеларија)</em> или <em>Ран тренинг (PRO)</em>." }
+          ],
+          s3Title: "3. МАРКЕТ, РЕЦЕПТИ И ВЕЖБИ",
+          pagesItems: [
+            { ico: "fa-cart-shopping", icCls: "ic-red", html: "<strong>Маркет (177 артикли · 12 оддели):</strong> Допри артикл за <em>Купи ↔ Има</em>, избери количина (<code>1/4</code>, <code>1/2</code>, <code>1</code>, <code>2</code>, <code>P</code>), вклучи <em>Диета</em> филтер и прати го списокот на Viber или Сподели." },
+            { ico: "fa-utensils", icCls: "ic-green", html: "<strong>Рецепти (36 рецепти):</strong> Филтрирај по оброк или активна диета, зголеми порции (1–6), додај состојки директно во Маркет и вклучи кујнска штоперица за секој чекор." },
+            { ico: "fa-dumbbell", icCls: "ic-purple", html: "<strong>Вежби (30 рутини · 74 вежби):</strong> Филтер <em>Нега</em> за физио-безбедни рутини, приказ <em>Листа ↔ Опис</em>, YouTube видео за форма и тајмер со 5s подготовка и пропорционална батерија за пауза." },
+            { ico: "fa-bullseye", icCls: "ic-focus", html: "<strong>МОЈ ФОКУС:</strong> Состави сопствена мини-рутина од 6-те фокус-групи (до 5 вежби на Бесплатна, неограничено на PRO) и стартувај ја со 1 клик." }
+          ],
+          s4Title: "4. ПОСТАВКИ, ДИЕТИ, ЈАЗИК И PRO",
+          settingsItems: [
+            { ico: "fa-bowl-food", icCls: "ic-green", html: "<strong>4 трајни диети:</strong> <em>Балансирана</em> (месо, риба, јајца, млечни), <em>Медитеранска</em> (риба, јајца, посно), <em>Посна</em> (100% растителна) и <em>Слабеење</em> (полесни вечери без скроб)." },
+            { ico: "fa-shield-halved", icCls: "ic-crimson", html: "<strong>5 алерген-филтри (PRO):</strong> Без глутен, лактоза, риба, јајца или јатки — сомнителните ставки добиваат јасна црвена ознака." },
+            { ico: "fa-globe", icCls: "ic-sky", html: "<strong>Јазик (офлајн „титл“ фајлови):</strong> Инстант промена помеѓу Македонски, English и секој нов јазик додаден во папката <code>lang/</code>." },
+            { ico: "fa-volume-high", icCls: "ic-amber", html: "<strong>Звук и Известувања:</strong> 3 звучни режими (<em>Продорен · Нормален · Исклучен</em>) и 3 траења на инфо-лентата (<em>Краткотрајни · Долготрајни · Интерактивни</em>)." },
+            { ico: "fa-floppy-disk", icCls: "ic-ocean", html: "<strong>Бекап и Ресет:</strong> Сите податоци се чуваат локално на твојот уред. Користи <em>Зачувај / Отвори</em> за JSON бекап (чита и стари V3 фајлови)." },
+            { ico: "fa-crown", icCls: "ic-pro", html: "<strong>PRO режим:</strong> Отклучува сите 4 диети, алергени, <code>+ Ново</code> / <code>✏️ Уреди</code> / <code>↻ Замени</code>, неограничен МОЈ ФОКУС и офлајн шум за сон." }
+          ],
+          s5Title: "5. БРЗА ЛЕГЕНДА НА КОПЧИЊА",
+          legend: [
+            { ico: "fa-cart-shopping", icCls: "ic-red",    label: "Маркет / Купи" },
+            { ico: "fa-leaf",          icCls: "ic-green",  label: "Диета филтер" },
+            { ico: "fa-spa",           icCls: "ic-physio", label: "Нега / Релакс" },
+            { ico: "fa-stopwatch",     icCls: "ic-purple", label: "Тајмер / Сесија" },
+            { ico: "fa-lightbulb",     icCls: "ic-amber",  label: "Практични совети" },
+            { ico: "fa-gear",          icCls: "ic-sky",    label: "Поставки и Бекап" }
+          ],
+          note: "Оваа апликација е организатор на дневни навики и не претставува медицински совет. При болка или здравствена состојба, консултирај лекар или физиотерапевт.",
+          footVersion: "Дневен ритам · 2028 (V4)",
+          footPrivacy: "Приватност",
+          footPrint: "Печати"
+        },
+
+        en: {
+          pageTitle: "GUIDE",
+          backAria: "Back to home",
+          printAria: "Print guide",
+          lead: "Daily Rhythm · 2028 works 100% offline with zero calorie obsession. Pick your wake time, choose a diet, and follow the 4 simple daily cylinders.",
+          s1Title: "1. FOUR CYLINDERS (MAIN DASHBOARD)",
+          cylinders: [
+            {
+              cls: "cyl-card--day", ico: "fa-sun", icCls: "ic-sky",
+              title: "Day (Cyan)",
+              desc: "Daily view of your 16h rhythm: Water & Tea (8 cups × 250 ml), Supplements, Daily Rituals, and a 10-second Daily Check-In (weight, energy, pain)."
+            },
+            {
+              cls: "cyl-card--food", ico: "fa-utensils", icCls: "ic-green",
+              title: "Food (Green)",
+              desc: "7-day rolling calendar (3 days back · Today · 3 days ahead) with Breakfast, Lunch & Dinner, Weekly Goal, and quick links to Market & Recipes."
+            },
+            {
+              cls: "cyl-card--workout", ico: "fa-person-running", icCls: "ic-purple",
+              title: "Workouts (Purple)",
+              desc: "Daily active movement plan (Home Start + Training), quick Outdoor ↔ Indoor switch, and access to all 74 exercises & MY FOCUS."
+            },
+            {
+              cls: "cyl-card--rest", ico: "fa-moon", icCls: "ic-rest",
+              title: "Rest (Indigo)",
+              desc: "Auto-calculated 8h sleep schedule (last coffee, screen-free time, bedtime), guided 4-7-8 / 4-4-4-4 breathing, offline sleep noise, and 9 relax/care routines."
+            }
+          ],
+          s2Title: "2. 16-HOUR TIMELINE & WAKE TIME",
+          timelineItems: [
+            { ico: "fa-clock", icCls: "ic-sky", html: "<strong>Wake (04:00–12:00):</strong> Choose when you wake up and your entire day (meals, water, workout, last coffee & sleep) shifts automatically." },
+            { ico: "fa-circle-dot", icCls: "ic-ocean", html: "<strong>Clean Scale:</strong> Open hours display as clean numbers, while only the currently active or next event gets a high-contrast circle." },
+            { ico: "fa-sliders", icCls: "ic-purple", html: "<strong>3 Presets:</strong> Switch in Settings between <em>16:8 Standard</em>, <em>Classic (Office)</em>, and <em>Early Workout (PRO)</em>." }
+          ],
+          s3Title: "3. MARKET, RECIPES & WORKOUTS",
+          pagesItems: [
+            { ico: "fa-cart-shopping", icCls: "ic-red", html: "<strong>Market (177 items · 12 aisles):</strong> Tap any item to toggle <em>Buy ↔ Home</em>, adjust quantity (<code>1/4</code>, <code>1/2</code>, <code>1</code>, <code>2</code>, <code>P</code>), filter by <em>Diet</em>, and share via Viber or Share." },
+            { ico: "fa-utensils", icCls: "ic-green", html: "<strong>Recipes (36 recipes):</strong> Filter by meal or active diet, scale servings (1–6), send missing ingredients to Market, and run step-by-step kitchen timers." },
+            { ico: "fa-dumbbell", icCls: "ic-purple", html: "<strong>Workouts (30 routines · 74 exercises):</strong> <em>Care</em> filter for physio-friendly routines, <em>List ↔ Details</em> view, YouTube form links, and session timer with 5s prep & battery rest bar." },
+            { ico: "fa-bullseye", icCls: "ic-focus", html: "<strong>MY FOCUS:</strong> Build your custom mini-routine from 6 focus groups (up to 5 exercises on Free, unlimited on PRO) and start with 1 tap." }
+          ],
+          s4Title: "4. SETTINGS, DIETS, LANGUAGE & PRO",
+          settingsItems: [
+            { ico: "fa-bowl-food", icCls: "ic-green", html: "<strong>4 Permanent Diets:</strong> <em>Balanced</em> (meat, fish, eggs, dairy), <em>Mediterranean</em> (fish, eggs, plant), <em>Plant-Based</em> (100% vegan), and <em>Weight Loss</em> (lighter, starch-free dinners)." },
+            { ico: "fa-shield-halved", icCls: "ic-crimson", html: "<strong>5 Allergen Filters (PRO):</strong> Gluten, lactose, fish, eggs, or nuts — flagged items show a clear red warning badge." },
+            { ico: "fa-globe", icCls: "ic-sky", html: "<strong>Language (offline subtitle packs):</strong> Instant switch between Macedonian, English, and any new pack dropped into <code>lang/</code>." },
+            { ico: "fa-volume-high", icCls: "ic-amber", html: "<strong>Sound & Notifications:</strong> 3 sound profiles (<em>Loud · Normal · Muted</em>) and 3 toast durations (<em>Short · Long · Interactive</em>)." },
+            { ico: "fa-floppy-disk", icCls: "ic-ocean", html: "<strong>Backup & Reset:</strong> Everything stays locally on your device. Use <em>Export / Import</em> for JSON backups (also imports legacy V3 files)." },
+            { ico: "fa-crown", icCls: "ic-pro", html: "<strong>PRO Plan:</strong> Unlocks all 4 diets, allergens, <code>+ New</code> / <code>✏️ Edit</code> / <code>↻ Swap</code>, unlimited MY FOCUS, and offline sleep noise." }
+          ],
+          s5Title: "5. QUICK ICON LEGEND",
+          legend: [
+            { ico: "fa-cart-shopping", icCls: "ic-red",    label: "Market / Buy" },
+            { ico: "fa-leaf",          icCls: "ic-green",  label: "Diet filter" },
+            { ico: "fa-spa",           icCls: "ic-physio", label: "Care / Relax" },
+            { ico: "fa-stopwatch",     icCls: "ic-purple", label: "Timer / Session" },
+            { ico: "fa-lightbulb",     icCls: "ic-amber",  label: "Practical tips" },
+            { ico: "fa-gear",          icCls: "ic-sky",    label: "Settings & Backup" }
+          ],
+          note: "This app is a personal routine organizer and does not provide medical advice. For pain or health conditions, consult a doctor or physical therapist.",
+          footVersion: "Daily Rhythm · 2028 (V4)",
+          footPrivacy: "Privacy",
+          footPrint: "Print"
+        }
+      };
+
+      var activeLang = (STORE && STORE.getLang && STORE.getLang() === "en") ? "en" : "mk";
+
+      function buildListHtml(items) {
+        return '<ul class="help-list">' + items.map(function (it) {
+          return '<li class="help-item">' +
+            '<span class="help-ico ' + it.icCls + '"><i class="fa-solid ' + it.ico + '"></i></span>' +
+            '<span>' + it.html + '</span>' +
+          '</li>';
+        }).join("") + '</ul>';
+      }
+
+      function render() {
+        var c = CONTENT[activeLang] || CONTENT.mk;
+        document.documentElement.lang = activeLang;
+        document.title = c.pageTitle + " · " + (activeLang === "en" ? "Daily Rhythm 2028" : "Дневен ритам 2028");
+        document.getElementById("pageTitle").textContent = c.pageTitle;
+        document.getElementById("backBtn").setAttribute("aria-label", c.backAria);
+        document.getElementById("printBtn").setAttribute("aria-label", c.printAria);
+        document.getElementById("langToggleLabel").textContent = activeLang.toUpperCase();
+
+        var cylHtml = '<div class="help-grid-4">' + c.cylinders.map(function (cy) {
+          return '<div class="cyl-card ' + cy.cls + '">' +
+            '<div class="cyl-head">' +
+              '<span class="help-ico ' + cy.icCls + '"><i class="fa-solid ' + cy.ico + '"></i></span>' +
+              '<span>' + cy.title + '</span>' +
+            '</div>' +
+            '<p class="cyl-desc">' + cy.desc + '</p>' +
+          '</div>';
+        }).join("") + '</div>';
+
+        var legendHtml = '<div class="legend-grid">' + c.legend.map(function (lg) {
+          return '<div class="legend-chip">' +
+            '<span class="help-ico ' + lg.icCls + '"><i class="fa-solid ' + lg.ico + '"></i></span>' +
+            '<span>' + lg.label + '</span>' +
+          '</div>';
+        }).join("") + '</div>';
+
+        document.getElementById("helpContent").innerHTML =
+          '<p class="help-lead">' + c.lead + '</p>' +
+
+          '<section class="section-card" style="margin-top:0;">' +
+            '<div class="section-head"><div class="section-head-left">' +
+              '<span class="section-ico ic-sky"><i class="fa-solid fa-layer-group"></i></span>' +
+              '<span class="section-title">' + c.s1Title + '</span>' +
+            '</div></div>' +
+            '<div class="section-body">' + cylHtml + '</div>' +
+          '</section>' +
+
+          '<section class="section-card">' +
+            '<div class="section-head"><div class="section-head-left">' +
+              '<span class="section-ico ic-ocean"><i class="fa-solid fa-clock"></i></span>' +
+              '<span class="section-title">' + c.s2Title + '</span>' +
+            '</div></div>' +
+            '<div class="section-body">' + buildListHtml(c.timelineItems) + '</div>' +
+          '</section>' +
+
+          '<section class="section-card">' +
+            '<div class="section-head"><div class="section-head-left">' +
+              '<span class="section-ico ic-green"><i class="fa-solid fa-compass"></i></span>' +
+              '<span class="section-title">' + c.s3Title + '</span>' +
+            '</div></div>' +
+            '<div class="section-body">' + buildListHtml(c.pagesItems) + '</div>' +
+          '</section>' +
+
+          '<section class="section-card">' +
+            '<div class="section-head"><div class="section-head-left">' +
+              '<span class="section-ico ic-amber"><i class="fa-solid fa-gear"></i></span>' +
+              '<span class="section-title">' + c.s4Title + '</span>' +
+            '</div></div>' +
+            '<div class="section-body">' + buildListHtml(c.settingsItems) + '</div>' +
+          '</section>' +
+
+          '<section class="section-card">' +
+            '<div class="section-head"><div class="section-head-left">' +
+              '<span class="section-ico ic-purple"><i class="fa-solid fa-icons"></i></span>' +
+              '<span class="section-title">' + c.s5Title + '</span>' +
+            '</div></div>' +
+            '<div class="section-body">' + legendHtml + '</div>' +
+          '</section>' +
+
+          '<div class="help-note">' +
+            '<i class="fa-solid fa-circle-info"></i>' +
+            '<span>' + c.note + '</span>' +
+          '</div>' +
+
+          '<footer class="list-foot-bar">' +
+            '<span class="list-foot-info">' + c.footVersion + '</span>' +
+            '<div style="display:flex;gap:6px;flex-shrink:0;">' +
+              '<a href="privacy.html" class="foot-btn foot-btn--contact"><i class="fa-solid fa-shield-halved"></i><span>' + c.footPrivacy + '</span></a>' +
+              '<button type="button" class="foot-btn" id="footPrintBtn"><i class="fa-solid fa-print"></i><span>' + c.footPrint + '</span></button>' +
+            '</div>' +
+          '</footer>';
+
+        var fp = document.getElementById("footPrintBtn");
+        if (fp) fp.addEventListener("click", function () { window.print(); });
+      }
+
+      document.getElementById("langToggleBtn").addEventListener("click", function () {
+        activeLang = activeLang === "mk" ? "en" : "mk";
+        if (AUDIO && AUDIO.playEventSound) AUDIO.playEventSound("tab", { active: true });
+        render();
+      });
+
+      document.getElementById("printBtn").addEventListener("click", function () {
+        window.print();
+      });
+
+      if (HELPERS && HELPERS.registerOfflineSW) HELPERS.registerOfflineSW();
+      render();
+    })();
+  </script>
+</body>
+</html>
