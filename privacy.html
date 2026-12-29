@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Дневен ритам">
+  <title>Приватност · Дневен ритам 2028</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20fill%3D%22%232563eb%22%20d%3D%22M32%206L10%2015v16c0%2013.8%209.4%2026.7%2022%2030%2012.6-3.3%2022-16.2%2022-30V15L32%206z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%224.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M22%2033l7%207%2014-15%22%2F%3E%3C%2Fsvg%3E">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles/theme.css">
+
+  <style>
+    /* =========================================================================
+       СПЕЦИФИЧНИ СТИЛОВИ ЗА ПРИВАТНОСТ И НАПОМЕНА (privacy.html · 2028 / V4)
+       ========================================================================= */
+    .header-left .icon-btn:hover { background: var(--contact-bg); border-color: #60a5fa; }
+    .header-btn--print i { color: var(--contact-dark); }
+    .header-btn--print:hover { background: var(--contact-bg); border-color: #60a5fa; }
+
+    .title-sub {
+      font-size: clamp(13px, 1.4vw, 14.5px);
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .intro-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--contact-bg);
+      border: 1.5px solid var(--contact-border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-body);
+    }
+    .intro-strip i { color: var(--contact-color); font-size: 17px; flex-shrink: 0; }
+
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 820px) { .policy-grid { grid-template-columns: 1fr; gap: 10px; } }
+
+    .policy-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-soft);
+      border-left: 4px solid var(--contact-color);
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .policy-card--warn { border-left-color: var(--tips-dark); }
+    .policy-card--green { border-left-color: var(--green-accent); }
+    .policy-card--red { border-left-color: var(--buy-accent); }
+
+    .policy-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 12px;
+      background: var(--bg-subtle);
+      border-bottom: 1.5px solid var(--border-soft);
+    }
+    .policy-ico {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14.5px;
+      flex-shrink: 0;
+    }
+    .policy-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      color: var(--title-ink);
+    }
+
+    .policy-body {
+      padding: 10px 12px 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-body);
+      line-height: 1.52;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .policy-body p { margin: 0; }
+    .policy-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .policy-list strong { color: var(--text-dark); }
+
+    @media (max-width: 560px) {
+      .title-sub { display: none; }
+      .intro-strip { font-size: 13.5px; padding: 9px 10px; }
+      .policy-body { font-size: 13.8px; padding: 9px 10px 11px; }
+    }
+
+    @media print {
+      .policy-grid { grid-template-columns: 1fr !important; }
+      .policy-card, .intro-strip { break-inside: avoid; background: #ffffff !important; border-color: #64748b !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-wrap">
+    <section class="doc-box mode-info" aria-label="Политика за приватност и здравствена напомена">
+      <div class="sticky-top-bar">
+        <header class="box-header">
+          <div class="header-left">
+            <a href="index.html" class="icon-btn" aria-label="Назад" title="Назад">
+              <i class="fa-solid fa-play fa-flip-horizontal" aria-hidden="true"></i>
+            </a>
+            <h1 class="box-title">ПРИВАТНОСТ</h1>
+            <span class="title-sub">· Дневен ритам 2028</span>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="header-btn header-btn--print" onclick="window.print()" aria-label="Печати">
+              <i class="fa-solid fa-print" aria-hidden="true"></i>
+              <span>Печати</span>
+            </button>
+          </div>
+        </header>
+        <div class="box-progress-track" aria-hidden="true">
+          <div class="box-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="box-body">
+        <div class="intro-strip">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+          <span><strong>Твоите податоци остануваат кај тебе.</strong> Во основниот офлајн режим „Дневен ритам“ не собира, не продава и не следи лични информации, без колачиња за реклами.</span>
+        </div>
+
+        <div class="policy-grid">
+          <!-- 1. ЛОКАЛНО ЧУВАЊЕ -->
+          <article class="policy-card policy-card--green">
+            <div class="policy-head">
+              <span class="policy-ico ic-green" aria-hidden="true"><i class="fa-solid fa-mobile-screen"></i></span>
+              <h2 class="policy-title">1. Локално чување на податоци</h2>
+            </div>
+            <div class="policy-body">
+              <p>Сите твои избори — список за купување, количини, избрана исхрана, алергени, „Мој фокус“, вода, суплементи, ритуали, дневен биланс и поставки — се чуваат исклучиво во локалната меморија на твојот уред (<code>localStorage</code>).</p>
+              <ul class="policy-list">
+                <li><strong>JSON Бекап:</strong> Можеш во секое време да ги извезеш или вратиш своите податоци преку <em>Поставки → Бекап</em>.</li>
+                <li><strong>Бришење:</strong> Со <em>Поставки → Ресетирање</em> трајно се бришат сите локално зачувани податоци од уредот.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- 2. НАДВОРЕШНИ ЛИНКОВИ И КОМУНИКАЦИЈА -->
+          <article class="policy-card">
+            <div class="policy-head">
+              <span class="policy-ico ic-ocean" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+              <h2 class="policy-title">2. Контакт и надворешни сервиси</h2>
+            </div>
+            <div class="policy-body">
+              <ul class="policy-list">
+                <li><strong>Контакт пораки:</strong> Доколку испратиш порака преку прозорецот <em>Контакт</em>, името и текстот се користат исклучиво за одговор на твоето прашање и не се делат со трети страни.</li>
+                <li><strong>Споделување и видео:</strong> Копчињата <em>Прати</em> (Viber / системско споделување) и <em>Видео</em> (YouTube) отвораат надворешни апликации со сопствени политики за приватност.</li>
+                <li><strong>Икони и цени:</strong> При прво онлајн отворање се вчитуваат икони (Font Awesome CDN) и, доколку е вклучено, референтни цени за Маркет, кои потоа се кешираат локално за офлајн работа.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- 3. ИДНИ PRO / CLOUD ФУНКЦИИ -->
+          <article class="policy-card policy-card--warn">
+            <div class="policy-head">
+              <span class="policy-ico ic-amber" aria-hidden="true"><i class="fa-solid fa-cloud"></i></span>
+              <h2 class="policy-title">3. Облак синхронизација (PRO)</h2>
+            </div>
+            <div class="policy-body">
+              <p>Кога доброволно ќе вклучиш најава и синхронизација во облак (PRO / Семејна корпа), се чуваат само твојата е-маил адреса за најава, активниот статус на планот и твојот синхронизиран дневен профил.</p>
+              <p>Секој корисник има право во секое време да побара или самостојно да изврши <strong>трајно бришење на профилот и сите податоци во облак</strong>.</p>
+            </div>
+          </article>
+
+          <!-- 4. ЗДРАВСТВЕНА НАПОМЕНА (DISCLAIMER) -->
+          <article class="policy-card policy-card--red">
+            <div class="policy-head">
+              <span class="policy-ico ic-red" aria-hidden="true"><i class="fa-solid fa-heart-pulse"></i></span>
+              <h2 class="policy-title">4. Здравствена напомена</h2>
+            </div>
+            <div class="policy-body">
+              <p><strong>„Дневен ритам“ е информативен и организациски водич за здрави навики</strong> — не претставува медицински совет, дијагноза, нутриционистички третман или физиотерапија.</p>
+              <p>Пред значајна промена на исхраната, земање суплементи или изведување вежби при болка, повреда или хронична состојба, задолжително консултирај се со лекар или стручно лице.</p>
+            </div>
+          </article>
+        </div>
+
+        <footer class="list-foot-bar">
+          <span class="list-foot-info">Дневен ритам · Верзија 2028 · Последно ажурирање: 2026</span>
+          <a href="help.html" class="foot-btn foot-btn--contact">
+            <i class="fa-solid fa-circle-question" aria-hidden="true"></i>
+            <span>Упатство</span>
+          </a>
+        </footer>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,1376 @@
+/* =========================================================================
+styles/theme.css — ЗАЕДНИЧКИ ДИЗАЈН-СИСТЕМ (Дневен ритам · 2028 / V4)
+• 1 централен фајл за сите страници: index, market, recipes, exercises, help, privacy
+• Варијанта 3: 5px L-акцент (горе + лево) · 4 цилиндар-бои + Маркет црвена
+• Ink (#373737) текст на неактивни копчиња + обоени икони · WCAG AA контраст
+• Унифицирана штоперица без текст · Top Sheet модали · 1-редна Варијанта А инфо-лента
+• 360px мобилна безбедност + чисто A4 печатење
+========================================================================= */
+
+:root {
+/* Основни површини и рамки */
+--bg-page: #f8fafc;
+--bg-card: #ffffff;
+--bg-subtle: #f8fafc;
+--bg-hover: #f1f5f9;
+--border: #d5dde6;
+--border-soft: #e2e8f0;
+
+/* Типографија и Ink копчиња */
+--title-ink: #373737;
+--btn-bg: #ffffff;
+--btn-border: #d4d4d4;
+--text-dark: #0f172a;
+--text-body: #1e293b;
+--text-muted: #64748b;
+--text-light: #64748b;
+
+/* Цилиндар 1: ДЕН (Цијан) */
+--day-accent: #0284c7;
+--day-progress: #0ea5e9;
+--day-track: #e0f2fe;
+--day-soft: #f0f9ff;
+--day-border: #bae6fd;
+--day-text: #0369a1;
+
+/* Цилиндар 2: ХРАНА (Зелена) */
+--green-accent: #15803d;
+--green-progress: #16a34a;
+--green-track: #dcfce7;
+--green-soft: #f0fdf4;
+--green-header-bg: #f0fdf4;
+--green-border: #bbf7d0;
+--green-text: #166534;
+
+/* Цилиндар 3: ВЕЖБИ (Пурпурна) */
+--purple-accent: #7e22ce;
+--purple-progress: #9333ea;
+--purple-track: #f3e8ff;
+--purple-soft: #faf5ff;
+--purple-header-bg: #faf5ff;
+--purple-bg-hover: #f3e8ff;
+--purple-border: #e9d5ff;
+--purple-text: #6b21a8;
+
+/* Цилиндар 4: ОДМОР (Темно тегет / Индиго) */
+--rest-accent: #1e3a8a;
+--rest-progress: #3b82f6;
+--rest-track: #dbeafe;
+--rest-soft: #eff6ff;
+--rest-border: #bfdbfe;
+--rest-text: #1e3a8a;
+
+/* Црвен акцент: Маркет, Купи, Нега и 2-клик потврди */
+--buy-accent: #dc2626;
+--buy-accent-dark: #b91c1c;
+--buy-bg: #fef2f2;
+--buy-bg-hover: #fee2e2;
+--buy-border: #fca5a5;
+
+/* Син акцент: Има дома / Контакт / Инфо */
+--have-accent: #2563eb;
+--have-text: #1d4ed8;
+--have-bg: #eff6ff;
+--have-border: #60a5fa;
+--contact-color: #2563eb;
+--contact-dark: #1d4ed8;
+--contact-bg: #eff6ff;
+--contact-border: #bfdbfe;
+
+/* Тиркиз: МОЈ ФОКУС */
+--focus-color: #0581a5;
+--focus-color-dark: #036988;
+--focus-bg: #eafeff;
+--focus-border: #67e8f9;
+
+/* Златен акцент: Совети и PRO круна/катанец (WCAG AA #b45309 за бел текст) */
+--tips-color: #d97706;
+--tips-dark: #b45309;
+--tips-darker: #92400e;
+--tips-bg: #fffbeb;
+--tips-border: #fde68a;
+--pro-color: #b45309;
+--pro-gold: #d97706;
+--pro-soft: #fffbeb;
+--pro-border: #fcd34d;
+
+/* Viber пурпурна */
+--viber-color: #7360f2;
+--viber-dark: #5e4ae3;
+--viber-bg: #f5f3ff;
+--viber-border: #ddd6fe;
+
+/* Семантички бои за категории вежби */
+--home-color: #b45309;
+--home-color-dark: #b45309;
+--home-bg: #fef3c7;
+--outdoor-color: #1d4ed8;
+--outdoor-solid: #2563eb;
+--outdoor-bg: #dbeafe;
+--gym-color: #7e22ce;
+--gym-bg: #f3e8ff;
+--physio-color: #15803d;
+--physio-bg: #dcfce7;
+
+/* Пастелни бои по тип на ден (Посно · Риба · Јајца · Месо) */
+--vegan-color: #29892c;
+--vegan-soft: #dcfce7;
+--vegan-border: #86efac;
+--vegan-text: #15803d;
+
+--sea-color: #0891b2;
+--sea-soft: #e0f2fe;
+--sea-border: #7dd3fc;
+--sea-text: #0e7490;
+
+--egg-color: #e37a32;
+--egg-soft: #ffedd5;
+--egg-border: #fdba74;
+--egg-text: #c2410c;
+
+--meat-color: #b91c1c;
+--meat-soft: #fee2e2;
+--meat-border: #fca5a5;
+--meat-text: #991b1b;
+
+/* 16h скала (ден / вечер) */
+--am-color: #0284c7;
+--pm-color: #1e293b;
+
+/* Унифицирани димензии и сенки */
+--btn-radius: 9px;
+--btn-height: 34px;
+--btn-height-mob: 34px;
+--btn-shadow: 0 1px 2px rgba(15, 23, 42, 0.07);
+--card-radius: 12px;
+--box-radius: 14px;
+--font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* =========================================================================
+
+БАЗЕН РЕСЕТ И СТРУКТУРА НА СТРАНИЦАТА
+========================================================================= */
+*, *::before, *::after {
+box-sizing: border-box;
+}
+
+html {
+-webkit-text-size-adjust: 100%;
+overflow-y: scroll;
+scrollbar-gutter: stable;
+}
+
+body {
+margin: 0;
+padding: clamp(8px, 1.6vw, 18px);
+background-color: var(--bg-page);
+color: var(--text-dark);
+font-family: var(--font-sans);
+font-size: 16px;
+line-height: 1.4;
+-webkit-font-smoothing: antialiased;
+overflow-x: clip;
+}
+
+body.modal-open {
+overflow: hidden;
+}
+
+.page-wrap {
+width: 100%;
+max-width: 1220px;
+margin: 0 auto;
+display: flex;
+flex-direction: column;
+gap: clamp(10px, 1.4vw, 14px);
+}
+
+.is-hidden {
+display: none !important;
+}
+
+.sr-only {
+position: absolute;
+width: 1px;
+height: 1px;
+padding: 0;
+margin: -1px;
+overflow: hidden;
+clip: rect(0, 0, 0, 0);
+white-space: nowrap;
+border: 0;
+}
+
+/* =========================================================================
+2. ЕДИНСТВЕН ОБЕДИНЕТ БОКС — ВАРИЈАНТА 3 (5px L-АКЦЕНТ ГОРЕ + ЛЕВО)
+========================================================================= */
+.doc-box {
+width: 100%;
+background: var(--bg-card);
+border-radius: var(--box-radius);
+box-shadow: 0 2px 10px rgba(15, 23, 42, 0.055);
+border: 1.5px solid var(--border);
+border-top: 5px solid var(--day-accent);
+border-left: 5px solid var(--day-accent);
+transition: border-color 0.2s ease;
+}
+
+.doc-box.mode-day     { border-top-color: var(--day-accent);    border-left-color: var(--day-accent); }
+.doc-box.mode-food    { border-top-color: var(--green-accent);  border-left-color: var(--green-accent); }
+.doc-box.mode-workout { border-top-color: var(--purple-accent); border-left-color: var(--purple-accent); }
+.doc-box.mode-rest    { border-top-color: var(--rest-accent);   border-left-color: var(--rest-accent); }
+.doc-box.mode-market  { border-top-color: var(--buy-accent);    border-left-color: var(--buy-accent); }
+.doc-box.mode-info    { border-top-color: var(--contact-color); border-left-color: var(--contact-color); }
+
+/* Леплив (sticky) горен комплет за подстраниците */
+.sticky-top-bar {
+position: sticky;
+top: 0;
+z-index: 50;
+background: var(--bg-card);
+border-radius: 9px 12px 0 0;
+border-bottom: 1.5px solid var(--border-soft);
+box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+}
+
+.box-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-wrap: nowrap;
+gap: 8px;
+padding: clamp(9px, 1.3vw, 13px) clamp(12px, 2vw, 20px);
+background: var(--bg-subtle);
+border-radius: 9px 12px 0 0;
+}
+
+.header-left {
+display: flex;
+align-items: center;
+flex-wrap: nowrap;
+gap: 8px;
+min-width: 0;
+}
+
+.header-actions {
+display: flex;
+align-items: center;
+flex-wrap: nowrap;
+gap: 6px;
+flex-shrink: 0;
+}
+
+.box-title {
+margin: 0;
+font-size: clamp(17px, 2.2vw, 23px);
+font-weight: 900;
+letter-spacing: 0.02em;
+line-height: 1.1;
+color: var(--title-ink);
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+.counter-pill {
+display: inline-flex;
+align-items: center;
+gap: 5px;
+font-size: clamp(13.5px, 1.55vw, 15.5px);
+font-weight: 800;
+white-space: nowrap;
+flex-shrink: 0;
+font-variant-numeric: tabular-nums;
+}
+
+/* 3px жива прогрес-лента под хедерот */
+.box-progress-track {
+position: relative;
+width: 100%;
+height: 3px;
+background: var(--day-track);
+overflow: visible;
+transition: background-color 0.2s ease;
+}
+
+.doc-box.mode-food    .box-progress-track { background: var(--green-track); }
+.doc-box.mode-workout .box-progress-track { background: var(--purple-track); }
+.doc-box.mode-rest    .box-progress-track { background: var(--rest-track); }
+.doc-box.mode-market  .box-progress-track { background: #fee2e2; }
+.doc-box.mode-info    .box-progress-track { background: #dbeafe; }
+
+.box-progress-fill {
+height: 100%;
+width: 100%;
+background: var(--day-progress);
+transition: width 0.25s linear, background-color 0.2s ease;
+}
+
+.doc-box.mode-food    .box-progress-fill { background: var(--green-progress); }
+.doc-box.mode-workout .box-progress-fill { background: var(--purple-progress); }
+.doc-box.mode-rest    .box-progress-fill { background: var(--rest-progress); }
+.doc-box.mode-market  .box-progress-fill { background: var(--green-progress); }
+.doc-box.mode-info    .box-progress-fill { background: var(--contact-color); }
+
+.box-progress-fill.is-prep { background: var(--tips-color) !important; }
+.box-progress-fill.is-rest { background: var(--outdoor-solid) !important; }
+.box-progress-fill.is-done { background: var(--green-accent) !important; }
+
+.box-body {
+padding: clamp(8px, 1.3vw, 14px) clamp(12px, 1.8vw, 18px) clamp(12px, 1.8vw, 18px);
+border-radius: 0 0 12px 9px;
+}
+
+/* =========================================================================
+3. УНИФИЦИРАНИ КОПЧИЊА (INK ТЕКСТ ВО МИРУВАЊЕ + ОБОЕНИ ИКОНИ)
+========================================================================= */
+.icon-btn,
+.action-btn {
+appearance: none;
+width: var(--btn-height);
+height: var(--btn-height);
+padding: 0;
+border-radius: var(--btn-radius);
+border: 1.5px solid var(--btn-border);
+background: var(--btn-bg);
+color: var(--title-ink);
+display: inline-flex;
+align-items: center;
+justify-content: center;
+font-family: inherit;
+font-size: 14px;
+font-weight: 800;
+text-decoration: none;
+cursor: pointer;
+flex-shrink: 0;
+box-shadow: var(--btn-shadow);
+transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+-webkit-tap-highlight-color: transparent;
+}
+
+.icon-btn:hover,
+.action-btn:hover {
+background: var(--bg-hover);
+border-color: #94a3b8;
+}
+
+.icon-btn:active,
+.action-btn:active {
+transform: scale(0.96);
+}
+
+.action-btn.is-active {
+background: var(--title-ink);
+border-color: var(--title-ink);
+color: #ffffff;
+box-shadow: 0 2px 6px rgba(55, 55, 55, 0.24);
+}
+
+.header-btn,
+.ctx-btn,
+.filter-btn {
+appearance: none;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 6px;
+height: var(--btn-height);
+padding: 0 11px;
+border-radius: var(--btn-radius);
+border: 1.5px solid var(--btn-border);
+background: var(--btn-bg);
+color: var(--title-ink);
+font-family: inherit;
+font-size: 13px;
+font-weight: 800;
+line-height: 1;
+text-decoration: none;
+white-space: nowrap;
+flex-shrink: 0;
+cursor: pointer;
+box-shadow: var(--btn-shadow);
+transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, opacity 0.14s ease, box-shadow 0.14s ease, transform 0.1s ease;
+-webkit-tap-highlight-color: transparent;
+}
+
+.header-btn:active,
+.ctx-btn:active,
+.filter-btn:active {
+transform: scale(0.96);
+}
+
+.ctx-btn--red i    { color: var(--buy-accent); }
+.ctx-btn--red:hover { background: var(--buy-bg); border-color: #f87171; }
+.ctx-btn--green i  { color: var(--green-accent); }
+.ctx-btn--green:hover { background: var(--green-track); border-color: var(--green-accent); }
+.ctx-btn--purple i { color: var(--purple-accent); }
+.ctx-btn--purple:hover { background: var(--purple-track); border-color: var(--purple-accent); }
+.ctx-btn--blue i   { color: var(--contact-color); }
+.ctx-btn--blue:hover { background: var(--contact-bg); border-color: #60a5fa; }
+.ctx-btn--weather i { color: var(--outdoor-color); }
+.ctx-btn--weather:hover { background: var(--outdoor-bg); border-color: #60a5fa; }
+.ctx-btn--weather.is-gym i { color: var(--gym-color); }
+.ctx-btn--weather.is-gym:hover { background: var(--purple-soft); border-color: #c084fc; }
+
+/* PRO ознаки, заклучени копчиња (+ Ново / ✏️ Уреди / ↻ Замени) и беџ за план */
+.mini-edit-btn {
+appearance: none;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 4px;
+height: 27px;
+padding: 0 8px;
+border-radius: 7px;
+border: 1.5px solid var(--btn-border);
+background: #ffffff;
+color: var(--title-ink);
+font-family: inherit;
+font-size: 11.5px;
+font-weight: 800;
+white-space: nowrap;
+cursor: pointer;
+flex-shrink: 0;
+transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+-webkit-tap-highlight-color: transparent;
+}
+
+.mini-edit-btn:hover {
+background: var(--pro-soft);
+border-color: var(--pro-gold);
+color: var(--pro-color);
+}
+
+.mini-edit-btn:active {
+transform: scale(0.95);
+}
+
+.mini-edit-btn--icon {
+width: 27px;
+padding: 0;
+}
+
+.mini-edit-btn.is-locked {
+color: var(--text-muted);
+border-style: dashed;
+}
+
+.mini-edit-btn.is-locked i {
+color: var(--pro-gold);
+font-size: 10.5px;
+}
+
+.pro-mini-tag {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 3px;
+height: 17px;
+padding: 0 5px;
+border-radius: 5px;
+background: var(--pro-soft);
+border: 1px solid var(--pro-border);
+color: var(--pro-color);
+font-size: 10px;
+font-weight: 900;
+letter-spacing: 0.02em;
+line-height: 1;
+text-transform: uppercase;
+}
+
+.plan-badge {
+display: inline-flex;
+align-items: center;
+gap: 4px;
+height: 21px;
+padding: 0 7px;
+border-radius: 999px;
+background: #e2e8f0;
+color: var(--title-ink);
+font-size: 11px;
+font-weight: 900;
+letter-spacing: 0.02em;
+flex-shrink: 0;
+}
+
+.plan-badge.is-pro {
+background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+color: #ffffff;
+box-shadow: 0 1px 4px rgba(180, 83, 9, 0.28);
+}
+
+/* =========================================================================
+4. УНИФИЦИРАНА ШТОПЕРИЦА БЕЗ ТЕКСТ (РЕЦЕПТИ И ВЕЖБИ)
+⏱️ 00:30 [+ ⌄]  ···  [↺] [⏸] [⏭] | [🔊/🔉/🔇] [✕]
+========================================================================= */
+.app-timer-bar {
+display: none;
+align-items: center;
+justify-content: space-between;
+flex-wrap: nowrap;
+gap: 8px;
+padding: 8px clamp(12px, 2vw, 20px);
+background: #0f172a;
+color: #ffffff;
+border-bottom: 1.5px solid #1e293b;
+}
+
+.app-timer-bar.is-active { display: flex; }
+.app-timer-bar.is-prep   { background: #92400e; border-bottom-color: #78350f; }
+.app-timer-bar.is-rest   { background: #1e3a8a; border-bottom-color: #1e40af; }
+.app-timer-bar.is-done   { background: var(--green-accent); border-bottom-color: #166534; }
+
+.timer-info {
+display: flex;
+align-items: center;
+gap: 7px;
+min-width: 0;
+flex: 1;
+}
+
+.timer-phase-ico {
+width: 18px;
+text-align: center;
+font-size: 15px;
+color: #cbd5e1;
+flex-shrink: 0;
+transition: color 0.18s ease, filter 0.18s ease;
+}
+
+.app-timer-bar.is-prep .timer-phase-ico { color: #fde68a; }
+.app-timer-bar.is-rest .timer-phase-ico { color: #93c5fd; }
+.app-timer-bar.is-rest .timer-phase-ico.is-ready {
+color: #4ade80;
+filter: drop-shadow(0 0 4px rgba(74, 222, 128, 0.45));
+}
+.app-timer-bar.is-done .timer-phase-ico { color: #ffffff; }
+
+.timer-clock {
+font-size: clamp(17px, 2.1vw, 21px);
+font-weight: 900;
+font-variant-numeric: tabular-nums;
+letter-spacing: 0.02em;
+line-height: 1;
+white-space: nowrap;
+color: #4ade80;
+}
+
+.doc-box.mode-workout .timer-clock { color: #d8b4fe; }
+.app-timer-bar.is-prep .timer-clock { color: #fde68a; }
+.app-timer-bar.is-rest .timer-clock { color: #93c5fd; }
+.app-timer-bar.is-done .timer-clock { color: #ffffff; }
+
+.timer-add-picker {
+position: relative;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 4px;
+height: 32px;
+padding: 0 9px;
+border-radius: 7px;
+border: 1.5px solid rgba(255, 255, 255, 0.24);
+background: rgba(255, 255, 255, 0.12);
+color: #ffffff;
+font-size: 12.5px;
+font-weight: 800;
+cursor: pointer;
+flex-shrink: 0;
+transition: background-color 0.14s ease, opacity 0.14s ease, transform 0.1s ease;
+-webkit-tap-highlight-color: transparent;
+}
+
+.timer-add-picker:hover { background: rgba(255, 255, 255, 0.22); }
+.timer-add-picker:active { transform: scale(0.95); }
+.timer-add-picker.is-disabled { opacity: 0.34; cursor: default; pointer-events: none; }
+.timer-add-plus { font-size: 12px; pointer-events: none; }
+.timer-add-caret { font-size: 9.5px; opacity: 0.85; pointer-events: none; }
+
+.timer-add-select {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+opacity: 0;
+border: 0;
+margin: 0;
+padding: 0;
+cursor: pointer;
+}
+
+.timer-controls {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+flex-shrink: 0;
+}
+
+.timer-ctrl-divider {
+width: 1.5px;
+height: 18px;
+background: rgba(255, 255, 255, 0.22);
+margin: 0 4px;
+flex-shrink: 0;
+}
+
+.timer-ctrl-btn {
+appearance: none;
+height: 32px;
+padding: 0 10px;
+border-radius: 7px;
+border: 1.5px solid rgba(255, 255, 255, 0.24);
+background: rgba(255, 255, 255, 0.12);
+color: #ffffff;
+font-family: inherit;
+font-size: 12.5px;
+font-weight: 800;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 5px;
+cursor: pointer;
+white-space: nowrap;
+transition: background-color 0.14s ease, border-color 0.14s ease, opacity 0.14s ease, transform 0.1s ease;
+-webkit-tap-highlight-color: transparent;
+}
+
+.timer-ctrl-btn:hover { background: rgba(255, 255, 255, 0.22); }
+.timer-ctrl-btn:active { transform: scale(0.95); }
+.timer-ctrl-btn--icon { width: 32px; padding: 0; }
+.timer-ctrl-btn--primary {
+background: rgba(255, 255, 255, 0.20);
+border-color: rgba(255, 255, 255, 0.38);
+}
+.timer-ctrl-btn--primary:hover { background: rgba(255, 255, 255, 0.30); }
+.timer-ctrl-btn:disabled,
+.timer-ctrl-btn.is-disabled { opacity: 0.34; cursor: default; pointer-events: none; }
+.timer-ctrl-btn.is-muted {
+background: rgba(248, 113, 113, 0.22);
+border-color: rgba(248, 113, 113, 0.55);
+color: #fecaca;
+}
+
+/* =========================================================================
+5. ЗАЕДНИЧКИ СЕКЦИИ, РЕДОВИ, ДОЛНА ЛЕНТА И ПРАЗНИ СОСТОЈБИ
+========================================================================= */
+.section-card {
+background: #ffffff;
+border: 1.5px solid var(--border-soft);
+border-radius: var(--card-radius);
+overflow: hidden;
+margin-top: 12px;
+}
+
+.section-head {
+background: var(--bg-subtle);
+padding: 8px 12px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+border-bottom: 1.5px solid var(--border-soft);
+}
+
+.section-head-left {
+display: flex;
+align-items: center;
+gap: 9px;
+min-width: 0;
+}
+
+.section-ico {
+width: 30px;
+height: 30px;
+border-radius: 8px;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+font-size: 14px;
+flex-shrink: 0;
+}
+
+.section-title {
+font-size: clamp(14px, 1.6vw, 15.5px);
+font-weight: 900;
+letter-spacing: 0.02em;
+color: var(--title-ink);
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+.section-body {
+padding: 10px 12px;
+}
+
+.shopping-grid {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 7px 10px;
+}
+
+.shop-row {
+display: flex;
+align-items: center;
+flex-wrap: nowrap;
+gap: 10px;
+width: 100%;
+min-height: 40px;
+padding: 5px 10px;
+background: var(--bg-subtle);
+border: 1.5px solid var(--border-soft);
+border-radius: 9px;
+text-decoration: none;
+color: inherit;
+cursor: default;
+transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+a.shop-row,
+button.shop-row {
+cursor: pointer;
+font-family: inherit;
+text-align: left;
+}
+
+a.shop-row--food:hover { background: var(--green-soft); border-color: #86efac; }
+a.shop-row--work:hover { background: var(--purple-soft); border-color: #d8b4fe; }
+a.shop-row--rest:hover,
+button.shop-row--rest:hover { background: var(--rest-soft); border-color: #93c5fd; }
+
+.row-icon {
+width: 30px;
+height: 30px;
+border-radius: 8px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 14px;
+flex-shrink: 0;
+}
+
+.row-title {
+flex: 1;
+min-width: 0;
+font-size: clamp(13.8px, 1.5vw, 15px);
+font-weight: 800;
+color: var(--text-dark);
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+.row-qty {
+flex-shrink: 0;
+margin-left: auto;
+font-size: clamp(13px, 1.45vw, 14.5px);
+font-weight: 800;
+color: var(--green-text);
+white-space: nowrap;
+font-variant-numeric: tabular-nums;
+}
+
+.row-qty--day    { color: var(--day-text); }
+.row-qty--purple { color: var(--purple-text); }
+.row-qty--rest   { color: var(--rest-text); }
+
+/* Долна лента внатре во боксот (100% симетрична низ сите 4 страници) */
+.list-foot-bar {
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-wrap: nowrap;
+gap: 8px;
+margin-top: 12px;
+padding: 8px 10px;
+background: var(--bg-subtle);
+border: 1.5px solid var(--border-soft);
+border-radius: 10px;
+}
+
+.list-foot-info {
+font-size: 13px;
+font-weight: 700;
+color: var(--text-muted);
+font-variant-numeric: tabular-nums;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+min-width: 0;
+}
+
+.foot-btn {
+appearance: none;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 6px;
+height: 32px;
+padding: 0 11px;
+border-radius: var(--btn-radius);
+border: 1.5px solid var(--btn-border);
+background: var(--btn-bg);
+color: var(--title-ink);
+font-family: inherit;
+font-size: 13px;
+font-weight: 800;
+white-space: nowrap;
+flex-shrink: 0;
+cursor: pointer;
+box-shadow: var(--btn-shadow);
+transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+-webkit-tap-highlight-color: transparent;
+}
+
+.foot-btn:active { transform: scale(0.96); }
+.foot-btn--contact i { color: var(--contact-color); font-size: 13.5px; }
+.foot-btn--contact:hover { background: var(--contact-bg); border-color: #60a5fa; }
+.foot-btn--tips i { color: var(--tips-color); font-size: 14px; }
+.foot-btn--tips:hover { background: var(--tips-bg); border-color: #f59e0b; }
+.foot-btn--viber i { color: var(--viber-color); font-size: 15px; }
+.foot-btn--viber:hover { background: var(--viber-bg); border-color: #a78bfa; }
+
+/* Празни состојби */
+.empty-state {
+grid-column: 1 / -1;
+text-align: center;
+padding: 26px 16px;
+background: var(--bg-subtle);
+border: 1.5px dashed var(--border);
+border-radius: var(--card-radius);
+color: var(--text-muted);
+}
+
+.empty-state i {
+font-size: 26px;
+margin-bottom: 6px;
+display: block;
+}
+
+.empty-state-title {
+font-size: 15.5px;
+font-weight: 800;
+color: var(--text-dark);
+margin: 0 0 3px;
+}
+
+.empty-state-sub {
+font-size: 13.5px;
+margin: 0;
+}
+
+/* =========================================================================
+6. БОИ ЗА ИКОНА-КОЦКИ (УСОГЛАСЕНИ СО СИТЕ БАЗИ)
+========================================================================= */
+.ic-ocean   { background: #dbeafe; color: #1d4ed8; }
+.ic-teal    { background: #cffafe; color: #0e7490; }
+.ic-amber   { background: #fef3c7; color: #b45309; }
+.ic-green   { background: #dcfce7; color: #15803d; }
+.ic-lime    { background: #ecfccb; color: #4d7c0f; }
+.ic-orange  { background: #ffedd5; color: #c2410c; }
+.ic-crimson { background: #ffe4e6; color: #be123c; }
+.ic-brown   { background: #f3e8dd; color: #7c4a21; }
+.ic-wheat   { background: #fef9c3; color: #a16207; }
+.ic-bronze  { background: #ede9e3; color: #6b4f35; }
+.ic-olive   { background: #f0f4d8; color: #5c7013; }
+.ic-sky     { background: #e0f2fe; color: #0284c7; }
+.ic-red     { background: #fee2e2; color: #dc2626; }
+.ic-purple  { background: #f3e8ff; color: #7e22ce; }
+.ic-home    { background: var(--home-bg); color: var(--home-color-dark); }
+.ic-outdoor { background: var(--outdoor-bg); color: var(--outdoor-color); }
+.ic-gym     { background: var(--gym-bg); color: var(--gym-color); }
+.ic-physio  { background: var(--physio-bg); color: var(--physio-color); }
+.ic-rest    { background: var(--rest-soft); color: var(--rest-accent); }
+.ic-pro     { background: var(--pro-soft); color: var(--pro-color); }
+.ic-focus   { background: var(--focus-color); color: #ffffff; }
+.ic-vegan   { background: var(--vegan-soft); color: var(--vegan-text); }
+.ic-sea     { background: var(--sea-soft); color: var(--sea-text); }
+.ic-egg     { background: var(--egg-soft); color: var(--egg-text); }
+.ic-meat    { background: var(--meat-soft); color: var(--meat-text); }
+
+/* =========================================================================
+7. TOP SHEET ПРОЗОРЦИ (ПОСТАВКИ · PRO · КОНТАКТ · ПРАТИ · СОВЕТИ · УРЕДИ)
+========================================================================= */
+.modal-backdrop {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100vh;
+height: 100dvh;
+background: rgba(15, 23, 42, 0.48);
+backdrop-filter: blur(2px);
+display: none;
+align-items: flex-start;
+justify-content: center;
+padding: 20px 12px 12px;
+z-index: 200;
+}
+
+.modal-backdrop.is-open {
+display: flex;
+}
+
+@keyframes topSheetIn {
+from { opacity: 0; transform: translateY(-14px); }
+to   { opacity: 1; transform: translateY(0); }
+}
+
+.sheet-modal {
+width: 100%;
+max-width: 480px;
+max-height: calc(100dvh - 36px);
+background: #ffffff;
+border-radius: var(--box-radius);
+border: 1.5px solid var(--border);
+border-top: 5px solid var(--title-ink);
+box-shadow: 0 18px 42px rgba(15, 23, 42, 0.25);
+display: flex;
+flex-direction: column;
+overflow: hidden;
+animation: topSheetIn 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sheet-modal--pro     { border-color: var(--pro-border);     border-top-color: var(--pro-gold); }
+.sheet-modal--contact { border-color: var(--contact-border); border-top-color: var(--contact-color); }
+.sheet-modal--viber   { border-color: var(--viber-border);   border-top-color: var(--viber-color); }
+.sheet-modal--tips    { border-color: var(--tips-border);    border-top-color: var(--tips-color); }
+.sheet-modal--edit    { border-top-color: var(--day-accent); }
+
+.modal-head {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+padding: 10px 14px;
+background: var(--bg-subtle);
+border-bottom: 1.5px solid var(--border-soft);
+flex-shrink: 0;
+}
+
+.sheet-modal--pro .modal-head     { background: var(--pro-soft);     border-bottom-color: var(--pro-border); }
+.sheet-modal--contact .modal-head { background: var(--contact-bg);   border-bottom-color: var(--contact-border); }
+.sheet-modal--viber .modal-head   { background: var(--viber-bg);     border-bottom-color: var(--viber-border); }
+.sheet-modal--tips .modal-head    { background: var(--tips-bg);      border-bottom-color: var(--tips-border); }
+
+.modal-title {
+margin: 0;
+display: inline-flex;
+align-items: center;
+gap: 8px;
+font-size: 16.5px;
+font-weight: 900;
+letter-spacing: 0.01em;
+color: var(--title-ink);
+}
+
+.modal-title i { color: var(--text-muted); }
+.sheet-modal--pro .modal-title i     { color: var(--pro-gold); }
+.sheet-modal--contact .modal-title i { color: var(--contact-color); }
+.sheet-modal--viber .modal-title i   { color: var(--viber-color); }
+.sheet-modal--tips .modal-title i    { color: var(--tips-color); }
+
+.modal-head-actions {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+flex-shrink: 0;
+}
+
+.modal-head-btn--share.is-done {
+background: var(--green-accent) !important;
+border-color: var(--green-accent) !important;
+color: #ffffff !important;
+}
+
+.modal-body {
+padding: 10px 14px 13px;
+display: flex;
+flex-direction: column;
+gap: 9px;
+flex: 1 1 auto;
+min-height: 0;
+overflow-y: auto;
+}
+
+/* Редови во Поставки */
+.setting-row {
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-wrap: nowrap;
+gap: 10px;
+padding: 9px 12px;
+background: var(--bg-subtle);
+border: 1.5px solid var(--border-soft);
+border-radius: var(--card-radius);
+}
+
+.setting-info {
+display: flex;
+align-items: center;
+flex-wrap: nowrap;
+gap: 10px;
+min-width: 0;
+flex: 1;
+}
+
+.setting-ico {
+width: 34px;
+height: 34px;
+border-radius: 9px;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+font-size: 15px;
+flex-shrink: 0;
+transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.setting-title {
+min-width: 0;
+font-size: clamp(14px, 1.55vw, 15.5px);
+font-weight: 900;
+color: var(--title-ink);
+line-height: 1.2;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+.setting-actions {
+display: inline-flex;
+align-items: center;
+margin-left: auto;
+flex-shrink: 0;
+}
+
+.setting-btn,
+.setting-picker {
+appearance: none;
+position: relative;
+display: inline-flex;
+align-items: center;
+justify-content: space-between;
+gap: 6px;
+min-width: 138px;
+height: var(--btn-height);
+padding: 0 11px;
+border-radius: var(--btn-radius);
+border: 1.5px solid var(--btn-border);
+background: var(--btn-bg);
+color: var(--title-ink);
+font-family: inherit;
+font-size: 13px;
+font-weight: 800;
+white-space: nowrap;
+cursor: pointer;
+box-shadow: var(--btn-shadow);
+transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+-webkit-tap-highlight-color: transparent;
+}
+
+.setting-btn { justify-content: center; }
+.setting-btn:hover,
+.setting-picker:hover { background: var(--bg-hover); border-color: #94a3b8; }
+.setting-btn:active { transform: scale(0.96); }
+
+.setting-btn--danger:hover { background: var(--buy-bg); border-color: #f87171; }
+.setting-btn--danger.is-confirming {
+background: var(--buy-accent);
+border-color: var(--buy-accent);
+color: #ffffff;
+}
+
+.setting-picker-label { pointer-events: none; }
+.setting-picker-caret { font-size: 10px; color: var(--text-muted); pointer-events: none; margin-left: auto; }
+.setting-select {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+opacity: 0;
+border: 0;
+margin: 0;
+padding: 0;
+cursor: pointer;
+}
+
+/* Форми во модали (Контакт, Прати, + Ново / ✏️ Уреди) */
+.field-label {
+display: block;
+font-size: 11.5px;
+font-weight: 800;
+letter-spacing: 0.03em;
+text-transform: uppercase;
+color: var(--text-muted);
+margin: 0 0 4px;
+}
+
+.field-input,
+.field-textarea,
+.field-select {
+width: 100%;
+padding: 8px 11px;
+border-radius: var(--btn-radius);
+border: 1.5px solid var(--border);
+background: var(--bg-subtle);
+font-family: inherit;
+font-size: 14px;
+font-weight: 600;
+color: var(--text-dark);
+outline: none;
+transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.field-input,
+.field-select { height: 36px; }
+.field-textarea { min-height: 96px; resize: none; line-height: 1.45; }
+
+.field-input:focus,
+.field-textarea:focus,
+.field-select:focus {
+background: #ffffff;
+border-color: var(--day-accent);
+box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.14);
+}
+
+.primary-action-btn {
+appearance: none;
+width: 100%;
+height: 38px;
+border-radius: 10px;
+border: 0;
+background: var(--day-accent);
+color: #ffffff;
+font-family: inherit;
+font-size: 14px;
+font-weight: 900;
+cursor: pointer;
+box-shadow: 0 3px 10px rgba(2, 132, 199, 0.24);
+transition: filter 0.14s ease, transform 0.1s ease;
+}
+
+.primary-action-btn:hover { filter: brightness(0.95); }
+.primary-action-btn:active { transform: scale(0.985); }
+.primary-action-btn--gold {
+background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+box-shadow: 0 3px 10px rgba(180, 83, 9, 0.25);
+}
+
+/* Редови за Совети во Top Sheet */
+.tip-item {
+display: flex;
+align-items: center;
+gap: 10px;
+padding: 7px 10px;
+background: var(--bg-subtle);
+border: 1.5px solid var(--border-soft);
+border-radius: 9px;
+}
+
+.tip-ico-box {
+width: 32px;
+height: 32px;
+border-radius: 8px;
+background: var(--tips-bg);
+border: 1px solid var(--tips-border);
+color: var(--tips-dark);
+display: inline-flex;
+align-items: center;
+justify-content: center;
+font-size: 14.5px;
+flex-shrink: 0;
+}
+
+.tip-text {
+flex: 1;
+min-width: 0;
+font-size: 13.8px;
+font-weight: 600;
+color: var(--text-body);
+line-height: 1.36;
+}
+
+/* =========================================================================
+8. 1-РЕДНА ИНФО-ЛЕНТА (ВАРИЈАНТА А: [↺] ТЕКСТ [ДОБРО])
+========================================================================= */
+.app-toast {
+position: fixed;
+left: 50%;
+bottom: 18px;
+transform: translate(-50%, 16px);
+z-index: 300;
+display: inline-flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+min-width: min(320px, calc(100vw - 24px));
+max-width: min(480px, calc(100vw - 24px));
+min-height: 44px;
+padding: 6px 8px 6px 14px;
+border-radius: 10px;
+background: #0f172a;
+color: #ffffff;
+font-size: 13.5px;
+font-weight: 700;
+box-shadow: 0 10px 26px rgba(15, 23, 42, 0.28);
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.app-toast.has-undo { padding-left: 8px; }
+.app-toast.is-visible { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.app-toast.is-error { background: #7f1d1d; }
+
+.app-toast-text {
+min-width: 0;
+flex: 1;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+.toast-undo-btn {
+appearance: none;
+width: 32px;
+height: 30px;
+padding: 0;
+border-radius: 7px;
+border: 1px solid rgba(96, 165, 250, 0.55);
+background: rgba(59, 130, 246, 0.24);
+color: #dbeafe;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+font-size: 13.5px;
+flex-shrink: 0;
+cursor: pointer;
+transition: background-color 0.14s ease, transform 0.1s ease;
+}
+
+.toast-undo-btn:hover { background: rgba(59, 130, 246, 0.38); }
+.toast-undo-btn:active { transform: scale(0.95); }
+
+.toast-close-btn {
+appearance: none;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+min-width: 68px;
+height: 30px;
+padding: 0 12px;
+border-radius: 7px;
+border: 1px solid rgba(255, 255, 255, 0.26);
+background: rgba(255, 255, 255, 0.14);
+color: #ffffff;
+font-family: inherit;
+font-size: 13px;
+font-weight: 800;
+white-space: nowrap;
+flex-shrink: 0;
+cursor: pointer;
+transition: background-color 0.14s ease, transform 0.1s ease;
+}
+
+.toast-close-btn:hover { background: rgba(255, 255, 255, 0.24); }
+.toast-close-btn:active { transform: scale(0.96); }
+
+/* =========================================================================
+9. МОБИЛНА ОПТИМИЗАЦИЈА (360px БЕЗБЕДНО)
+========================================================================= */
+@media (max-width: 720px) {
+.shopping-grid { grid-template-columns: 1fr; gap: 6px; }
+.section-head { padding: 8px 10px; gap: 8px; }
+.section-body { padding: 8px 10px; }
+}
+
+@media (max-width: 560px) {
+body { padding: 6px 8px 12px; }
+.box-header { padding: 8px 10px; gap: 6px; }
+.header-left { gap: 6px; }
+.box-title { font-size: 16px; letter-spacing: 0.01em; }
+.box-body { padding: 8px 10px 11px; }
+
+.icon-btn,
+.action-btn { width: var(--btn-height-mob); height: var(--btn-height-mob); }
+.header-btn,
+.ctx-btn,
+.filter-btn { height: var(--btn-height-mob); padding: 0 9px; font-size: 13px; gap: 4px; }
+
+.app-timer-bar { padding: 7px 10px; gap: 6px; }
+.timer-info { gap: 5px; }
+.timer-phase-ico { width: 16px; font-size: 14px; }
+.timer-add-picker { height: 30px; padding: 0 7px; gap: 3px; }
+.timer-controls { gap: 5px; }
+.timer-ctrl-divider { height: 16px; margin: 0 3px; }
+.timer-ctrl-btn { height: 30px; padding: 0 8px; font-size: 12px; }
+.timer-ctrl-btn--icon { width: 30px; padding: 0; }
+
+.modal-backdrop { padding: 0; align-items: flex-start; }
+.sheet-modal {
+max-width: 100%;
+max-height: 78dvh;
+border-radius: 0 0 16px 16px;
+border-left: 0;
+border-right: 0;
+border-top-width: 4px;
+}
+.modal-head { padding: 9px 12px; }
+.modal-title { font-size: 15.5px; }
+.modal-body { padding: 9px 11px 11px; gap: 8px; }
+.setting-row { padding: 8px 10px; gap: 8px; }
+.setting-info { gap: 8px; }
+.setting-btn,
+.setting-picker { min-width: 126px; height: var(--btn-height-mob); font-size: 12.8px; }
+
+.app-toast {
+left: 0;
+right: 0;
+bottom: 0;
+width: 100%;
+min-width: 0;
+max-width: 100%;
+min-height: 46px;
+border-radius: 12px 12px 0 0;
+padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)) 14px;
+transform: translateY(100%);
+}
+.app-toast.has-undo { padding-left: 10px; }
+.app-toast.is-visible { transform: translateY(0); }
+}
+
+@media (max-width: 355px) {
+.timer-ctrl-btn--icon { width: 28px; height: 28px; }
+.timer-add-picker { height: 28px; padding: 0 6px; }
+}
+
+/* =========================================================================
+10. БАЗНО A4 ПЕЧАТЕЊЕ
+========================================================================= */
+@media print {
+@page { size: A4 portrait; margin: 10mm; }
+body { background: #ffffff !important; padding: 0; font-size: 9.5pt; color: #000000; }
+.sticky-top-bar { position: static !important; box-shadow: none !important; border-bottom: 0 !important; }
+.icon-btn,
+.action-btn,
+.header-btn,
+.box-progress-track,
+.app-timer-bar,
+.mini-edit-btn,
+.list-foot-bar,
+.app-toast {
+display: none !important;
+}
+body:not(.printing-tips) .modal-backdrop { display: none !important; }
+.doc-box,
+.section-card,
+.shop-row {
+box-shadow: none !important;
+background: #ffffff !important;
+border-color: #64748b !important;
+color: #000000 !important;
+}
+}

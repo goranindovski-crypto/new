@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#15803d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Дневен ритам">
+  <title>Рецепти · Дневен ритам 2028</title>
+  <!-- PWA манифест и икона -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20fill%3D%22%2316a34a%22%20d%3D%22M30%2015c-6-4-14-5-22-4a3%203%200%200%200-3%203v33a3%203%200%200%200%203.3%203c7.4-.8%2014.5.3%2021.7%204V15z%22%2F%3E%3Cpath%20fill%3D%22%2316a34a%22%20d%3D%22M34%2015c6-4%2014-5%2022-4a3%203%200%200%201%203%203v33a3%203%200%200%201-3.3%203c-7.4-.8-14.5.3-21.7%204V15z%22%2F%3E%3C%2Fsvg%3E">
+  <!-- Font Awesome 6.5.1 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Заеднички V4 дизајн-систем -->
+  <link rel="stylesheet" href="styles/theme.css">
+
+  <style>
+    /* =========================================================================
+       СПЕЦИФИЧНИ СТИЛОВИ ЗА РЕЦЕПТИ (recipes.html · 2028 / V4)
+       • Хедер бројач + Купи (црвена корпа + жив беџ)
+       • Контролна лента: Сите · Појадок · Ручек · Вечера | [🌿 Диета] ··· [⇕]
+       • Картички (2 колони PC · 1 колона мобилен) со 4 теми (Посно/Риба/Јајца/Месо)
+       • Порции (1–4), Видео, PRO ✏️ Уреди / + Додај и реална Date.now() штоперица
+       • Top Sheet „Совети · Готвење“ со чисто A4 печатење
+       ========================================================================= */
+
+    .header-left .icon-btn:hover { background: var(--green-track); border-color: var(--green-accent); }
+    .counter-pill { color: var(--green-text); opacity: 0.9; }
+
+    /* Горе-десно [🛒 Купи (N)] */
+    .basket-link-btn > i { font-size: 14.5px; line-height: 1; color: var(--buy-accent); }
+    .basket-link-btn:hover { background: var(--buy-bg); border-color: #f87171; }
+    .nav-buy-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--buy-accent);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 900;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Контролна лента: Сите · Појадок · Ручек · Вечера | [🌿 Диета] ··· [⇕] */
+    .control-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      gap: 8px;
+      padding: 8px clamp(12px, 1.8vw, 18px);
+      background: #ffffff;
+    }
+
+    .filter-group {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .filter-divider {
+      width: 1.5px;
+      height: 20px;
+      background: var(--border);
+      margin: 0 1px;
+      flex-shrink: 0;
+    }
+
+    .filter-btn--all:hover { background: #f3f3f3; border-color: #a3a3a3; }
+    .filter-btn--all.is-active { background: var(--title-ink); border-color: var(--title-ink); color: #ffffff; box-shadow: 0 2px 6px rgba(55, 55, 55, 0.26); }
+
+    .filter-btn--pojadok i { color: var(--tips-dark); }
+    .filter-btn--pojadok:hover { background: var(--tips-bg); border-color: #f59e0b; }
+    .filter-btn--pojadok.is-active { background: var(--tips-dark); border-color: var(--tips-dark); color: #ffffff; box-shadow: 0 2px 6px rgba(180, 83, 9, 0.28); }
+    .filter-btn--pojadok.is-active i { color: #ffffff; }
+
+    .filter-btn--rucek i { color: var(--outdoor-color); }
+    .filter-btn--rucek:hover { background: var(--contact-bg); border-color: #60a5fa; }
+    .filter-btn--rucek.is-active { background: var(--have-accent); border-color: var(--have-accent); color: #ffffff; box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28); }
+    .filter-btn--rucek.is-active i { color: #ffffff; }
+
+    .filter-btn--vecera i { color: var(--green-accent); }
+    .filter-btn--vecera:hover { background: var(--green-soft); border-color: var(--green-accent); }
+    .filter-btn--vecera.is-active { background: var(--green-accent); border-color: var(--green-accent); color: #ffffff; box-shadow: 0 2px 6px rgba(21, 128, 61, 0.28); }
+    .filter-btn--vecera.is-active i { color: #ffffff; }
+
+    .filter-btn--diet i { color: var(--green-accent); }
+    .filter-btn--diet:hover { background: var(--green-soft); border-color: var(--green-accent); }
+    .filter-btn--diet.is-active { background: var(--green-accent); border-color: var(--green-accent); color: #ffffff; box-shadow: 0 2px 6px rgba(21, 128, 61, 0.28); }
+    .filter-btn--diet.is-active i { color: #ffffff; }
+
+    /* Мрежа на рецепти (2 колони PC · 1 колона мобилен) */
+    .recipes-wrap {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 10px;
+    }
+    @media (max-width: 860px) { .recipes-wrap { grid-template-columns: 1fr; gap: 9px; } }
+
+    .recipe-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      scroll-margin-top: 118px;
+      transition: border-color 0.15s ease, box-shadow 0.25s ease;
+    }
+    .recipe-card:not(.is-collapsed) { border-color: #cbd5e1; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); }
+    .recipe-card.is-highlighted { border-color: var(--green-accent); box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18); }
+    .recipe-card.has-allergen { border-color: var(--buy-border); }
+
+    .recipe-header {
+      width: 100%;
+      appearance: none;
+      border: 0;
+      background: var(--bg-subtle);
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      border-bottom: 1.5px solid var(--border-soft);
+      transition: background-color 0.14s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .recipe-header:hover { background: var(--bg-hover); }
+    .recipe-card.is-collapsed .recipe-header { border-bottom-color: transparent; }
+
+    .recipe-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--btn-radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .recipe-title-group { display: flex; align-items: center; flex-wrap: nowrap; gap: 7px; min-width: 0; flex: 1; }
+    .recipe-title {
+      min-width: 0;
+      font-size: clamp(14.5px, 1.55vw, 16px);
+      font-weight: 900;
+      color: var(--title-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .allergen-inline-ico { color: var(--buy-accent); font-size: 13px; flex-shrink: 0; }
+
+    .recipe-chevron {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--btn-bg);
+      border: 1.5px solid var(--btn-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 10px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+    .recipe-chevron i { transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+    .recipe-card.is-collapsed .recipe-chevron i { transform: rotate(180deg); }
+    .recipe-card.is-collapsed .recipe-body { display: none; }
+
+    .recipe-body { padding: 10px 11px 11px; }
+
+    .recipe-tools-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .tools-left,
+    .tools-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .servings-picker {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: var(--btn-height);
+      padding: 0 11px;
+      border-radius: var(--btn-radius);
+      border: 1.5px solid var(--btn-border);
+      background: var(--btn-bg);
+      color: var(--title-ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: var(--btn-shadow);
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .servings-picker:hover { background: var(--green-soft); border-color: var(--green-accent); }
+    .servings-picker-ico { font-size: 14px; color: var(--green-accent); pointer-events: none; }
+    .servings-picker-label { pointer-events: none; font-variant-numeric: tabular-nums; }
+    .servings-select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; cursor: pointer; }
+
+    .prep-video-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: var(--btn-height);
+      padding: 0 11px;
+      border-radius: var(--btn-radius);
+      border: 1.5px solid var(--btn-border);
+      background: var(--btn-bg);
+      color: var(--title-ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: var(--btn-shadow);
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .prep-video-btn i { font-size: 17px; color: var(--buy-accent); }
+    .prep-video-btn:hover { background: var(--buy-bg); border-color: #f87171; }
+
+    /* Состојки + чекори пар-по-пар */
+    .recipe-flow { display: flex; flex-direction: column; gap: 10px; }
+    .recipe-pair { display: flex; flex-direction: column; gap: 5px; padding-bottom: 10px; border-bottom: 1px solid #eef2f6; }
+    .recipe-pair:last-child { padding-bottom: 0; border-bottom: 0; }
+    .pair-ings { display: flex; flex-direction: column; gap: 4px; }
+
+    .ing-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 40px;
+      padding: 5px 10px 5px 9px;
+      background: #ffffff;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--btn-radius);
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .ing-row:hover { border-color: #94a3b8; }
+    .ing-row.is-to-buy {
+      background: var(--buy-bg);
+      border-color: var(--buy-border);
+      border-left: 4px solid var(--buy-accent);
+      box-shadow: 0 1px 3px rgba(220, 38, 38, 0.1);
+    }
+    .ing-row.is-to-buy:hover { background: var(--buy-bg-hover); border-color: #f87171; border-left-color: var(--buy-accent-dark); }
+    .ing-row.is-static { cursor: default; }
+
+    .ing-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .buy-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.8px solid var(--btn-border);
+      background: var(--btn-bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #ffffff;
+      font-size: 10px;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .buy-box i { opacity: 0; transform: scale(0.6); transition: opacity 0.12s ease, transform 0.12s ease; }
+    .ing-row.is-to-buy .buy-box { background: var(--buy-accent); border-color: var(--buy-accent); }
+    .ing-row.is-to-buy .buy-box i { opacity: 1; transform: scale(1); }
+
+    .ing-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.25;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ing-qty {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--green-text);
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .ing-row.is-to-buy .ing-qty { color: var(--buy-accent-dark); }
+
+    .pair-step { display: flex; align-items: center; gap: 9px; padding: 2px 2px 0 1px; }
+    .pair-step-text {
+      flex: 1;
+      min-width: 0;
+      font-size: 14.5px;
+      font-weight: 500;
+      font-style: italic;
+      color: var(--text-body);
+      line-height: 1.38;
+    }
+
+    /* Кујнска штоперица во чекор */
+    .step-timer-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 74px;
+      height: 26px;
+      padding: 0 7px;
+      border-radius: 6px;
+      border: 1.5px solid var(--btn-border);
+      background: var(--btn-bg);
+      color: var(--title-ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1;
+      flex-shrink: 0;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: var(--btn-shadow);
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+    }
+    .step-timer-btn i { color: var(--green-accent); }
+    .step-timer-btn:hover { background: var(--green-track); border-color: var(--green-accent); }
+    .step-timer-btn:active { transform: scale(0.95); }
+    .step-timer-btn.is-running { background: #0f172a; border-color: #0f172a; color: #4ade80; }
+    .step-timer-btn.is-running i { color: #4ade80; }
+    .step-timer-btn.is-done { background: var(--green-accent); border-color: var(--green-accent); color: #ffffff; }
+    .step-timer-btn.is-done i { display: none; }
+
+    /* Долна лента акции */
+    .foot-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .foot-btn--add i { color: var(--green-accent); font-size: 13px; }
+    .foot-btn--add.is-locked i { color: var(--pro-gold); font-size: 12px; }
+    .foot-btn--add:hover { background: var(--green-soft); border-color: var(--green-accent); }
+
+    /* Форма за нов/уреди рецепт */
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .modal-head-btn--print i { color: var(--tips-dark); }
+    .print-only-ctx { display: none; }
+
+    .pro-feat-list { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .pro-feat-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-soft);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-body);
+    }
+    .pro-feat-item i { color: var(--pro-gold); width: 18px; text-align: center; flex-shrink: 0; }
+
+    /* Мобилен (360px безбедно) */
+    @media (max-width: 560px) {
+      .control-bar { gap: 4px; padding: 7px 10px; }
+      .filter-group { gap: 4px; }
+      .filter-divider { height: 16px; }
+      .filter-btn { padding: 0 8px; gap: 0; }
+      .filter-btn[data-slot] i { display: none; }
+      .filter-btn--diet { width: var(--btn-height-mob); padding: 0; font-size: 15px; }
+      .filter-btn--diet span { display: none; }
+      .recipe-header { gap: 8px; padding: 8px 10px; }
+      .recipe-body { padding: 9px 10px 10px; }
+      .servings-picker, .prep-video-btn { height: var(--btn-height-mob); padding: 0 10px; font-size: 12.8px; }
+    }
+
+    @media (max-width: 355px) {
+      .filter-btn[data-slot] { padding: 0 6px; font-size: 12.5px; }
+    }
+
+    /* A4 Печатење (Рецепти или само Совети) */
+    @media print {
+      .control-bar, .recipe-chevron, .prep-video-btn, .mini-edit-btn { display: none !important; }
+      .recipes-wrap { grid-template-columns: 1fr !important; }
+      .recipe-card.is-collapsed .recipe-body { display: block !important; }
+      .recipe-card, .ing-row, .servings-picker {
+        box-shadow: none !important;
+        background: #ffffff !important;
+        border-color: #64748b !important;
+        color: #000000 !important;
+      }
+      .recipe-card { break-inside: avoid; }
+
+      body.printing-tips .page-wrap { display: none !important; }
+      body.printing-tips .modal-backdrop {
+        position: static !important;
+        display: block !important;
+        height: auto !important;
+        padding: 0 !important;
+        background: transparent !important;
+        backdrop-filter: none !important;
+      }
+      body.printing-tips .sheet-modal {
+        max-width: 100% !important;
+        max-height: none !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+      }
+      body.printing-tips .modal-head { background: transparent !important; border-bottom: 1.5px solid #334155 !important; padding: 0 0 8px !important; }
+      body.printing-tips .print-only-ctx { display: inline !important; }
+      body.printing-tips .modal-head-actions { display: none !important; }
+      body.printing-tips .tip-item { background: transparent !important; border: 0 !important; border-bottom: 1px solid #cbd5e1 !important; border-radius: 0 !important; }
+      body.printing-tips .tip-ico-box { background: transparent !important; border: 0 !important; color: #000 !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-wrap">
+    <section class="doc-box mode-food" aria-label="Рецепти и подготовка на оброци">
+      <!-- ЛЕПЛИВ ГОРЕН КОМПЛЕТ -->
+      <div class="sticky-top-bar" id="stickyTopBar">
+        <header class="box-header">
+          <div class="header-left">
+            <a href="index.html" class="icon-btn" aria-label="Назад" title="Назад">
+              <i class="fa-solid fa-play fa-flip-horizontal" aria-hidden="true"></i>
+            </a>
+            <h1 class="box-title" data-i18n="recipes.title">РЕЦЕПТИ</h1>
+            <span class="counter-pill" id="recipesCounter" aria-live="polite">
+              <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+              <span>0</span>
+            </span>
+          </div>
+          <div class="header-actions">
+            <a href="market.html?from=recipes" class="header-btn basket-link-btn" id="basketLinkBtn" aria-label="Купи">
+              <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+              <span data-i18n="market.buy">Купи</span>
+              <span class="nav-buy-badge is-hidden" id="basketBuyBadge">0</span>
+            </a>
+          </div>
+        </header>
+
+        <!-- 3px жива лента за кујнска штоперица -->
+        <div class="box-progress-track" aria-hidden="true">
+          <div class="box-progress-fill" id="recipeProgressFill"></div>
+        </div>
+
+        <!-- Унифицирана штоперица без текст -->
+        <div class="app-timer-bar" id="kitchenTimerBar" role="status" aria-live="polite">
+          <div class="timer-info">
+            <i class="fa-solid fa-stopwatch timer-phase-ico" id="timerPhaseIcon" aria-hidden="true"></i>
+            <span class="timer-clock" id="timerClock">00:00</span>
+            <label class="timer-add-picker" for="timerAddSelect" title="Додај" aria-label="Додај">
+              <i class="fa-solid fa-plus timer-add-plus" aria-hidden="true"></i>
+              <i class="fa-solid fa-chevron-down timer-add-caret" aria-hidden="true"></i>
+              <select class="timer-add-select" id="timerAddSelect" aria-label="Додај"></select>
+            </label>
+          </div>
+          <div class="timer-controls">
+            <button type="button" class="timer-ctrl-btn timer-ctrl-btn--icon" id="timerRestartBtn" aria-label="Одново" title="Одново">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="timer-ctrl-btn timer-ctrl-btn--icon timer-ctrl-btn--primary" id="timerToggleBtn" aria-label="Пауза" title="Пауза">
+              <i class="fa-solid fa-pause" id="timerToggleIcon" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="timer-ctrl-btn timer-ctrl-btn--icon" id="timerNextBtn" aria-label="Следен чекор" title="Следен чекор">
+              <i class="fa-solid fa-forward-step" aria-hidden="true"></i>
+            </button>
+            <span class="timer-ctrl-divider" aria-hidden="true"></span>
+            <button type="button" class="timer-ctrl-btn timer-ctrl-btn--icon" id="timerMuteBtn" aria-label="Звук" title="Звук">
+              <i class="fa-solid fa-volume-low" id="timerMuteIcon" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="timer-ctrl-btn timer-ctrl-btn--icon" id="timerStopBtn" aria-label="Затвори" title="Затвори">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Контролна лента: Сите · Појадок · Ручек · Вечера | [🌿 Диета] ··· [⇕] -->
+        <div class="control-bar">
+          <div class="filter-group" role="tablist" aria-label="Филтер по оброк">
+            <button type="button" class="filter-btn filter-btn--all is-active" data-slot="all" role="tab" aria-selected="true">
+              <i class="fa-solid fa-list" aria-hidden="true"></i><span data-i18n="food.all">Сите</span>
+            </button>
+            <button type="button" class="filter-btn filter-btn--pojadok" data-slot="pojadok" role="tab" aria-selected="false">
+              <i class="fa-solid fa-sun" aria-hidden="true"></i><span data-i18n="food.slot.pojadok">Појадок</span>
+            </button>
+            <button type="button" class="filter-btn filter-btn--rucek" data-slot="rucek" role="tab" aria-selected="false">
+              <i class="fa-solid fa-bowl-food" aria-hidden="true"></i><span data-i18n="food.slot.rucek">Ручек</span>
+            </button>
+            <button type="button" class="filter-btn filter-btn--vecera" data-slot="vecera" role="tab" aria-selected="false">
+              <i class="fa-solid fa-moon" aria-hidden="true"></i><span data-i18n="food.slot.vecera">Вечера</span>
+            </button>
+
+            <span class="filter-divider" aria-hidden="true"></span>
+
+            <button type="button" class="filter-btn filter-btn--diet" id="dietOnlyBtn" aria-pressed="false" title="Филтер по активна исхрана">
+              <i class="fa-solid fa-leaf" aria-hidden="true"></i><span data-i18n="market.diet">Диета</span>
+            </button>
+          </div>
+
+          <button type="button" class="action-btn" id="toggleAllBtn" aria-label="Отвори" title="Отвори">
+            <i class="fa-solid fa-angles-down" id="toggleAllIcon" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="box-body">
+        <div class="recipes-wrap" id="recipesWrap" aria-live="polite"></div>
+
+        <!-- ДОЛНА ЛЕНТА: ПРИКАЖАНИ ··· [+ Додај] [💡 Совети] -->
+        <footer class="list-foot-bar">
+          <span class="list-foot-info" id="recipesFootInfo">Прикажани: 0/0</span>
+          <div class="foot-actions">
+            <button type="button" class="foot-btn foot-btn--add" id="openAddRecipeBtn">
+              <i class="fa-solid fa-plus" id="addRecipeBtnIco" aria-hidden="true"></i>
+              <span data-i18n="btn.add">Додај</span>
+            </button>
+            <button type="button" class="foot-btn foot-btn--tips" id="openTipsBtn">
+              <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+              <span data-i18n="btn.tips">Совети</span>
+            </button>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL 1: СОВЕТИ · ГОТВЕЊЕ ==================== -->
+  <div class="modal-backdrop" id="tipsModal" role="dialog" aria-modal="true" aria-labelledby="tipsModalTitle">
+    <div class="sheet-modal sheet-modal--tips">
+      <div class="modal-head">
+        <h2 class="modal-title" id="tipsModalTitle">
+          <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+          <span><span data-i18n="btn.tips">Совети</span><span class="print-only-ctx"> · Готвење</span></span>
+        </h2>
+        <div class="modal-head-actions">
+          <button type="button" class="icon-btn modal-head-btn--share" id="tipsShareBtn" aria-label="Сподели / Копирај">
+            <i class="fa-solid fa-share-nodes" id="tipsShareIcon" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="icon-btn modal-head-btn--print" id="tipsPrintBtn" aria-label="Печати">
+            <i class="fa-solid fa-print" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="icon-btn" data-close="tipsModal" aria-label="Затвори">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body" id="tipsModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: НОВ / УРЕДИ РЕЦЕПТ (PRO) ==================== -->
+  <div class="modal-backdrop" id="recipeFormModal" role="dialog" aria-modal="true" aria-labelledby="recipeFormTitle">
+    <div class="sheet-modal sheet-modal--edit">
+      <div class="modal-head">
+        <h2 class="modal-title" id="recipeFormTitle">
+          <i class="fa-solid fa-book-open" style="color:var(--green-accent);" aria-hidden="true"></i>
+          <span id="recipeFormHeading">Нов рецепт</span>
+        </h2>
+        <button type="button" class="icon-btn" data-close="recipeFormModal" aria-label="Затвори">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <label class="field-label" for="recTitleInput">Наслов</label>
+          <input type="text" class="field-input" id="recTitleInput" maxlength="64" placeholder="пр. Печен лосос со компир...">
+        </div>
+        <div class="form-row-2" id="recMetaRow">
+          <div>
+            <label class="field-label" for="recSlotSelect">Оброк</label>
+            <select class="field-select" id="recSlotSelect">
+              <option value="pojadok">Појадок</option>
+              <option value="rucek" selected>Ручек</option>
+              <option value="vecera">Вечера</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="recThemeSelect">Тип</label>
+            <select class="field-select" id="recThemeSelect">
+              <option value="vegan">Посно</option>
+              <option value="sea">Риба</option>
+              <option value="egg">Јајца</option>
+              <option value="meat">Месо</option>
+            </select>
+          </div>
+        </div>
+        <div id="recIngsField">
+          <label class="field-label" for="recIngsInput">Состојки (секоја во нов ред)</label>
+          <textarea class="field-textarea" id="recIngsInput" placeholder="Лосос — 1/4k&#10;Компир — 1/4k&#10;Лимон и маслиново — по вкус"></textarea>
+        </div>
+        <div id="recStepsField">
+          <label class="field-label" for="recStepsInput">Чекори (секој во нов ред)</label>
+          <textarea class="field-textarea" id="recStepsInput" placeholder="Печи на хартија (180°C) 18 минути&#10;Сервирај со лимон и маслиново"></textarea>
+        </div>
+        <button type="button" class="primary-action-btn" id="saveRecipeBtn" data-i18n="btn.save">Зачувај</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: PRO ПРЕГЛЕД ==================== -->
+  <div class="modal-backdrop" id="proModal" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+    <div class="sheet-modal sheet-modal--pro">
+      <div class="modal-head">
+        <h2 class="modal-title" id="proModalTitle">
+          <i class="fa-solid fa-crown" aria-hidden="true"></i>
+          <span>Дневен ритам · PRO</span>
+        </h2>
+        <button type="button" class="icon-btn" data-close="proModal" aria-label="Затвори">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <ul class="pro-feat-list">
+          <li class="pro-feat-item"><i class="fa-solid fa-plus" aria-hidden="true"></i> Додавај неограничени сопствени рецепти со тајмери</li>
+          <li class="pro-feat-item"><i class="fa-solid fa-pen" aria-hidden="true"></i> Уредувај наслови и состојки на постоечките рецепти</li>
+          <li class="pro-feat-item"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Автоматско означување на алергени и сите 4 диети</li>
+          <li class="pro-feat-item"><i class="fa-solid fa-cloud" aria-hidden="true"></i> Cloud синхронизација на рецепти и корпа</li>
+        </ul>
+        <button type="button" class="primary-action-btn primary-action-btn--gold" id="unlockProBetaBtn">
+          Отклучи PRO (бета тест)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1-редна инфо-лента (Варијанта А) -->
+  <div class="app-toast" id="appToast" role="status" aria-live="polite">
+    <span class="app-toast-text" id="appToastText"></span>
+    <button type="button" class="toast-close-btn" id="toastCloseBtn" data-i18n="btn.ok">Добро</button>
+  </div>
+
+  <!-- МОДУЛАРНА БАЗА + ПРЕВОДИ + CORE МОТОРИ -->
+  <script src="data/config.js"></script>
+  <script src="data/market.js"></script>
+  <script src="data/recipes.js"></script>
+  <script src="data/exercises.js"></script>
+  <script src="data/schedule.js"></script>
+  <script src="core/i18n.js"></script>
+  <script src="lang/mk.js"></script>
+  <script src="lang/en.js"></script>
+  <script src="core/store.js"></script>
+  <script src="core/audio.js"></script>
+  <script src="core/helpers.js"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var DATA = window.DR_DATA;
+      var STORE = window.DR_STORE;
+      var AUDIO = window.DR_AUDIO;
+      var H = window.DR_HELPERS;
+      var I18N = window.DR_I18N;
+
+      var recipesWrapEl = document.getElementById("recipesWrap");
+
+      if (!DATA || !STORE || !H) {
+        if (recipesWrapEl) {
+          recipesWrapEl.innerHTML =
+            '<div class="empty-state">' +
+              '<i class="fa-solid fa-triangle-exclamation" style="color:var(--green-accent);" aria-hidden="true"></i>' +
+              '<p class="empty-state-title">Не се вчитани data/ или core/ модулите</p>' +
+              '<p class="empty-state-sub">Провери ја структурата на папките: data/, core/, lang/, styles/.</p>' +
+            '</div>';
+        }
+        return;
+      }
+
+      H.registerOfflineSW();
+
+      var CFG = DATA.CONFIG || {};
+      var COOKING_HINTS = (DATA.HINTS && DATA.HINTS.cooking) || [];
+      var targetRecipeId = null;
+      var editingRecipeId = null;
+      var toastTimerId = null;
+
+      var THEME_META = {
+        vegan: { label: "Посно", icon: "fa-seedling",       colorClass: "ic-vegan" },
+        sea:   { label: "Риба",  icon: "fa-fish",           colorClass: "ic-sea" },
+        egg:   { label: "Јајца", icon: "fa-egg",            colorClass: "ic-egg" },
+        meat:  { label: "Месо",  icon: "fa-drumstick-bite", colorClass: "ic-meat" }
+      };
+
+      function t(key, vars, fb) { return I18N ? I18N.t(key, vars, fb) : (fb || key); }
+      function tr(sec, id, field, fb) { return I18N ? I18N.tr(sec, id, field, fb) : (fb || ""); }
+      function emitSound(ev, opts) { if (AUDIO && typeof AUDIO.playEventSound === "function") AUDIO.playEventSound(ev, opts); }
+
+      /* DOM референци */
+      var recipesCounterEl = document.getElementById("recipesCounter");
+      var basketLinkBtnEl = document.getElementById("basketLinkBtn");
+      var basketBuyBadgeEl = document.getElementById("basketBuyBadge");
+      var recipeProgressFillEl = document.getElementById("recipeProgressFill");
+      var filterBtns = document.querySelectorAll(".filter-btn[data-slot]");
+      var dietOnlyBtnEl = document.getElementById("dietOnlyBtn");
+      var toggleAllBtnEl = document.getElementById("toggleAllBtn");
+      var toggleAllIconEl = document.getElementById("toggleAllIcon");
+
+      var kitchenTimerBarEl = document.getElementById("kitchenTimerBar");
+      var timerPhaseIconEl = document.getElementById("timerPhaseIcon");
+      var timerClockEl = document.getElementById("timerClock");
+      var timerAddSelectEl = document.getElementById("timerAddSelect");
+      var timerRestartBtnEl = document.getElementById("timerRestartBtn");
+      var timerToggleBtnEl = document.getElementById("timerToggleBtn");
+      var timerToggleIconEl = document.getElementById("timerToggleIcon");
+      var timerNextBtnEl = document.getElementById("timerNextBtn");
+      var timerMuteBtnEl = document.getElementById("timerMuteBtn");
+      var timerMuteIconEl = document.getElementById("timerMuteIcon");
+      var timerStopBtnEl = document.getElementById("timerStopBtn");
+
+      var recipesFootInfoEl = document.getElementById("recipesFootInfo");
+      var openAddRecipeBtnEl = document.getElementById("openAddRecipeBtn");
+      var addRecipeBtnIcoEl = document.getElementById("addRecipeBtnIco");
+
+      var appToastEl = document.getElementById("appToast");
+      var appToastTextEl = document.getElementById("appToastText");
+      var toastCloseBtnEl = document.getElementById("toastCloseBtn");
+
+      /* =====================================================================
+         1. МОДАЛИ, ТОАСТ И СТАТИЧНИ ПРЕВОДИ
+         ===================================================================== */
+      function openModal(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add("is-open");
+        document.body.classList.add("modal-open");
+      }
+
+      function closeModal(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove("is-open");
+        if (!document.querySelector(".modal-backdrop.is-open")) {
+          document.body.classList.remove("modal-open", "printing-tips");
+        }
+      }
+
+      document.querySelectorAll("[data-close]").forEach(function (btn) {
+        btn.addEventListener("click", function () { closeModal(btn.getAttribute("data-close")); });
+      });
+      document.querySelectorAll(".modal-backdrop").forEach(function (bd) {
+        bd.addEventListener("click", function (e) { if (e.target === bd) closeModal(bd.id); });
+      });
+
+      function hideToast() {
+        if (toastTimerId) { clearTimeout(toastTimerId); toastTimerId = null; }
+        appToastEl.classList.remove("is-visible");
+      }
+
+      function showToast(msg, isError) {
+        if (toastTimerId) { clearTimeout(toastTimerId); toastTimerId = null; }
+        appToastTextEl.textContent = msg;
+        appToastEl.classList.toggle("is-error", Boolean(isError));
+        var dur = STORE.getToastDurationMs(false);
+        if (dur > 0) toastTimerId = setTimeout(hideToast, dur);
+        appToastEl.classList.add("is-visible");
+      }
+
+      toastCloseBtnEl.addEventListener("click", hideToast);
+
+      function applyStaticTranslations() {
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n");
+          if (key) el.textContent = t(key, null, el.textContent);
+        });
+        document.title = t("recipes.title", null, "РЕЦЕПТИ") + " · " + t("app.name", null, "Дневен ритам");
+        document.getElementById("unlockProBetaBtn").textContent = STORE.getPlan() === "free"
+          ? t("plan.unlockBtn", null, "Отклучи PRO (бета тест)")
+          : t("plan.lockBtn", null, "Врати на Бесплатна (тест)");
+      }
+
+      function clampServings(val) {
+        var n = parseInt(val, 10);
+        if (isNaN(n) || n < 1) return 1;
+        return Math.min(4, n);
+      }
+
+      function formatServingsLabel(n) {
+        return n === 1 ? t("food.servingOne", null, "1 порција") : t("food.servingsMany", { n: n }, n + " порции");
+      }
+
+      function updateBasketBuyBadge() {
+        var count = H.countValidBasketBuy(false);
+        basketBuyBadgeEl.textContent = String(count);
+        basketBuyBadgeEl.classList.toggle("is-hidden", count === 0);
+      }
+
+      basketLinkBtnEl.addEventListener("click", function () {
+        var hasBuy = H.countValidBasketBuy(false) > 0;
+        STORE.saveBasket({ filter: hasBuy ? "missing" : "all" });
+      });
+
+      /* =====================================================================
+         2. РЕАЛЕН Date.now() КУЈНСКИ ТАЈМЕР + WAKELOCK + BROADCAST CHANNEL
+         ===================================================================== */
+      var timer = {
+        activeKey: null,
+        recipeId: null,
+        stepIdx: 0,
+        totalSteps: 1,
+        baseSec: 0,
+        initialSec: 0,
+        remainingSec: 0,
+        endAt: 0,
+        lastTickSec: -1,
+        running: false,
+        done: false,
+        intervalId: null
+      };
+
+      var TAB_ID = "rc_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      var timerChannel = null;
+      try {
+        if (typeof BroadcastChannel === "function") {
+          timerChannel = new BroadcastChannel("dneven_ritam_timer");
+          timerChannel.onmessage = function (e) {
+            if (e && e.data && e.data.type === "timer_started" && e.data.tabId !== TAB_ID && timer.activeKey) {
+              stopTimer();
+            }
+          };
+        }
+      } catch (err) {}
+
+      var wakeLockSentinel = null;
+      function requestWakeLock() {
+        try {
+          if (navigator.wakeLock && typeof navigator.wakeLock.request === "function" && !wakeLockSentinel) {
+            navigator.wakeLock.request("screen").then(function (s) {
+              wakeLockSentinel = s;
+              s.addEventListener("release", function () { wakeLockSentinel = null; });
+            }).catch(function () {});
+          }
+        } catch (err) {}
+      }
+      function releaseWakeLock() {
+        try {
+          if (wakeLockSentinel) { wakeLockSentinel.release().catch(function () {}); wakeLockSentinel = null; }
+        } catch (err) {}
+      }
+
+      function syncMuteBtnUI() {
+        var mode = STORE.getSoundMode();
+        var muted = mode === "off";
+        var ico = AUDIO ? AUDIO.getSoundModeIcon(mode) : "fa-volume-low";
+        timerMuteBtnEl.classList.toggle("is-muted", muted);
+        timerMuteBtnEl.setAttribute("aria-pressed", muted ? "true" : "false");
+        timerMuteBtnEl.title = t("settings.sound", null, "Звук") + " · " + t("sound." + mode, null, mode);
+        timerMuteIconEl.className = "fa-solid " + ico;
+      }
+
+      timerMuteBtnEl.addEventListener("click", function () {
+        var next = STORE.cycleSoundMode();
+        syncMuteBtnUI();
+        if (next !== "off" && AUDIO) AUDIO.playSoundPreview(next);
+        showToast(t("settings.sound", null, "Звук") + " · " + t("sound." + next, null, next));
+      });
+
+      function populateTimerAddOptions() {
+        timerAddSelectEl.innerHTML = "";
+        var ph = document.createElement("option");
+        ph.value = ""; ph.disabled = true; ph.selected = true;
+        ph.textContent = t("timer.add", null, "Додај");
+        timerAddSelectEl.appendChild(ph);
+
+        H.getTimerAddOptions().forEach(function (opt) {
+          var el = document.createElement("option");
+          el.value = String(opt.sec);
+          el.textContent = opt.label;
+          timerAddSelectEl.appendChild(el);
+        });
+      }
+
+      function getStepSeconds(step) {
+        var secs = (step && step.time) ? H.parseHMS(step.time) : 60;
+        return secs > 0 ? secs : 60;
+      }
+
+      function syncTimerUI() {
+        var hasTimer = Boolean(timer.activeKey);
+        kitchenTimerBarEl.classList.toggle("is-active", hasTimer);
+        kitchenTimerBarEl.classList.toggle("is-done", timer.done);
+        syncMuteBtnUI();
+
+        var pct = 100;
+        if (hasTimer && !timer.done) {
+          var total = Math.max(1, timer.initialSec || timer.baseSec || 1);
+          pct = Math.max(0, Math.min(100, ((total - timer.remainingSec) / total) * 100));
+        }
+        recipeProgressFillEl.style.width = pct.toFixed(1) + "%";
+
+        if (hasTimer) {
+          timerClockEl.textContent = H.formatTime(timer.remainingSec, "stopwatch");
+          var phaseIco = H.getTimerPhaseIcon(timer.done ? "done" : "work", 0, timer.initialSec);
+          timerPhaseIconEl.className = "fa-solid " + phaseIco + " timer-phase-ico";
+
+          timerToggleBtnEl.disabled = timer.done;
+          timerToggleBtnEl.classList.toggle("is-disabled", timer.done);
+          timerToggleIconEl.className = "fa-solid " + (timer.running ? "fa-pause" : "fa-play");
+
+          var hasNext = timer.stepIdx + 1 < timer.totalSteps;
+          timerNextBtnEl.disabled = !hasNext;
+          timerNextBtnEl.classList.toggle("is-disabled", !hasNext);
+        }
+
+        document.querySelectorAll(".step-timer-btn").forEach(function (btn) {
+          var key = btn.getAttribute("data-timer-key");
+          var baseLbl = btn.getAttribute("data-base-label");
+          var isThis = hasTimer && key === timer.activeKey;
+          btn.classList.toggle("is-running", isThis && !timer.done);
+          btn.classList.toggle("is-done", isThis && timer.done);
+          var sp = btn.querySelector("span");
+          if (sp) sp.textContent = isThis ? (timer.done ? t("timer.readyDone", null, "Готово") : H.formatTime(timer.remainingSec, "stopwatch")) : baseLbl;
+        });
+      }
+
+      function stopTimer() {
+        releaseWakeLock();
+        if (AUDIO) AUDIO.stopAlarm();
+        if (timer.intervalId) { clearInterval(timer.intervalId); timer.intervalId = null; }
+        timer.activeKey = null;
+        timer.recipeId = null;
+        timer.running = false;
+        timer.done = false;
+        syncTimerUI();
+      }
+
+      function syncTimerFromClock(fromReturn) {
+        if (!timer.activeKey || !timer.running || timer.done) return;
+        var now = Date.now();
+        if (!timer.endAt) timer.endAt = now + timer.remainingSec * 1000;
+        var remMs = timer.endAt - now;
+
+        if (remMs <= 0) {
+          var overdue = now - timer.endAt;
+          timer.remainingSec = 0;
+          timer.endAt = 0;
+          timer.lastTickSec = 0;
+          timer.running = false;
+          timer.done = true;
+          releaseWakeLock();
+          if (timer.intervalId) { clearInterval(timer.intervalId); timer.intervalId = null; }
+          if (overdue <= 30000 && AUDIO) AUDIO.startAlarm();
+          syncTimerUI();
+          return;
+        }
+
+        var nextSec = Math.max(1, Math.ceil(remMs / 1000));
+        if (nextSec !== timer.remainingSec) {
+          timer.remainingSec = nextSec;
+          if (document.visibilityState === "visible" && !fromReturn && nextSec !== timer.lastTickSec && AUDIO) {
+            AUDIO.playClockTick(nextSec, { isExercise: false });
+          }
+          timer.lastTickSec = nextSec;
+          syncTimerUI();
+        }
+      }
+
+      function runTimerInterval() {
+        if (timer.intervalId) clearInterval(timer.intervalId);
+        timer.intervalId = setInterval(function () {
+          if (timer.running) syncTimerFromClock(false);
+        }, 250);
+      }
+
+      function startTimer(recipeId, stepIdx, forceRestart) {
+        var recipe = H.getRecipeById(recipeId);
+        var steps = (recipe && Array.isArray(recipe.steps)) ? recipe.steps : [];
+        if (!steps.length) return;
+        var idx = Math.max(0, Math.min(steps.length - 1, parseInt(stepIdx, 10) || 0));
+        var key = recipe.id + "::step::" + idx;
+        var secs = getStepSeconds(steps[idx]);
+
+        if (AUDIO) { AUDIO.unlockAudio(); AUDIO.stopAlarm(); }
+        if (!forceRestart && timer.activeKey === key && !timer.done) {
+          toggleTimerPause();
+          return;
+        }
+        if (timerChannel) {
+          try { timerChannel.postMessage({ type: "timer_started", tabId: TAB_ID }); } catch (err) {}
+        }
+
+        timer.activeKey = key;
+        timer.recipeId = recipe.id;
+        timer.stepIdx = idx;
+        timer.totalSteps = steps.length;
+        timer.baseSec = secs;
+        timer.initialSec = secs;
+        timer.remainingSec = secs;
+        timer.endAt = Date.now() + secs * 1000;
+        timer.lastTickSec = secs;
+        timer.running = true;
+        timer.done = false;
+        requestWakeLock();
+        if (AUDIO) AUDIO.vibrateSafe(15);
+        runTimerInterval();
+        syncTimerUI();
+      }
+
+      function toggleTimerPause() {
+        if (!timer.activeKey || timer.done) return;
+        if (AUDIO) AUDIO.stopAlarm();
+        if (timer.running) {
+          if (timer.endAt) timer.remainingSec = Math.max(1, Math.ceil((timer.endAt - Date.now()) / 1000));
+          timer.endAt = 0;
+          timer.running = false;
+          if (timer.intervalId) { clearInterval(timer.intervalId); timer.intervalId = null; }
+          releaseWakeLock();
+        } else {
+          if (AUDIO) AUDIO.unlockAudio();
+          timer.running = true;
+          timer.endAt = Date.now() + timer.remainingSec * 1000;
+          timer.lastTickSec = timer.remainingSec;
+          requestWakeLock();
+          runTimerInterval();
+        }
+        syncTimerUI();
+      }
+
+      timerRestartBtnEl.addEventListener("click", function () {
+        if (!timer.activeKey) return;
+        startTimer(timer.recipeId, timer.stepIdx, true);
+      });
+      timerToggleBtnEl.addEventListener("click", toggleTimerPause);
+      timerNextBtnEl.addEventListener("click", function () {
+        if (timer.activeKey && timer.stepIdx + 1 < timer.totalSteps) {
+          startTimer(timer.recipeId, timer.stepIdx + 1, true);
+        }
+      });
+      timerAddSelectEl.addEventListener("change", function () {
+        var addSec = parseInt(timerAddSelectEl.value, 10) || 0;
+        timerAddSelectEl.value = "";
+        if (!timer.activeKey || addSec <= 0) return;
+        if (AUDIO) AUDIO.stopAlarm();
+        if (timer.done) {
+          timer.done = false;
+          timer.running = true;
+          timer.initialSec = addSec;
+          timer.remainingSec = addSec;
+          timer.endAt = Date.now() + addSec * 1000;
+          timer.lastTickSec = addSec;
+          requestWakeLock();
+          runTimerInterval();
+        } else {
+          timer.remainingSec += addSec;
+          if (timer.running && timer.endAt) timer.endAt += addSec * 1000;
+          timer.initialSec = Math.max(timer.initialSec + addSec, timer.remainingSec);
+        }
+        emitSound("add");
+        syncTimerUI();
+      });
+      timerStopBtnEl.addEventListener("click", stopTimer);
+
+      /* =====================================================================
+         3. КОРПА-ПОВРЗУВАЊЕ, ФИЛТРИ И ГЛАВЕН РЕНДЕР
+         ===================================================================== */
+      function isIngredientInBasket(ing, basket) {
+        if (!ing || !Array.isArray(ing.marketIds) || !ing.marketIds.length) return false;
+        return ing.marketIds.some(function (id) { return Boolean(basket.toBuy && basket.toBuy[id]); });
+      }
+
+      function toggleIngredientInBasket(ing) {
+        if (!ing || !Array.isArray(ing.marketIds) || !ing.marketIds.length) return;
+        var basket = STORE.getBasket();
+        var nextBuy = Object.assign({}, basket.toBuy || {});
+        var currentlyIn = isIngredientInBasket(ing, basket);
+
+        ing.marketIds.forEach(function (id) {
+          if (currentlyIn) delete nextBuy[id];
+          else nextBuy[id] = true;
+        });
+        STORE.saveBasket({ toBuy: nextBuy });
+        var count = H.countValidBasketBuy(false);
+        emitSound(currentlyIn ? "remove" : "add");
+        showToast(currentlyIn
+          ? t("toast.buyRemoved", { n: count }, "Отстрането од Купи (" + count + ")")
+          : t("toast.buyAdded", { n: count }, "Додадено во Купи (" + count + ")"));
+        updateBasketBuyBadge();
+        renderAll();
+      }
+
+      function applyUrlParams() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var s = params.get("slot");
+          var id = params.get("id");
+          var rUI = STORE.getRecipesUI();
+          var patch = {};
+
+          if (["all", "pojadok", "rucek", "vecera"].indexOf(s) !== -1) patch.slot = s;
+          if (id && H.getRecipeById(id)) {
+            targetRecipeId = id;
+            var openMap = {};
+            openMap[id] = true;
+            patch.openIds = openMap;
+            /* Ако рецептот не е во тековната диета, исклучи диета-филтер за сигурно да се отвори */
+            if (rUI.dietOnly && !H.isItemInDiet(H.getRecipeById(id), STORE.getDietId())) {
+              patch.dietOnly = false;
+            }
+          } else if (!rUI.openIds || !Object.keys(rUI.openIds).length) {
+            var allR = H.getRecipes();
+            if (allR.length) {
+              var defOpen = {};
+              defOpen[allR[0].id] = true;
+              patch.openIds = defOpen;
+            }
+          }
+          if (Object.keys(patch).length) STORE.saveRecipesUI(patch);
+        } catch (err) {}
+      }
+
+      function getVisibleRecipes(allRecipes, rUI, dietId) {
+        return allRecipes.filter(function (r) {
+          if (rUI.slot && rUI.slot !== "all" && r.slot !== rUI.slot) return false;
+          if (rUI.dietOnly && !r.custom && !H.isItemInDiet(r, dietId)) return false;
+          return true;
+        });
+      }
+
+      function hasAnyOpen(list, openIds) {
+        for (var i = 0; i < list.length; i++) {
+          if (openIds && openIds[list[i].id]) return true;
+        }
+        return false;
+      }
+
+      function renderAll() {
+        var allRecipes = H.getRecipes();
+        var rUI = STORE.getRecipesUI();
+        var basket = STORE.getBasket();
+        var dietId = STORE.getDietId();
+        var activeAllergens = STORE.can("allergenFilter") ? STORE.getAllergens() : [];
+        var canCustom = STORE.can("customRecipes");
+        var canEdit = STORE.can("editExisting");
+
+        var visible = getVisibleRecipes(allRecipes, rUI, dietId);
+        var openIds = rUI.openIds || {};
+        var servingsById = rUI.servingsById || {};
+
+        recipesWrapEl.innerHTML = "";
+        var targetCardEl = null;
+
+        visible.forEach(function (recipe) {
+          var isOpen = Boolean(openIds[recipe.id]);
+          var themeKey = recipe.theme || recipe.diet || "vegan";
+          var tMeta = THEME_META[themeKey] || THEME_META.vegan;
+          var hasAllergen = H.hasAllergenConflict(recipe, activeAllergens);
+          var titleLoc = recipe.custom ? recipe.title : tr("recipes", recipe.id, "title", recipe.title);
+          var servings = clampServings(servingsById[recipe.id]);
+
+          var card = document.createElement("article");
+          card.className = "recipe-card" + (isOpen ? "" : " is-collapsed") + (hasAllergen ? " has-allergen" : "");
+          card.id = "recipe-" + recipe.id;
+          if (recipe.id === targetRecipeId) targetCardEl = card;
+
+          var header = document.createElement("button");
+          header.type = "button";
+          header.className = "recipe-header";
+          header.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          header.innerHTML =
+            '<span class="recipe-icon ' + tMeta.colorClass + '" title="' + tMeta.label + '"><i class="fa-solid ' + tMeta.icon + '" aria-hidden="true"></i></span>' +
+            '<span class="recipe-title-group"><span class="recipe-title"></span>' +
+              (hasAllergen ? '<i class="fa-solid fa-triangle-exclamation allergen-inline-ico" title="' + t("settings.allergens", null, "Алерген") + '" aria-hidden="true"></i>' : '') +
+            '</span>' +
+            '<span class="recipe-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-up"></i></span>';
+          header.querySelector(".recipe-title").textContent = titleLoc;
+
+          header.addEventListener("click", function () {
+            var nextMap = Object.assign({}, STORE.getRecipesUI().openIds || {});
+            var nextOpen = !Boolean(nextMap[recipe.id]);
+            if (nextOpen) nextMap[recipe.id] = true;
+            else delete nextMap[recipe.id];
+            STORE.saveRecipesUI({ openIds: nextMap });
+            emitSound(nextOpen ? "add" : "remove");
+            renderAll();
+          });
+
+          var body = document.createElement("div");
+          body.className = "recipe-body";
+
+          /* Алатки: [🍽 1 порција] [✏️/🗑] ··· [▶ Видео] */
+          var toolsRow = document.createElement("div");
+          toolsRow.className = "recipe-tools-row";
+
+          var toolsLeft = document.createElement("div");
+          toolsLeft.className = "tools-left";
+
+          var sPicker = document.createElement("label");
+          sPicker.className = "servings-picker";
+          var sLbl = document.createElement("span");
+          sLbl.className = "servings-picker-label";
+          sLbl.textContent = formatServingsLabel(servings);
+          var sSel = document.createElement("select");
+          sSel.className = "servings-select";
+          sSel.setAttribute("aria-label", titleLoc);
+          for (var sv = 1; sv <= 4; sv++) {
+            var opt = document.createElement("option");
+            opt.value = String(sv);
+            opt.textContent = formatServingsLabel(sv);
+            if (sv === servings) opt.selected = true;
+            sSel.appendChild(opt);
+          }
+          sPicker.innerHTML = '<i class="fa-solid fa-utensils servings-picker-ico" aria-hidden="true"></i>';
+          sPicker.appendChild(sLbl);
+          sPicker.appendChild(sSel);
+          toolsLeft.appendChild(sPicker);
+
+          /* Копче ✏️ Уреди (PRO) */
+          var editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "mini-edit-btn mini-edit-btn--icon" + (canEdit ? "" : " is-locked");
+          editBtn.title = t("btn.edit", null, "Уреди");
+          editBtn.innerHTML = '<i class="fa-solid ' + (canEdit ? "fa-pen" : "fa-lock") + '" aria-hidden="true"></i>';
+          editBtn.addEventListener("click", function () {
+            if (!canEdit) { openModal("proModal"); return; }
+            openEditRecipeModal(recipe);
+          });
+          toolsLeft.appendChild(editBtn);
+
+          if (recipe.custom) {
+            var delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "mini-edit-btn mini-edit-btn--icon";
+            delBtn.title = t("btn.delete", null, "Избриши");
+            delBtn.innerHTML = '<i class="fa-solid fa-trash-can" style="color:var(--buy-accent);" aria-hidden="true"></i>';
+            delBtn.addEventListener("click", function () {
+              STORE.deleteCustomItem("recipes", recipe.id);
+              emitSound("remove");
+              renderAll();
+              showToast(t("btn.delete", null, "Избришано"));
+            });
+            toolsLeft.appendChild(delBtn);
+          }
+
+          var toolsRight = document.createElement("div");
+          toolsRight.className = "tools-right";
+          var vUrl = H.buildYouTubeUrl(recipe, titleLoc);
+          if (vUrl) {
+            var vBtn = document.createElement("a");
+            vBtn.className = "prep-video-btn";
+            vBtn.href = vUrl;
+            vBtn.target = "_blank";
+            vBtn.rel = "noopener noreferrer";
+            vBtn.innerHTML = '<i class="fa-brands fa-youtube" aria-hidden="true"></i><span>' + t("btn.video", null, "Видео") + '</span>';
+            toolsRight.appendChild(vBtn);
+          }
+
+          toolsRow.appendChild(toolsLeft);
+          toolsRow.appendChild(toolsRight);
+          body.appendChild(toolsRow);
+
+          /* Состојки + Чекори (хронолошки пар-по-пар) */
+          function createIngRow(ing) {
+            var hasLinks = Array.isArray(ing.marketIds) && ing.marketIds.length > 0;
+            var inBuy = hasLinks && isIngredientInBasket(ing, basket);
+            var scaled = H.scaleRecipeQty(ing.qty, servings);
+            if (scaled === "по вкус") scaled = t("food.byTaste", null, "по вкус");
+
+            var row = document.createElement("div");
+            row.className = "ing-row" + (inBuy ? " is-to-buy" : "") + (!hasLinks ? " is-static" : "");
+            if (hasLinks) {
+              row.setAttribute("role", "checkbox");
+              row.setAttribute("tabindex", "0");
+              row.setAttribute("aria-checked", inBuy ? "true" : "false");
+            }
+
+            var left = document.createElement("span");
+            left.className = "ing-left";
+            left.innerHTML = (hasLinks ? '<span class="buy-box" aria-hidden="true"><i class="fa-solid fa-cart-shopping"></i></span>' : '') + '<span class="ing-name"></span>';
+            var ingDisplay = ing.name;
+            if (I18N && I18N.getLanguage() !== "mk" && hasLinks && ing.marketIds.length === 1) {
+              var trIng = tr("market", ing.marketIds[0], null, "");
+              if (trIng) ingDisplay = trIng;
+            }
+            left.querySelector(".ing-name").textContent = ingDisplay;
+
+            var qtySp = document.createElement("span");
+            qtySp.className = "ing-qty";
+            qtySp.setAttribute("data-base-qty", String(ing.qty || ""));
+            qtySp.textContent = scaled;
+
+            row.appendChild(left);
+            row.appendChild(qtySp);
+
+            if (hasLinks) {
+              var toggleFn = function () { toggleIngredientInBasket(ing); };
+              row.addEventListener("click", toggleFn);
+              row.addEventListener("keydown", function (e) {
+                if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleFn(); }
+              });
+            }
+            return row;
+          }
+
+          function createStepRow(step, sIdx) {
+            var secs = getStepSeconds(step);
+            var tKey = recipe.id + "::step::" + sIdx;
+            var lbl = H.formatTime(secs, "stopwatch");
+
+            var pairStep = document.createElement("div");
+            pairStep.className = "pair-step";
+
+            var tBtn = document.createElement("button");
+            tBtn.type = "button";
+            tBtn.className = "step-timer-btn";
+            tBtn.setAttribute("data-timer-key", tKey);
+            tBtn.setAttribute("data-base-label", lbl);
+            tBtn.innerHTML = '<i class="fa-solid fa-stopwatch" aria-hidden="true"></i><span>' + lbl + '</span>';
+            tBtn.addEventListener("click", function (e) {
+              e.stopPropagation();
+              startTimer(recipe.id, sIdx, false);
+            });
+
+            var txt = document.createElement("span");
+            txt.className = "pair-step-text";
+            txt.textContent = step.text || "";
+
+            pairStep.appendChild(tBtn);
+            pairStep.appendChild(txt);
+            return pairStep;
+          }
+
+          var ings = recipe.ingredients || [];
+          var steps = recipe.steps || [];
+          var hasPairing = steps.length > 0 && ings.some(function (x) { return typeof x.step === "number"; });
+
+          var flow = document.createElement("div");
+          flow.className = "recipe-flow";
+
+          if (hasPairing) {
+            var byStep = {};
+            var orphans = [];
+            ings.forEach(function (ing) {
+              if (typeof ing.step === "number" && ing.step >= 0 && ing.step < steps.length) {
+                if (!byStep[ing.step]) byStep[ing.step] = [];
+                byStep[ing.step].push(ing);
+              } else {
+                orphans.push(ing);
+              }
+            });
+            steps.forEach(function (stp, sIdx) {
+              var pair = document.createElement("div");
+              pair.className = "recipe-pair";
+              if (byStep[sIdx] && byStep[sIdx].length) {
+                var pi = document.createElement("div");
+                pi.className = "pair-ings";
+                byStep[sIdx].forEach(function (ing) { pi.appendChild(createIngRow(ing)); });
+                pair.appendChild(pi);
+              }
+              pair.appendChild(createStepRow(stp, sIdx));
+              flow.appendChild(pair);
+            });
+            if (orphans.length) {
+              var op = document.createElement("div");
+              op.className = "recipe-pair";
+              var oi = document.createElement("div");
+              oi.className = "pair-ings";
+              orphans.forEach(function (ing) { oi.appendChild(createIngRow(ing)); });
+              op.appendChild(oi);
+              flow.appendChild(op);
+            }
+          } else {
+            if (ings.length) {
+              var pIngs = document.createElement("div");
+              pIngs.className = "recipe-pair";
+              var listIng = document.createElement("div");
+              listIng.className = "pair-ings";
+              ings.forEach(function (ing) { listIng.appendChild(createIngRow(ing)); });
+              pIngs.appendChild(listIng);
+              flow.appendChild(pIngs);
+            }
+            steps.forEach(function (stp, sIdx) {
+              var pStp = document.createElement("div");
+              pStp.className = "recipe-pair";
+              pStp.appendChild(createStepRow(stp, sIdx));
+              flow.appendChild(pStp);
+            });
+          }
+
+          body.appendChild(flow);
+
+          sSel.addEventListener("change", function () {
+            var nextSv = clampServings(sSel.value);
+            var nextMap = Object.assign({}, STORE.getRecipesUI().servingsById || {});
+            if (nextSv === 1) delete nextMap[recipe.id];
+            else nextMap[recipe.id] = nextSv;
+            STORE.saveRecipesUI({ servingsById: nextMap });
+            emitSound("add");
+            sLbl.textContent = formatServingsLabel(nextSv);
+            body.querySelectorAll(".ing-qty[data-base-qty]").forEach(function (node) {
+              var sc = H.scaleRecipeQty(node.getAttribute("data-base-qty") || "", nextSv);
+              node.textContent = sc === "по вкус" ? t("food.byTaste", null, "по вкус") : sc;
+            });
+          });
+
+          card.appendChild(header);
+          card.appendChild(body);
+          recipesWrapEl.appendChild(card);
+        });
+
+        if (visible.length === 0) {
+          recipesWrapEl.innerHTML =
+            '<div class="empty-state">' +
+              '<i class="fa-solid fa-book-open" style="color:var(--green-accent);" aria-hidden="true"></i>' +
+              '<p class="empty-state-title">Нема рецепти за овој филтер.</p>' +
+            '</div>';
+        }
+
+        /* Синхронизација на хедер, филтри и долна лента */
+        recipesCounterEl.innerHTML = '<i class="fa-solid fa-book-open" aria-hidden="true"></i><span>' + visible.length + '</span>';
+
+        filterBtns.forEach(function (btn) {
+          var act = btn.getAttribute("data-slot") === (rUI.slot || "all");
+          btn.classList.toggle("is-active", act);
+          btn.setAttribute("aria-selected", act ? "true" : "false");
+        });
+        dietOnlyBtnEl.classList.toggle("is-active", Boolean(rUI.dietOnly));
+        dietOnlyBtnEl.setAttribute("aria-pressed", rUI.dietOnly ? "true" : "false");
+
+        var anyOpen = hasAnyOpen(visible, openIds);
+        toggleAllIconEl.className = "fa-solid " + (anyOpen ? "fa-angles-up" : "fa-angles-down");
+        toggleAllBtnEl.title = anyOpen ? t("btn.collapseAll", null, "Собери") : t("btn.expandAll", null, "Отвори");
+
+        openAddRecipeBtnEl.classList.toggle("is-locked", !canCustom);
+        addRecipeBtnIcoEl.className = "fa-solid " + (canCustom ? "fa-plus" : "fa-lock");
+
+        var prefixParts = [];
+        if (rUI.slot && rUI.slot !== "all") prefixParts.push(t("food.slot." + rUI.slot, null, rUI.slot));
+        if (rUI.dietOnly) prefixParts.push(t("diet." + dietId, null, dietId));
+        var prefix = prefixParts.length ? (prefixParts.join(" · ") + " · ") : "";
+        recipesFootInfoEl.textContent = prefix + t("market.shown", { shown: visible.length, total: allRecipes.length }, "Прикажани: " + visible.length + "/" + allRecipes.length);
+
+        updateBasketBuyBadge();
+        syncTimerUI();
+
+        if (targetCardEl) {
+          var scrollTarget = targetCardEl;
+          targetRecipeId = null;
+          scrollTarget.classList.add("is-highlighted");
+          setTimeout(function () { scrollTarget.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+          setTimeout(function () { scrollTarget.classList.remove("is-highlighted"); }, 1800);
+        }
+      }
+
+      /* =====================================================================
+         4. ФИЛТРИ, + ДОДАЈ / ✏️ УРЕДИ РЕЦЕПТ И СОВЕТИ
+         ===================================================================== */
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var nextSlot = btn.getAttribute("data-slot") || "all";
+          if (STORE.getRecipesUI().slot !== nextSlot && nextSlot !== "all") emitSound("tab", { active: true });
+          STORE.saveRecipesUI({ slot: nextSlot });
+          renderAll();
+        });
+      });
+
+      dietOnlyBtnEl.addEventListener("click", function () {
+        var nextDietOnly = !Boolean(STORE.getRecipesUI().dietOnly);
+        STORE.saveRecipesUI({ dietOnly: nextDietOnly });
+        emitSound("filter", { active: nextDietOnly });
+        renderAll();
+      });
+
+      toggleAllBtnEl.addEventListener("click", function () {
+        var allR = H.getRecipes();
+        var rUI = STORE.getRecipesUI();
+        var visible = getVisibleRecipes(allR, rUI, STORE.getDietId());
+        var nextMap = Object.assign({}, rUI.openIds || {});
+        var shouldClose = hasAnyOpen(visible, nextMap);
+        visible.forEach(function (r) {
+          if (shouldClose) delete nextMap[r.id];
+          else nextMap[r.id] = true;
+        });
+        STORE.saveRecipesUI({ openIds: nextMap });
+        emitSound(shouldClose ? "remove" : "add");
+        renderAll();
+      });
+
+      function openNewRecipeModal() {
+        editingRecipeId = null;
+        document.getElementById("recipeFormHeading").textContent = t("btn.new", null, "Нов рецепт");
+        document.getElementById("recMetaRow").classList.remove("is-hidden");
+        document.getElementById("recIngsField").classList.remove("is-hidden");
+        document.getElementById("recStepsField").classList.remove("is-hidden");
+        document.getElementById("recTitleInput").value = "";
+        document.getElementById("recSlotSelect").value = "rucek";
+        document.getElementById("recThemeSelect").value = "vegan";
+        document.getElementById("recIngsInput").value = "";
+        document.getElementById("recStepsInput").value = "";
+        openModal("recipeFormModal");
+        setTimeout(function () { document.getElementById("recTitleInput").focus(); }, 30);
+      }
+
+      function openEditRecipeModal(recipe) {
+        editingRecipeId = recipe.id;
+        document.getElementById("recipeFormHeading").textContent = t("btn.edit", null, "Уреди");
+        document.getElementById("recTitleInput").value = recipe.title || "";
+        document.getElementById("recMetaRow").classList.add("is-hidden");
+        document.getElementById("recIngsField").classList.add("is-hidden");
+        document.getElementById("recStepsField").classList.add("is-hidden");
+        openModal("recipeFormModal");
+        setTimeout(function () { document.getElementById("recTitleInput").focus(); }, 30);
+      }
+
+      openAddRecipeBtnEl.addEventListener("click", function () {
+        if (!STORE.can("customRecipes")) { openModal("proModal"); return; }
+        openNewRecipeModal();
+      });
+
+      document.getElementById("saveRecipeBtn").addEventListener("click", function () {
+        var title = document.getElementById("recTitleInput").value.trim();
+        if (!title) { emitSound("error"); showToast(t("toast.enterMessage", null, "Внеси наслов"), true); return; }
+
+        if (editingRecipeId) {
+          STORE.setOverride(editingRecipeId, { title: title });
+          closeModal("recipeFormModal");
+          emitSound("success");
+          renderAll();
+          showToast(t("toast.saved", null, "Зачувано"));
+          return;
+        }
+
+        var slot = document.getElementById("recSlotSelect").value || "rucek";
+        var theme = document.getElementById("recThemeSelect").value || "vegan";
+        var rawIngs = document.getElementById("recIngsInput").value.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+        var rawSteps = document.getElementById("recStepsInput").value.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+
+        var ingredients = rawIngs.map(function (line) {
+          var parts = line.split(/\s*[—–-]\s*/);
+          return { name: parts[0] || line, qty: parts[1] || "по вкус", marketIds: [] };
+        });
+        var steps = (rawSteps.length ? rawSteps : ["Подготви ги состојките и сервирај"]).map(function (line) {
+          return { text: line, time: "00:05:00" };
+        });
+
+        var added = STORE.addCustomItem("recipes", {
+          title: title,
+          slot: slot,
+          theme: theme,
+          diet: theme,
+          diets: [STORE.getDietId()],
+          allergens: [],
+          time: "00:15:00",
+          ingredients: ingredients,
+          steps: steps
+        });
+
+        if (added) {
+          var openMap = Object.assign({}, STORE.getRecipesUI().openIds || {});
+          openMap[added.id] = true;
+          STORE.saveRecipesUI({ openIds: openMap, slot: "all" });
+        }
+        closeModal("recipeFormModal");
+        emitSound("success");
+        renderAll();
+        showToast(t("toast.saved", null, "Зачувано") + " · " + title);
+      });
+
+      document.getElementById("unlockProBetaBtn").addEventListener("click", function () {
+        STORE.setBetaPlan(STORE.getPlan() === "free" ? "pro" : "free");
+        emitSound("success");
+        closeModal("proModal");
+        applyStaticTranslations();
+        renderAll();
+        showToast(t("plan." + STORE.getPlan(), null, STORE.getPlan().toUpperCase()));
+      });
+
+      /* Совети · Готвење */
+      function copyTextSafe(text) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          return ok;
+        } catch (err) { return false; }
+      }
+
+      document.getElementById("openTipsBtn").addEventListener("click", function () {
+        var body = document.getElementById("tipsModalBody");
+        body.innerHTML = "";
+        COOKING_HINTS.forEach(function (entry) {
+          var row = document.createElement("div");
+          row.className = "tip-item";
+          row.innerHTML =
+            '<span class="tip-ico-box" aria-hidden="true"><i class="fa-solid ' + (entry.icon || "fa-lightbulb") + '"></i></span>' +
+            '<span class="tip-text"></span>';
+          row.querySelector(".tip-text").textContent = entry.text || "";
+          body.appendChild(row);
+        });
+        openModal("tipsModal");
+      });
+
+      document.getElementById("tipsShareBtn").addEventListener("click", function () {
+        var txt = t("recipes.tipsTitle", null, "Совети · Готвење") + ":\n" +
+          COOKING_HINTS.map(function (e, i) { return (i + 1) + ". " + e.text; }).join("\n");
+        if (navigator.share) {
+          emitSound("success");
+          navigator.share({ title: t("recipes.tipsTitle", null, "Совети"), text: txt }).catch(function () {});
+        } else if (copyTextSafe(txt)) {
+          var btn = document.getElementById("tipsShareBtn");
+          var ico = document.getElementById("tipsShareIcon");
+          btn.classList.add("is-done");
+          ico.className = "fa-solid fa-check";
+          setTimeout(function () { btn.classList.remove("is-done"); ico.className = "fa-solid fa-share-nodes"; }, 2500);
+          emitSound("success");
+          showToast(t("toast.copied", null, "Копирано"));
+        }
+      });
+
+      document.getElementById("tipsPrintBtn").addEventListener("click", function () {
+        document.body.classList.add("printing-tips");
+        var cleanup = function () {
+          document.body.classList.remove("printing-tips");
+          window.removeEventListener("afterprint", cleanup);
+        };
+        window.addEventListener("afterprint", cleanup);
+        window.print();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        var openM = document.querySelectorAll(".modal-backdrop.is-open");
+        if (openM.length) { openM.forEach(function (m) { closeModal(m.id); }); return; }
+        hideToast();
+      });
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible" && timer.activeKey && timer.running) {
+          requestWakeLock();
+          syncTimerFromClock(true);
+          if (timer.running && !timer.intervalId) runTimerInterval();
+        }
+      });
+
+      window.addEventListener("pagehide", function () {
+        if (AUDIO) AUDIO.stopAlarm();
+        if (timer.intervalId) { clearInterval(timer.intervalId); timer.intervalId = null; }
+        releaseWakeLock();
+      });
+
+      STORE.subscribe(function (_st, reason) {
+        if (reason === "storage") { syncMuteBtnUI(); renderAll(); }
+      });
+      window.addEventListener("focus", function () {
+        STORE.loadState();
+        if (timer.activeKey && timer.running) {
+          syncTimerFromClock(true);
+          if (timer.running && !timer.intervalId) runTimerInterval();
+        }
+        syncMuteBtnUI();
+        renderAll();
+      });
+
+      /* Иницијално стартување */
+      var boot = function () {
+        applyUrlParams();
+        populateTimerAddOptions();
+        applyStaticTranslations();
+        syncMuteBtnUI();
+        renderAll();
+      };
+
+      if (I18N && typeof I18N.setLanguage === "function") {
+        I18N.setLanguage(STORE.getLang()).then(boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>

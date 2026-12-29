@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#dc2626">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Дневен ритам">
+  <title>Маркет · Дневен ритам 2028</title>
+  <!-- PWA манифест и икона -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23dc2626%22%20stroke-width%3D%225.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M6%2012h7.5l6.5%2027h29%22%2F%3E%3Cpath%20fill%3D%22%23dc2626%22%20d%3D%22M15.5%2018h39.5c2.2%200%203.7%202.1%203.1%204.2l-3.8%2013.8c-.5%201.8-2.1%203-4%203H20z%22%2F%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2250%22%20r%3D%225%22%20fill%3D%22%23dc2626%22%2F%3E%3Ccircle%20cx%3D%2246%22%20cy%3D%2250%22%20r%3D%225%22%20fill%3D%22%23dc2626%22%2F%3E%3C%2Fsvg%3E">
+  <!-- Font Awesome 6.5.1 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Заеднички V4 дизајн-систем -->
+  <link rel="stylesheet" href="styles/theme.css">
+
+  <style>
+    /* =========================================================================
+       СПЕЦИФИЧНИ СТИЛОВИ ЗА МАРКЕТ (market.html · 2028 / V4)
+       • Насловен бројач + Имам сè (2-клик потврда)
+       • Контрастна темно-зелена инстант-лента за Неделна цел (?reper=...)
+       • Контролна лента (Сите · Купи · Има | Диета ··· Лупа · Собери)
+       • 12 оддели + сопствени артикли (+ Додај) + алерген-ознака + цени
+       • Top Sheet „Прати“ (Viber мерач) и „Нов артикл“
+       ========================================================================= */
+
+    .header-left .icon-btn:hover { background: var(--buy-bg); border-color: #f87171; }
+
+    /* Насловен бројач: скриен при 0, црвена корпа + црвен круг при > 0 */
+    .buy-cart-ico { font-size: 1em; line-height: 1; color: var(--buy-accent); }
+    .buy-count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 21px;
+      height: 21px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--buy-accent);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Горе-десно [🏠 Имам сè] */
+    .clear-buy-btn i { font-size: 14px; color: var(--have-text); }
+    .clear-buy-btn:hover { background: var(--have-bg); border-color: var(--have-border); }
+    .clear-buy-btn.is-confirming {
+      background: var(--buy-accent);
+      border-color: var(--buy-accent);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.28);
+    }
+    .clear-buy-btn.is-confirming i { color: #ffffff; }
+    .clear-buy-btn.is-confirming:hover { background: var(--buy-accent-dark); border-color: var(--buy-accent-dark); }
+    .clear-buy-btn.is-empty {
+      background: var(--bg-subtle);
+      border-color: var(--border-soft);
+      color: #94a3b8;
+      box-shadow: none;
+      opacity: 0.58;
+      cursor: default;
+      pointer-events: none;
+    }
+    .clear-buy-btn.is-empty i { color: #94a3b8; }
+
+    /* Контрастна инстант-лента за Неделна цел (?reper=...) */
+    .reper-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      gap: 8px;
+      padding: 7px clamp(12px, 2vw, 20px);
+      background: #14532d;
+      color: #ffffff;
+      border-bottom: 1.5px solid #166534;
+    }
+    .reper-banner.is-visible { display: flex; }
+
+    .reper-banner-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .reper-banner-ico { font-size: 15px; color: #86efac; flex-shrink: 0; }
+    .reper-banner-text { display: flex; align-items: baseline; flex-wrap: nowrap; gap: 7px; min-width: 0; }
+    .reper-banner-title {
+      font-size: clamp(13.5px, 1.5vw, 14.5px);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .reper-banner-qty {
+      font-size: 13px;
+      font-weight: 800;
+      color: #bbf7d0;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .reper-clear-btn {
+      appearance: none;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 7px;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13.5px;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background-color 0.14s ease, transform 0.1s ease;
+    }
+    .reper-clear-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .reper-clear-btn:active { transform: scale(0.95); }
+
+    /* Контролна лента: Сите · Купи · Има | Диета ··· [🔍] [⇕] */
+    .control-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      gap: 8px;
+      padding: 8px clamp(12px, 1.8vw, 18px);
+      background: #ffffff;
+    }
+
+    .filter-group,
+    .control-actions {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .filter-divider {
+      width: 1.5px;
+      height: 20px;
+      background: var(--border);
+      margin: 0 1px;
+      flex-shrink: 0;
+    }
+
+    .filter-btn--all:hover { background: #f3f3f3; border-color: #a3a3a3; }
+    .filter-btn--all.is-active { background: var(--title-ink); border-color: var(--title-ink); color: #ffffff; box-shadow: 0 2px 6px rgba(55, 55, 55, 0.26); }
+
+    .filter-btn--missing i { color: var(--buy-accent); }
+    .filter-btn--missing:hover { background: var(--buy-bg); border-color: #f87171; }
+    .filter-btn--missing.is-active { background: var(--buy-accent); border-color: var(--buy-accent); color: #ffffff; box-shadow: 0 2px 6px rgba(220, 38, 38, 0.28); }
+    .filter-btn--missing.is-active i { color: #ffffff; }
+
+    .filter-btn--have i { color: var(--have-text); }
+    .filter-btn--have:hover { background: var(--have-bg); border-color: var(--have-border); }
+    .filter-btn--have.is-active { background: var(--have-accent); border-color: var(--have-accent); color: #ffffff; box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28); }
+    .filter-btn--have.is-active i { color: #ffffff; }
+
+    .filter-btn--diet i { color: var(--green-accent); }
+    .filter-btn--diet:hover { background: var(--green-soft); border-color: var(--green-accent); }
+    .filter-btn--diet.is-active { background: var(--green-accent); border-color: var(--green-accent); color: #ffffff; box-shadow: 0 2px 6px rgba(21, 128, 61, 0.28); }
+    .filter-btn--diet.is-active i { color: #ffffff; }
+
+    /* Брзо пребарување */
+    .search-bar-wrap {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 0 clamp(12px, 1.8vw, 18px) 8px;
+      background: #ffffff;
+    }
+    .search-bar-wrap.is-open { display: flex; }
+
+    .search-input-box { position: relative; display: flex; align-items: center; width: 100%; }
+    .search-input-ico { position: absolute; left: 11px; font-size: 13.5px; color: var(--text-muted); pointer-events: none; }
+    .search-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 34px 0 32px;
+      border-radius: var(--btn-radius);
+      border: 1.5px solid var(--border);
+      background: var(--bg-subtle);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-dark);
+      outline: none;
+      transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .search-input:focus { background: #ffffff; border-color: var(--buy-accent); box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.12); }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 5px;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .search-clear-btn:hover { background: var(--border-soft); color: var(--title-ink); }
+
+    /* Оддели и мрежа (3 колони PC · 2 таблет · 1 мобилен) */
+    .groups-wrap { display: flex; flex-direction: column; gap: 10px; }
+
+    .cat-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      transition: border-color 0.15s ease, box-shadow 0.2s ease;
+    }
+    .cat-card:not(.is-collapsed) { border-color: #cbd5e1; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); }
+
+    .cat-header {
+      width: 100%;
+      appearance: none;
+      border: 0;
+      background: var(--bg-subtle);
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      border-bottom: 1.5px solid var(--border-soft);
+      transition: background-color 0.14s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .cat-header:hover { background: var(--bg-hover); }
+    .cat-card.is-collapsed .cat-header { border-bottom-color: transparent; }
+
+    .cat-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--btn-radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .cat-title-group { display: flex; align-items: center; flex-wrap: nowrap; gap: 7px; min-width: 0; flex: 1; }
+    .cat-title {
+      min-width: 0;
+      font-size: clamp(14px, 1.6vw, 16px);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: var(--title-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cat-buy-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: var(--buy-accent);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 900;
+      line-height: 1;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .cat-buy-badge i { font-size: 10px; }
+
+    .cat-chevron {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--btn-bg);
+      border: 1.5px solid var(--btn-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 10px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+    .cat-chevron i { transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+    .cat-card.is-collapsed .cat-chevron i { transform: rotate(180deg); }
+    .cat-card.is-collapsed .cat-body { display: none; }
+
+    .cat-body { padding: 10px 12px 12px; }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px 10px;
+    }
+    @media (max-width: 960px) { .items-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .items-grid { grid-template-columns: 1fr; gap: 6px; } }
+
+    /* Ред за артикл */
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      min-height: 40px;
+      padding: 5px 8px 5px 9px;
+      background: #ffffff;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--btn-radius);
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .item-row:hover { border-color: #94a3b8; }
+
+    .item-row.is-diet {
+      background: var(--green-header-bg);
+      border-color: var(--green-border);
+      border-left: 4px solid var(--green-accent);
+    }
+    .item-row.is-diet:hover { background: #dcfce7; border-color: #86efac; border-left-color: var(--green-text); }
+
+    .item-row.is-to-buy {
+      background: var(--buy-bg);
+      border-color: var(--buy-border);
+      border-left: 4px solid var(--buy-accent);
+      box-shadow: 0 1px 3px rgba(220, 38, 38, 0.1);
+    }
+    .item-row.is-to-buy:hover { background: var(--buy-bg-hover); border-color: #f87171; border-left-color: var(--buy-accent-dark); }
+
+    .item-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .item-right { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
+
+    .buy-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.8px solid var(--btn-border);
+      background: var(--btn-bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #ffffff;
+      font-size: 10px;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .buy-box i { opacity: 0; transform: scale(0.6); transition: opacity 0.12s ease, transform 0.12s ease; }
+    .item-row.is-to-buy .buy-box { background: var(--buy-accent); border-color: var(--buy-accent); }
+    .item-row.is-to-buy .buy-box i { opacity: 1; transform: scale(1); }
+
+    .item-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.25;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .diet-inline-ico { color: var(--green-accent); font-size: 12px; flex-shrink: 0; opacity: 0.9; }
+    .allergen-inline-ico { color: var(--buy-accent); font-size: 12px; flex-shrink: 0; }
+
+    .item-price-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .custom-del-ico-btn {
+      appearance: none;
+      width: 24px;
+      height: 28px;
+      padding: 0;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .custom-del-ico-btn:hover { background: var(--buy-bg-hover); color: var(--buy-accent); border-color: var(--buy-border); }
+
+    /* Избор на количина */
+    .qty-picker {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 48px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 7px;
+      border: 1.5px solid var(--btn-border);
+      background: var(--btn-bg);
+      color: var(--title-ink);
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      box-shadow: var(--btn-shadow);
+    }
+    .qty-picker:hover { background: var(--bg-hover); border-color: #94a3b8; }
+    .item-row.is-to-buy .qty-picker { background: #ffffff; border-color: var(--buy-border); color: var(--buy-accent-dark); }
+    .qty-picker-label { pointer-events: none; }
+    .qty-select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; cursor: pointer; }
+
+    /* Инстант-копче во празно пребарување */
+    .quick-add-search-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 12px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--btn-radius);
+      border: 1.5px solid var(--buy-accent);
+      background: var(--buy-accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.22);
+    }
+    .quick-add-search-btn:hover { background: var(--buy-accent-dark); border-color: var(--buy-accent-dark); }
+
+    /* Долна лента акции: [+ Додај] + [🟣 Прати] */
+    .foot-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .foot-btn--add i { color: var(--buy-accent); font-size: 13px; }
+    .foot-btn--add.is-locked i { color: var(--pro-gold); font-size: 12px; }
+    .foot-btn--add:hover { background: var(--buy-bg); border-color: #f87171; }
+    .foot-btn--viber.is-empty { opacity: 0.56; }
+    .foot-btn--viber.is-empty:hover { opacity: 1; }
+
+    /* Top Sheet „Прати“ (Viber мерач и скрати) */
+    .share-modal-body { height: 320px; }
+    .share-field { display: flex; flex-direction: column; flex-shrink: 0; }
+    .share-field--list { flex: 1 1 auto; min-height: 0; }
+    .share-label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .share-label-row .field-label { margin: 0; }
+    .share-field--list .field-textarea { flex: 1 1 auto; min-height: 110px; }
+    .field-textarea.is-over { border-color: #f87171; }
+
+    .viber-meter {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 21px;
+      padding: 0 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      background: var(--viber-bg);
+      border: 1px solid var(--viber-border);
+      color: #6d28d9;
+    }
+    .viber-meter.is-near { background: #fffbeb; border-color: #fcd34d; color: #b45309; }
+    .viber-meter.is-over { background: #fef2f2; border-color: #fca5a5; color: #dc2626; }
+
+    .viber-over-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+      padding: 6px 8px 6px 10px;
+      border-radius: 8px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .viber-over-bar.is-visible { display: flex; }
+
+    .viber-trim-btn {
+      appearance: none;
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 6px;
+      border: 0;
+      background: var(--buy-accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .modal-head-btn--viber i { color: var(--viber-color); }
+    .modal-head-btn--viber.is-limited { opacity: 0.48; }
+
+    /* Нов артикл форма */
+    .form-row-2 { display: grid; grid-template-columns: 1fr 120px; gap: 8px; }
+    .chk-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-body);
+      cursor: pointer;
+      user-select: none;
+    }
+    .chk-inline input { width: 17px; height: 17px; accent-color: var(--buy-accent); cursor: pointer; }
+
+    /* PRO листа во модал */
+    .pro-feat-list { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .pro-feat-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-soft);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-body);
+    }
+    .pro-feat-item i { color: var(--pro-gold); width: 18px; text-align: center; flex-shrink: 0; }
+
+    /* Мобилен (360px безбедно) */
+    @media (max-width: 560px) {
+      .control-bar { gap: 4px; padding: 7px 10px; }
+      .filter-group, .control-actions { gap: 4px; }
+      .search-bar-wrap { padding: 0 10px 7px; }
+      .reper-banner { padding: 6px 10px; }
+      .reper-clear-btn { width: 30px; height: 30px; }
+      .filter-divider { height: 16px; }
+      .filter-btn { padding: 0 8px; gap: 0; }
+      .filter-btn[data-filter] i { display: none; }
+      .filter-btn--diet { width: var(--btn-height-mob); padding: 0; font-size: 15px; }
+      .filter-btn--diet span { display: none; }
+      .cat-header { gap: 8px; padding: 8px 10px; }
+      .cat-body { padding: 8px 10px 10px; }
+      .buy-count-badge { min-width: 19px; height: 19px; padding: 0 5px; font-size: 11px; }
+    }
+
+    @media (max-width: 355px) {
+      .filter-btn[data-filter] { padding: 0 7px; font-size: 12.5px; }
+    }
+
+    @media print {
+      .control-bar, .search-bar-wrap, .reper-clear-btn, .cat-chevron, .custom-del-ico-btn { display: none !important; }
+      .cat-card.is-collapsed .cat-body { display: block !important; }
+      .reper-banner, .cat-card, .item-row, .qty-picker {
+        box-shadow: none !important;
+        background: #ffffff !important;
+        border-color: #64748b !important;
+        color: #000000 !important;
+      }
+      .reper-banner-ico, .reper-banner-title, .reper-banner-qty { color: #000000 !important; }
+      .cat-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-wrap">
+    <section class="doc-box mode-market" aria-label="Маркет и список за купување">
+      <!-- ЛЕПЛИВ ГОРЕН КОМПЛЕТ -->
+      <div class="sticky-top-bar" id="stickyTopBar">
+        <header class="box-header">
+          <div class="header-left">
+            <a href="index.html" class="icon-btn" id="backLinkBtn" aria-label="Назад" title="Назад">
+              <i class="fa-solid fa-play fa-flip-horizontal" aria-hidden="true"></i>
+            </a>
+            <h1 class="box-title" data-i18n="market.title">МАРКЕТ</h1>
+            <span class="counter-pill is-hidden" id="basketCounter" aria-live="polite"></span>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="header-btn clear-buy-btn is-empty" id="clearBuyBtn" disabled>
+              <i class="fa-solid fa-house" id="clearBuyIcon" aria-hidden="true"></i>
+              <span id="clearBuyText" data-i18n="market.haveAll">Имам сè</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- 3px статус-лента: зелена = има дома · црвена подлога = за купување -->
+        <div class="box-progress-track" aria-hidden="true">
+          <div class="box-progress-fill" id="stockProgressFill"></div>
+        </div>
+
+        <!-- Инстант-лента за Неделна цел (?reper=...) -->
+        <div class="reper-banner" id="reperBanner" role="region" aria-label="Неделна цел">
+          <div class="reper-banner-left">
+            <i class="fa-solid fa-clipboard-list reper-banner-ico" aria-hidden="true"></i>
+            <div class="reper-banner-text">
+              <span class="reper-banner-title" id="reperBannerTitle"></span>
+              <span class="reper-banner-qty" id="reperBannerQty"></span>
+            </div>
+          </div>
+          <button type="button" class="reper-clear-btn" id="reperClearBtn" aria-label="Затвори" title="Затвори">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- Контролна лента: Сите · Купи · Има | [🌿 Диета] ··· [🔍] [⇕] -->
+        <div class="control-bar">
+          <div class="filter-group" role="tablist" aria-label="Филтер">
+            <button type="button" class="filter-btn filter-btn--all is-active" data-filter="all" role="tab" aria-selected="true">
+              <i class="fa-solid fa-list" aria-hidden="true"></i><span data-i18n="food.all">Сите</span>
+            </button>
+            <button type="button" class="filter-btn filter-btn--missing" data-filter="missing" role="tab" aria-selected="false">
+              <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><span data-i18n="market.buy">Купи</span>
+            </button>
+            <button type="button" class="filter-btn filter-btn--have" data-filter="have" role="tab" aria-selected="false">
+              <i class="fa-solid fa-house" aria-hidden="true"></i><span data-i18n="market.have">Има</span>
+            </button>
+
+            <span class="filter-divider" aria-hidden="true"></span>
+
+            <button type="button" class="filter-btn filter-btn--diet" id="dietOnlyBtn" aria-pressed="false">
+              <i class="fa-solid fa-leaf" id="dietBtnIcon" aria-hidden="true"></i><span data-i18n="market.diet">Диета</span>
+            </button>
+          </div>
+
+          <div class="control-actions">
+            <button type="button" class="action-btn" id="searchToggleBtn" aria-expanded="false" aria-label="Барај" title="Барај">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="action-btn" id="toggleAllBtn" aria-label="Собери" title="Собери">
+              <i class="fa-solid fa-angles-up" id="toggleAllIcon" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 1-редно брзо пребарување -->
+        <div class="search-bar-wrap" id="searchBarWrap">
+          <div class="search-input-box">
+            <i class="fa-solid fa-magnifying-glass search-input-ico" aria-hidden="true"></i>
+            <input type="search" class="search-input" id="searchInput" autocomplete="off" spellcheck="false" placeholder="Барај артикл..." aria-label="Барај артикл">
+            <button type="button" class="search-clear-btn is-hidden" id="searchClearBtn" aria-label="Исчисти">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-body">
+        <div class="groups-wrap" id="groupsWrap" aria-live="polite"></div>
+
+        <!-- ДОЛНА ЛЕНТА: ПРЕГЛЕД (+ ПРОЦЕНКА) ··· [+ Додај] [🟣 Прати] -->
+        <footer class="list-foot-bar">
+          <span class="list-foot-info" id="basketFootInfo">Прикажани: 0/0</span>
+          <div class="foot-actions">
+            <button type="button" class="foot-btn foot-btn--add" id="openAddItemBtn">
+              <i class="fa-solid fa-plus" id="addItemBtnIco" aria-hidden="true"></i>
+              <span data-i18n="btn.add">Додај</span>
+            </button>
+            <button type="button" class="foot-btn foot-btn--viber" id="openShareBtn">
+              <i class="fa-brands fa-viber" aria-hidden="true"></i>
+              <span data-i18n="btn.send">Прати</span>
+            </button>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL 1: ПРАТИ (VIBER / СПОДЕЛИ / КОПИРАЈ) ==================== -->
+  <div class="modal-backdrop" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="sheet-modal sheet-modal--viber">
+      <div class="modal-head">
+        <h2 class="modal-title" id="shareModalTitle">
+          <i class="fa-brands fa-viber" aria-hidden="true"></i>
+          <span data-i18n="market.shareTitle">Прати</span>
+        </h2>
+        <div class="modal-head-actions">
+          <button type="button" class="icon-btn modal-head-btn--share" id="sendShareBtn" aria-label="Сподели / Копирај">
+            <i class="fa-solid fa-share-nodes" id="sendShareIcon" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="icon-btn modal-head-btn--viber" id="sendViberBtn" aria-label="Прати на Viber">
+            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="icon-btn" data-close="shareModal" aria-label="Затвори">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-body share-modal-body">
+        <div class="share-field">
+          <label class="field-label" for="shareNoteInput" data-i18n="market.shareHeadingLabel">Наслов</label>
+          <input type="text" class="field-input" id="shareNoteInput" maxlength="160" placeholder="КУПИ:">
+        </div>
+
+        <div class="share-field share-field--list">
+          <div class="share-label-row">
+            <label class="field-label" for="sharePreviewText" id="shareListLabel">ЗА КУПУВАЊЕ (0):</label>
+            <span class="viber-meter is-hidden" id="viberMeter" aria-live="polite"></span>
+          </div>
+          <textarea class="field-textarea" id="sharePreviewText" placeholder="..."></textarea>
+          <div class="viber-over-bar" id="viberOverBar" role="alert">
+            <span id="viberOverText">Над Viber лимит — користи Сподели или скрати</span>
+            <button type="button" class="viber-trim-btn" id="viberTrimBtn" data-i18n="market.viberTrim">Скрати</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: НОВ СОПСТВЕН АРТИКЛ (PRO) ==================== -->
+  <div class="modal-backdrop" id="addItemModal" role="dialog" aria-modal="true" aria-labelledby="addItemModalTitle">
+    <div class="sheet-modal sheet-modal--edit">
+      <div class="modal-head">
+        <h2 class="modal-title" id="addItemModalTitle">
+          <i class="fa-solid fa-plus" style="color:var(--buy-accent);" aria-hidden="true"></i>
+          <span data-i18n="btn.new">Нов артикл</span>
+        </h2>
+        <button type="button" class="icon-btn" data-close="addItemModal" aria-label="Затвори">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <label class="field-label" for="newItemNameInput">Назив</label>
+          <input type="text" class="field-input" id="newItemNameInput" maxlength="48" placeholder="пр. Пелени, Храна за мачка...">
+        </div>
+        <div class="form-row-2">
+          <div>
+            <label class="field-label" for="newItemGroupSelect">Оддел</label>
+            <select class="field-select" id="newItemGroupSelect"></select>
+          </div>
+          <div>
+            <label class="field-label" for="newItemUnitSelect">Единица</label>
+            <select class="field-select" id="newItemUnitSelect">
+              <option value="x" selected>Парче (x)</option>
+              <option value="k">Килограм (k)</option>
+              <option value="l">Литар (l)</option>
+            </select>
+          </div>
+        </div>
+        <label class="chk-inline">
+          <input type="checkbox" id="newItemBuyCheck" checked>
+          <span>Стави веднаш во Купи</span>
+        </label>
+        <button type="button" class="primary-action-btn" id="saveNewItemBtn" data-i18n="btn.save">Зачувај</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: PRO ПРЕГЛЕД ==================== -->
+  <div class="modal-backdrop" id="proModal" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+    <div class="sheet-modal sheet-modal--pro">
+      <div class="modal-head">
+        <h2 class="modal-title" id="proModalTitle">
+          <i class="fa-solid fa-crown" aria-hidden="true"></i>
+          <span>Дневен ритам · PRO</span>
+        </h2>
+        <button type="button" class="icon-btn" data-close="proModal" aria-label="Затвори">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <ul class="pro-feat-list">
+          <li class="pro-feat-item"><i class="fa-solid fa-plus" aria-hidden="true"></i> Додавај неограничени сопствени артикли во Маркет</li>
+          <li class="pro-feat-item"><i class="fa-solid fa-coins" aria-hidden="true"></i> Пресметка на буџет за корпата во денари</li>
+          <li class="pro-feat-item"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Ознаки за алергени и сите 4 диети</li>
+          <li class="pro-feat-item"><i class="fa-solid fa-users" aria-hidden="true"></i> Семејна корпа во живо и Cloud синхронизација</li>
+        </ul>
+        <button type="button" class="primary-action-btn primary-action-btn--gold" id="unlockProBetaBtn">
+          Отклучи PRO (бета тест)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1-редна инфо-лента (Варијанта А: [↺] ТЕКСТ [Добро]) -->
+  <div class="app-toast" id="appToast" role="status" aria-live="polite">
+    <button type="button" class="toast-undo-btn is-hidden" id="toastUndoBtn" aria-label="Врати" title="Врати">
+      <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+    </button>
+    <span class="app-toast-text" id="appToastText"></span>
+    <button type="button" class="toast-close-btn" id="toastCloseBtn" data-i18n="btn.ok">Добро</button>
+  </div>
+
+  <!-- МОДУЛАРНА БАЗА + ПРЕВОДИ + CORE МОТОРИ -->
+  <script src="data/config.js"></script>
+  <script src="data/market.js"></script>
+  <script src="data/recipes.js"></script>
+  <script src="data/exercises.js"></script>
+  <script src="data/schedule.js"></script>
+  <script src="core/i18n.js"></script>
+  <script src="lang/mk.js"></script>
+  <script src="lang/en.js"></script>
+  <script src="core/store.js"></script>
+  <script src="core/audio.js"></script>
+  <script src="core/helpers.js"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var DATA = window.DR_DATA;
+      var STORE = window.DR_STORE;
+      var AUDIO = window.DR_AUDIO;
+      var H = window.DR_HELPERS;
+      var I18N = window.DR_I18N;
+
+      var groupsWrapEl = document.getElementById("groupsWrap");
+
+      if (!DATA || !STORE || !H) {
+        if (groupsWrapEl) {
+          groupsWrapEl.innerHTML =
+            '<div class="empty-state">' +
+              '<i class="fa-solid fa-triangle-exclamation" style="color:var(--buy-accent);" aria-hidden="true"></i>' +
+              '<p class="empty-state-title">Не се вчитани data/ или core/ модулите</p>' +
+              '<p class="empty-state-sub">Провери ја структурата на папките: data/, core/, lang/, styles/.</p>' +
+            '</div>';
+        }
+        return;
+      }
+
+      H.registerOfflineSW();
+
+      var CFG = DATA.CONFIG || {};
+      var MARKET_CFG = CFG.MARKET || {};
+      var DIET_ICON = MARKET_CFG.dietIcon || "fa-leaf";
+      var VIBER_URL_PREFIX = (CFG.APP && CFG.APP.viberUrlPrefix) || "viber://forward?text=";
+      var MAX_VIBER_URL_LEN = (CFG.APP && CFG.APP.maxViberUrlLen) || 1950;
+
+      var activeReperId = null;
+      var reperCollapsedGroups = {};
+      var searchOpen = false;
+      var searchQuery = "";
+      var clearConfirmTimer = null;
+      var clearConfirming = false;
+      var toastTimerId = null;
+      var lastClearedToBuySnapshot = null;
+
+      function t(key, vars, fb) { return I18N ? I18N.t(key, vars, fb) : (fb || key); }
+      function tr(sec, id, field, fb) { return I18N ? I18N.tr(sec, id, field, fb) : (fb || ""); }
+      function emitSound(ev, opts) { if (AUDIO && typeof AUDIO.playEventSound === "function") AUDIO.playEventSound(ev, opts); }
+
+      /* DOM референци */
+      var backLinkBtnEl = document.getElementById("backLinkBtn");
+      var basketCounterEl = document.getElementById("basketCounter");
+      var stockProgressFillEl = document.getElementById("stockProgressFill");
+      var clearBuyBtnEl = document.getElementById("clearBuyBtn");
+      var clearBuyIconEl = document.getElementById("clearBuyIcon");
+      var clearBuyTextEl = document.getElementById("clearBuyText");
+
+      var reperBannerEl = document.getElementById("reperBanner");
+      var reperBannerTitleEl = document.getElementById("reperBannerTitle");
+      var reperBannerQtyEl = document.getElementById("reperBannerQty");
+      var reperClearBtnEl = document.getElementById("reperClearBtn");
+
+      var filterBtns = document.querySelectorAll(".filter-btn[data-filter]");
+      var dietOnlyBtnEl = document.getElementById("dietOnlyBtn");
+      var searchToggleBtnEl = document.getElementById("searchToggleBtn");
+      var searchBarWrapEl = document.getElementById("searchBarWrap");
+      var searchInputEl = document.getElementById("searchInput");
+      var searchClearBtnEl = document.getElementById("searchClearBtn");
+      var toggleAllBtnEl = document.getElementById("toggleAllBtn");
+      var toggleAllIconEl = document.getElementById("toggleAllIcon");
+
+      var basketFootInfoEl = document.getElementById("basketFootInfo");
+      var openAddItemBtnEl = document.getElementById("openAddItemBtn");
+      var addItemBtnIcoEl = document.getElementById("addItemBtnIco");
+      var openShareBtnEl = document.getElementById("openShareBtn");
+
+      var shareNoteInputEl = document.getElementById("shareNoteInput");
+      var shareListLabelEl = document.getElementById("shareListLabel");
+      var sharePreviewTextEl = document.getElementById("sharePreviewText");
+      var viberMeterEl = document.getElementById("viberMeter");
+      var viberOverBarEl = document.getElementById("viberOverBar");
+      var sendShareBtnEl = document.getElementById("sendShareBtn");
+      var sendShareIconEl = document.getElementById("sendShareIcon");
+      var sendViberBtnEl = document.getElementById("sendViberBtn");
+
+      var appToastEl = document.getElementById("appToast");
+      var appToastTextEl = document.getElementById("appToastText");
+      var toastUndoBtnEl = document.getElementById("toastUndoBtn");
+      var toastCloseBtnEl = document.getElementById("toastCloseBtn");
+
+      document.getElementById("dietBtnIcon").className = "fa-solid " + DIET_ICON;
+
+      /* =====================================================================
+         1. МОДАЛИ, ТОАСТ И СТАТИЧНИ ПРЕВОДИ
+         ===================================================================== */
+      function openModal(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add("is-open");
+        document.body.classList.add("modal-open");
+      }
+
+      function closeModal(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove("is-open");
+        if (!document.querySelector(".modal-backdrop.is-open")) {
+          document.body.classList.remove("modal-open");
+        }
+      }
+
+      document.querySelectorAll("[data-close]").forEach(function (btn) {
+        btn.addEventListener("click", function () { closeModal(btn.getAttribute("data-close")); });
+      });
+      document.querySelectorAll(".modal-backdrop").forEach(function (bd) {
+        bd.addEventListener("click", function (e) { if (e.target === bd) closeModal(bd.id); });
+      });
+
+      function hideToast() {
+        if (toastTimerId) { clearTimeout(toastTimerId); toastTimerId = null; }
+        appToastEl.classList.remove("is-visible", "has-undo");
+        toastUndoBtnEl.classList.add("is-hidden");
+        lastClearedToBuySnapshot = null;
+      }
+
+      function showToast(msg, opts) {
+        var o = opts || {};
+        if (toastTimerId) { clearTimeout(toastTimerId); toastTimerId = null; }
+        appToastTextEl.textContent = msg;
+        var hasUndo = Boolean(o.undoSnapshot);
+        lastClearedToBuySnapshot = hasUndo ? o.undoSnapshot : null;
+        appToastEl.classList.toggle("has-undo", hasUndo);
+        appToastEl.classList.toggle("is-error", Boolean(o.isError));
+        toastUndoBtnEl.classList.toggle("is-hidden", !hasUndo);
+        var dur = STORE.getToastDurationMs(hasUndo);
+        if (dur > 0) toastTimerId = setTimeout(hideToast, dur);
+        appToastEl.classList.add("is-visible");
+      }
+
+      toastCloseBtnEl.addEventListener("click", hideToast);
+      toastUndoBtnEl.addEventListener("click", function () {
+        if (!lastClearedToBuySnapshot) return;
+        STORE.saveBasket({ toBuy: Object.assign({}, lastClearedToBuySnapshot) });
+        hideToast();
+        renderAll();
+        emitSound("undo");
+        showToast(t("toast.buyRestored", null, "Списокот за купување е вратен"));
+      });
+
+      function applyStaticTranslations() {
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n");
+          if (key) el.textContent = t(key, null, el.textContent);
+        });
+        document.title = t("market.title", null, "МАРКЕТ") + " · " + t("app.name", null, "Дневен ритам");
+        searchInputEl.placeholder = t("market.searchPlaceholder", null, "Барај артикл...");
+        document.getElementById("viberOverText").textContent = t("market.viberOver", null, "Над Viber лимит — користи Сподели или скрати");
+        document.getElementById("unlockProBetaBtn").textContent = STORE.getPlan() === "free"
+          ? t("plan.unlockBtn", null, "Отклучи PRO (бета тест)")
+          : t("plan.lockBtn", null, "Врати на Бесплатна (тест)");
+      }
+
+      function setupSmartBackLink() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var fromRecipes = params.get("from") === "recipes" ||
+            (document.referrer && /(?:^|\/)recipes\.html(?:$|[?#])/i.test(document.referrer));
+          if (fromRecipes) {
+            backLinkBtnEl.href = "recipes.html";
+            backLinkBtnEl.title = t("btn.back", null, "Назад");
+          }
+        } catch (err) {}
+      }
+
+      /* =====================================================================
+         2. ПРЕБАРУВАЊЕ (МК КИРИЛИЦА ↔ ЛАТИНИЦА + ПРЕВОД), КОЛИЧИНИ И РЕПЕР
+         ===================================================================== */
+      var CYR_TO_LAT = {
+        "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "ѓ": "g", "е": "e",
+        "ж": "z", "з": "z", "ѕ": "dz", "и": "i", "ј": "j", "к": "k", "л": "l",
+        "љ": "lj", "м": "m", "н": "n", "њ": "nj", "о": "o", "п": "p", "р": "r",
+        "с": "s", "т": "t", "ќ": "k", "у": "u", "ф": "f", "х": "h", "ц": "c",
+        "ч": "c", "џ": "dz", "ш": "s"
+      };
+
+      function normSearch(str) {
+        return String(str || "")
+          .toLowerCase()
+          .replace(/[а-шѓѕјљњќџ]/g, function (ch) { return CYR_TO_LAT[ch] || ch; })
+          .replace(/ž/g, "z").replace(/š/g, "s").replace(/č|ć/g, "c").replace(/đ/g, "dz")
+          .replace(/zh/g, "z").replace(/sh/g, "s").replace(/ch/g, "c").replace(/kj/g, "k").replace(/gj/g, "g")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function getQtyOptionsForUnit(unit, curVal) {
+        var byUnit = MARKET_CFG.qtyOptionsByUnit || {};
+        var base = (unit && Array.isArray(byUnit[unit])) ? byUnit[unit].slice() : (MARKET_CFG.qtyOptions || ["1", "2", "3", "P"]).slice();
+        var cur = curVal != null ? String(curVal) : "";
+        if (cur && base.indexOf(cur) === -1) base.push(cur);
+        return base;
+      }
+
+      function formatQtyShort(qtyVal, unit) {
+        var q = String(qtyVal || "1");
+        if (q === "P") return I18N ? I18N.formatUnit("P") : "P";
+        return q + (I18N ? I18N.formatUnit(unit) : (unit || ""));
+      }
+
+      function getItemQtyVal(basket, item) {
+        if (basket.qtys && Object.prototype.hasOwnProperty.call(basket.qtys, item.id) && basket.qtys[item.id]) {
+          return String(basket.qtys[item.id]);
+        }
+        return String(item.qty || "1");
+      }
+
+      function parseNumericQty(qtyStr) {
+        var q = String(qtyStr || "1").trim();
+        if (q === "P") return 1;
+        var m = q.match(/^(\d+)\s*\/\s*(\d+)$/);
+        if (m && parseInt(m[2], 10) > 0) return parseInt(m[1], 10) / parseInt(m[2], 10);
+        var n = parseFloat(q);
+        return !isNaN(n) && n > 0 ? n : 1;
+      }
+
+      function exitReperMode() {
+        if (!activeReperId) return false;
+        activeReperId = null;
+        reperCollapsedGroups = {};
+        try {
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, "", window.location.pathname);
+          }
+        } catch (err) {}
+        return true;
+      }
+
+      function findActiveReperObj() {
+        if (!activeReperId) return null;
+        var list = H.getFoodReper(STORE.getDietId());
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === activeReperId) return list[i];
+        }
+        var fallbackList = H.getFoodReper("mediteranska");
+        for (var j = 0; j < fallbackList.length; j++) {
+          if (fallbackList[j].id === activeReperId) return fallbackList[j];
+        }
+        return null;
+      }
+
+      function applyUrlParams() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var rep = params.get("reper");
+          var flt = params.get("filter");
+          var diet = params.get("diet");
+          var basket = STORE.getBasket();
+          var patch = {};
+
+          activeReperId = rep ? rep : null;
+          if (activeReperId && !findActiveReperObj()) activeReperId = null;
+
+          if (["all", "missing", "have"].indexOf(flt) !== -1 && basket.filter !== flt) patch.filter = flt;
+          if (diet === "1" || diet === "true") patch.dietOnly = true;
+          else if (diet === "0" || diet === "false") patch.dietOnly = false;
+
+          if (Object.keys(patch).length) STORE.saveBasket(patch);
+        } catch (err) {}
+      }
+
+      function setSearchOpen(open, shouldFocus) {
+        searchOpen = Boolean(open);
+        searchBarWrapEl.classList.toggle("is-open", searchOpen);
+        searchToggleBtnEl.classList.toggle("is-active", searchOpen);
+        searchToggleBtnEl.setAttribute("aria-expanded", searchOpen ? "true" : "false");
+        if (searchOpen && shouldFocus) {
+          setTimeout(function () { searchInputEl.focus(); }, 20);
+        }
+        if (!searchOpen && searchQuery) {
+          searchQuery = "";
+          searchInputEl.value = "";
+          searchClearBtnEl.classList.add("is-hidden");
+          renderAll();
+        }
+      }
+
+      function resetClearConfirm() {
+        if (clearConfirmTimer) { clearTimeout(clearConfirmTimer); clearConfirmTimer = null; }
+        clearConfirming = false;
+        clearBuyBtnEl.classList.remove("is-confirming");
+        clearBuyIconEl.className = "fa-solid fa-house";
+        clearBuyTextEl.textContent = t("market.haveAll", null, "Имам сè");
+      }
+
+      /* =====================================================================
+         3. ФИЛТРИРАЊЕ, СТАТИСТИКА И ГЛАВЕН РЕНДЕР
+         ===================================================================== */
+      function getScopedStats(groups, basket, dietId) {
+        var total = 0;
+        var buy = 0;
+        var estSum = 0;
+        var useDietScope = !activeReperId && Boolean(basket.dietOnly);
+        var showBudget = STORE.can("budgetCalc");
+
+        groups.forEach(function (grp) {
+          (grp.items || []).forEach(function (it) {
+            if (useDietScope && !H.isItemInDiet(it, dietId)) return;
+            total++;
+            if (basket.toBuy && basket.toBuy[it.id]) {
+              buy++;
+              if (showBudget) {
+                var unitPrice = STORE.getItemPrice(it.id);
+                if (unitPrice > 0) estSum += unitPrice * parseNumericQty(getItemQtyVal(basket, it));
+              }
+            }
+          });
+        });
+
+        return { total: total, buy: buy, have: Math.max(0, total - buy), estSum: Math.round(estSum) };
+      }
+
+      function getVisibleEntries(groups, basket, dietId) {
+        var entries = [];
+        var normQ = activeReperId ? "" : normSearch(searchQuery);
+
+        groups.forEach(function (grp) {
+          var grpTitleLoc = tr("marketGroups", grp.id, null, grp.title);
+          var groupMatchesQ = normQ ? (normSearch(grp.title).indexOf(normQ) !== -1 || normSearch(grpTitleLoc).indexOf(normQ) !== -1) : false;
+          var matched = [];
+          var grpBuy = 0;
+
+          (grp.items || []).forEach(function (it) {
+            if (activeReperId) {
+              if (!H.itemHasReper(it, activeReperId)) return;
+            } else {
+              if (basket.dietOnly && !H.isItemInDiet(it, dietId)) return;
+              var isBuy = Boolean(basket.toBuy && basket.toBuy[it.id]);
+              if (basket.filter === "missing" && !isBuy) return;
+              if (basket.filter === "have" && isBuy) return;
+
+              if (normQ && !groupMatchesQ) {
+                var itemLoc = tr("market", it.id, null, it.name);
+                if (normSearch(it.name).indexOf(normQ) === -1 && normSearch(itemLoc).indexOf(normQ) === -1) return;
+              }
+            }
+
+            matched.push(it);
+            if (basket.toBuy && basket.toBuy[it.id]) grpBuy++;
+          });
+
+          if (matched.length > 0) {
+            entries.push({ group: grp, titleLoc: grpTitleLoc, items: matched, buyCount: grpBuy });
+          }
+        });
+
+        return entries;
+      }
+
+      function hasAnyExpanded(entries, collapsedMap) {
+        for (var i = 0; i < entries.length; i++) {
+          if (!collapsedMap || !collapsedMap[entries[i].group.id]) return true;
+        }
+        return false;
+      }
+
+      function renderAll() {
+        var groups = H.getMarketGroups();
+        var basket = STORE.getBasket();
+        var dietId = STORE.getDietId();
+        var activeAllergens = STORE.can("allergenFilter") ? STORE.getAllergens() : [];
+        var canCustom = STORE.can("customMarket");
+        var showBudget = STORE.can("budgetCalc");
+
+        /* Репер банер */
+        var rep = findActiveReperObj();
+        if (rep) {
+          reperBannerTitleEl.textContent = tr("reper", rep.id, null, rep.title);
+          reperBannerQtyEl.textContent = rep.qty || "";
+          reperBannerEl.classList.add("is-visible");
+        } else {
+          reperBannerEl.classList.remove("is-visible");
+        }
+
+        var entries = getVisibleEntries(groups, basket, dietId);
+        var hasSearch = !activeReperId && Boolean(searchQuery.trim());
+        var collapsedMap = activeReperId ? reperCollapsedGroups : (basket.collapsedGroups || {});
+        groupsWrapEl.innerHTML = "";
+
+        entries.forEach(function (entry) {
+          var grp = entry.group;
+          var isCollapsed = !hasSearch && Boolean(collapsedMap[grp.id]);
+
+          var card = document.createElement("article");
+          card.className = "cat-card" + (isCollapsed ? " is-collapsed" : "");
+
+          var header = document.createElement("button");
+          header.type = "button";
+          header.className = "cat-header";
+          header.setAttribute("aria-expanded", isCollapsed ? "false" : "true");
+
+          var badgeHtml = entry.buyCount > 0
+            ? '<span class="cat-buy-badge"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><span>' + entry.buyCount + '</span></span>'
+            : "";
+
+          header.innerHTML =
+            '<span class="cat-icon ' + (grp.color || "ic-green") + '" aria-hidden="true"><i class="fa-solid ' + (grp.icon || "fa-basket-shopping") + '"></i></span>' +
+            '<span class="cat-title-group"><span class="cat-title"></span>' + badgeHtml + '</span>' +
+            '<span class="cat-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-up"></i></span>';
+          header.querySelector(".cat-title").textContent = entry.titleLoc;
+
+          header.addEventListener("click", function () {
+            var nextCollapsed = !Boolean(collapsedMap[grp.id]);
+            if (activeReperId) {
+              if (nextCollapsed) reperCollapsedGroups[grp.id] = true;
+              else delete reperCollapsedGroups[grp.id];
+            } else {
+              var nextMap = Object.assign({}, basket.collapsedGroups || {});
+              if (nextCollapsed) nextMap[grp.id] = true;
+              else delete nextMap[grp.id];
+              STORE.saveBasket({ collapsedGroups: nextMap });
+            }
+            emitSound(nextCollapsed ? "remove" : "add");
+            renderAll();
+          });
+
+          var body = document.createElement("div");
+          body.className = "cat-body";
+          var grid = document.createElement("div");
+          grid.className = "items-grid";
+
+          entry.items.forEach(function (it) {
+            var isToBuy = Boolean(basket.toBuy && basket.toBuy[it.id]);
+            var inDiet = H.isItemInDiet(it, dietId);
+            var hasAllergen = H.hasAllergenConflict(it, activeAllergens);
+            var qtyVal = getItemQtyVal(basket, it);
+            var itemName = it.custom ? it.name : tr("market", it.id, null, it.name);
+
+            var row = document.createElement("div");
+            row.className = "item-row" + (inDiet ? " is-diet" : "") + (isToBuy ? " is-to-buy" : "");
+            row.setAttribute("role", "checkbox");
+            row.setAttribute("tabindex", "0");
+            row.setAttribute("aria-checked", isToBuy ? "true" : "false");
+
+            var left = document.createElement("span");
+            left.className = "item-left";
+            left.innerHTML = '<span class="buy-box" aria-hidden="true"><i class="fa-solid fa-cart-shopping"></i></span><span class="item-name"></span>';
+            left.querySelector(".item-name").textContent = itemName;
+
+            if (inDiet) {
+              var dIco = document.createElement("i");
+              dIco.className = "fa-solid " + DIET_ICON + " diet-inline-ico";
+              dIco.setAttribute("aria-hidden", "true");
+              left.appendChild(dIco);
+            }
+
+            if (hasAllergen) {
+              var aIco = document.createElement("i");
+              aIco.className = "fa-solid fa-triangle-exclamation allergen-inline-ico";
+              aIco.title = t("settings.allergens", null, "Алерген");
+              aIco.setAttribute("aria-hidden", "true");
+              left.appendChild(aIco);
+            }
+
+            var right = document.createElement("span");
+            right.className = "item-right";
+
+            if (showBudget) {
+              var price = STORE.getItemPrice(it.id);
+              if (price > 0) {
+                var pTag = document.createElement("span");
+                pTag.className = "item-price-tag";
+                pTag.textContent = Math.round(price * parseNumericQty(qtyVal)) + " " + (MARKET_CFG.currency || "ден.");
+                right.appendChild(pTag);
+              }
+            }
+
+            if (it.custom) {
+              var delBtn = document.createElement("button");
+              delBtn.type = "button";
+              delBtn.className = "custom-del-ico-btn";
+              delBtn.title = t("btn.delete", null, "Избриши");
+              delBtn.innerHTML = '<i class="fa-solid fa-trash-can" aria-hidden="true"></i>';
+              delBtn.addEventListener("click", function (e) {
+                e.stopPropagation();
+                STORE.deleteCustomItem("marketItems", it.id);
+                var nextBuy = Object.assign({}, basket.toBuy || {});
+                delete nextBuy[it.id];
+                STORE.saveBasket({ toBuy: nextBuy });
+                emitSound("remove");
+                renderAll();
+              });
+              right.appendChild(delBtn);
+            }
+
+            var picker = document.createElement("label");
+            picker.className = "qty-picker";
+            var pickerLbl = document.createElement("span");
+            pickerLbl.className = "qty-picker-label";
+            pickerLbl.textContent = formatQtyShort(qtyVal, it.unit);
+            var sel = document.createElement("select");
+            sel.className = "qty-select";
+            sel.setAttribute("aria-label", itemName);
+
+            getQtyOptionsForUnit(it.unit, qtyVal).forEach(function (optVal) {
+              var opt = document.createElement("option");
+              opt.value = optVal;
+              opt.textContent = I18N ? I18N.formatQtyOption(optVal, it.unit) : formatQtyShort(optVal, it.unit);
+              if (optVal === qtyVal) opt.selected = true;
+              sel.appendChild(opt);
+            });
+
+            picker.addEventListener("click", function (e) { e.stopPropagation(); });
+            sel.addEventListener("click", function (e) { e.stopPropagation(); });
+            sel.addEventListener("change", function (e) {
+              e.stopPropagation();
+              var nextQtys = Object.assign({}, basket.qtys || {});
+              nextQtys[it.id] = sel.value;
+              STORE.saveBasket({ qtys: nextQtys });
+              emitSound("add");
+              renderAll();
+            });
+
+            picker.appendChild(pickerLbl);
+            picker.appendChild(sel);
+            right.appendChild(picker);
+
+            row.appendChild(left);
+            row.appendChild(right);
+
+            var toggleBuy = function () {
+              var nextBuy = Object.assign({}, basket.toBuy || {});
+              var adding = !Boolean(nextBuy[it.id]);
+              if (adding) nextBuy[it.id] = true;
+              else delete nextBuy[it.id];
+              STORE.saveBasket({ toBuy: nextBuy });
+              emitSound(adding ? "add" : "remove");
+              resetClearConfirm();
+              renderAll();
+            };
+
+            row.addEventListener("click", toggleBuy);
+            row.addEventListener("keydown", function (e) {
+              if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleBuy(); }
+            });
+
+            grid.appendChild(row);
+          });
+
+          body.appendChild(grid);
+          card.appendChild(header);
+          card.appendChild(body);
+          groupsWrapEl.appendChild(card);
+        });
+
+        /* Празни состојби + инстант-додавање при пребарување */
+        if (entries.length === 0) {
+          var empty = document.createElement("div");
+          empty.className = "empty-state";
+          if (hasSearch) {
+            var trimmedQ = searchQuery.trim();
+            empty.innerHTML =
+              '<i class="fa-solid fa-magnifying-glass" style="color:var(--green-accent);" aria-hidden="true"></i>' +
+              '<p class="empty-state-title">' + t("market.emptySearch", null, "Нема пронајден артикл.") + '</p>';
+            var quickBtn = document.createElement("button");
+            quickBtn.type = "button";
+            quickBtn.className = "quick-add-search-btn";
+            quickBtn.innerHTML = '<i class="fa-solid ' + (canCustom ? "fa-plus" : "fa-lock") + '" aria-hidden="true"></i><span></span>';
+            quickBtn.querySelector("span").textContent = t("market.addCustomQuick", { name: trimmedQ }, 'Додај „' + trimmedQ + '“ во Купи');
+            quickBtn.addEventListener("click", function () {
+              if (!canCustom) { openModal("proModal"); return; }
+              var added = STORE.addCustomItem("marketItems", {
+                name: trimmedQ,
+                groupId: MARKET_CFG.defaultCustomGroupId || "neprehrambeno",
+                qty: "1",
+                unit: "x"
+              });
+              if (added) {
+                var nextBuy = Object.assign({}, basket.toBuy || {});
+                nextBuy[added.id] = true;
+                STORE.saveBasket({ toBuy: nextBuy, filter: "all" });
+                searchQuery = "";
+                searchInputEl.value = "";
+                searchClearBtnEl.classList.add("is-hidden");
+                emitSound("success");
+                renderAll();
+                showToast(t("toast.saved", null, "Зачувано") + " · " + added.name);
+              }
+            });
+            empty.appendChild(quickBtn);
+          } else if (!activeReperId && basket.filter === "missing") {
+            empty.innerHTML =
+              '<i class="fa-solid fa-house" style="color:var(--green-accent);" aria-hidden="true"></i>' +
+              '<p class="empty-state-title">' + t("market.emptyBuy", null, "Сè имаш дома.") + '</p>';
+          } else {
+            empty.innerHTML =
+              '<i class="fa-solid fa-basket-shopping" style="color:var(--green-accent);" aria-hidden="true"></i>' +
+              '<p class="empty-state-title">' + t("market.emptySearch", null, "Нема артикли за овој филтер.") + '</p>';
+          }
+          groupsWrapEl.appendChild(empty);
+        }
+
+        /* Синхронизација на хедер, контролна и долна лента */
+        var stats = getScopedStats(groups, basket, dietId);
+        if (stats.buy > 0) {
+          basketCounterEl.innerHTML = '<i class="fa-solid fa-cart-shopping buy-cart-ico" aria-hidden="true"></i><span class="buy-count-badge">' + stats.buy + '</span>';
+          basketCounterEl.classList.remove("is-hidden");
+        } else {
+          basketCounterEl.innerHTML = "";
+          basketCounterEl.classList.add("is-hidden");
+        }
+
+        clearBuyBtnEl.classList.toggle("is-empty", stats.buy === 0);
+        clearBuyBtnEl.disabled = stats.buy === 0;
+        if (stats.buy === 0) resetClearConfirm();
+
+        openShareBtnEl.classList.toggle("is-empty", stats.buy === 0);
+        openAddItemBtnEl.classList.toggle("is-locked", !canCustom);
+        addItemBtnIcoEl.className = "fa-solid " + (canCustom ? "fa-plus" : "fa-lock");
+
+        var pctHave = stats.total > 0 ? (stats.have / stats.total) * 100 : 100;
+        stockProgressFillEl.style.width = pctHave.toFixed(1) + "%";
+
+        filterBtns.forEach(function (btn) {
+          var act = !activeReperId && btn.getAttribute("data-filter") === basket.filter;
+          btn.classList.toggle("is-active", act);
+          btn.setAttribute("aria-selected", act ? "true" : "false");
+        });
+        dietOnlyBtnEl.classList.toggle("is-active", !activeReperId && Boolean(basket.dietOnly));
+        dietOnlyBtnEl.setAttribute("aria-pressed", (!activeReperId && basket.dietOnly) ? "true" : "false");
+
+        var anyOpen = hasAnyExpanded(entries, collapsedMap);
+        toggleAllIconEl.className = "fa-solid " + (anyOpen ? "fa-angles-up" : "fa-angles-down");
+        toggleAllBtnEl.title = anyOpen ? t("btn.collapseAll", null, "Собери") : t("btn.expandAll", null, "Отвори");
+
+        var shownCount = 0;
+        var allTotal = 0;
+        entries.forEach(function (e) { shownCount += e.items.length; });
+        groups.forEach(function (g) { allTotal += (g.items || []).length; });
+
+        var footParts = [t("market.shown", { shown: shownCount, total: allTotal }, "Прикажани: " + shownCount + "/" + allTotal)];
+        if (showBudget && stats.estSum > 0) {
+          footParts.push(t("market.budgetEst", { sum: stats.estSum }, "Проценка: " + stats.estSum + " ден."));
+        }
+        basketFootInfoEl.textContent = footParts.join(" · ");
+      }
+
+      /* =====================================================================
+         4. СЛУШАЧИ ЗА КОНТРОЛИ, + ДОДАЈ И ИМАМ СÈ
+         ===================================================================== */
+      reperClearBtnEl.addEventListener("click", function () {
+        exitReperMode();
+        STORE.saveBasket({ filter: "all", dietOnly: false });
+        emitSound("remove");
+        resetClearConfirm();
+        renderAll();
+      });
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var nextF = btn.getAttribute("data-filter") || "all";
+          var exited = exitReperMode();
+          var patch = { filter: nextF };
+          if (exited) patch.dietOnly = false;
+          if (nextF !== "all") emitSound("tab", { active: true });
+          STORE.saveBasket(patch);
+          resetClearConfirm();
+          renderAll();
+        });
+      });
+
+      dietOnlyBtnEl.addEventListener("click", function () {
+        var basket = STORE.getBasket();
+        var nextDietOnly = exitReperMode() ? true : !Boolean(basket.dietOnly);
+        STORE.saveBasket({ filter: exitReperMode() ? "all" : basket.filter, dietOnly: nextDietOnly });
+        emitSound("filter", { active: nextDietOnly });
+        resetClearConfirm();
+        renderAll();
+      });
+
+      searchToggleBtnEl.addEventListener("click", function () {
+        if (activeReperId) {
+          exitReperMode();
+          STORE.saveBasket({ filter: "all", dietOnly: false });
+          emitSound("search", { active: true });
+          setSearchOpen(true, true);
+          renderAll();
+          return;
+        }
+        var next = !searchOpen;
+        emitSound("search", { active: next });
+        setSearchOpen(next, true);
+      });
+
+      searchInputEl.addEventListener("input", function () {
+        searchQuery = searchInputEl.value || "";
+        searchClearBtnEl.classList.toggle("is-hidden", !searchQuery.trim());
+        renderAll();
+      });
+
+      searchClearBtnEl.addEventListener("click", function () {
+        searchQuery = "";
+        searchInputEl.value = "";
+        searchClearBtnEl.classList.add("is-hidden");
+        searchInputEl.focus();
+        renderAll();
+      });
+
+      toggleAllBtnEl.addEventListener("click", function () {
+        var groups = H.getMarketGroups();
+        var basket = STORE.getBasket();
+        var entries = getVisibleEntries(groups, basket, STORE.getDietId());
+        var collapsedMap = activeReperId ? reperCollapsedGroups : (basket.collapsedGroups || {});
+        var shouldCollapse = hasAnyExpanded(entries, collapsedMap);
+
+        if (activeReperId) {
+          entries.forEach(function (e) {
+            if (shouldCollapse) reperCollapsedGroups[e.group.id] = true;
+            else delete reperCollapsedGroups[e.group.id];
+          });
+        } else {
+          var nextMap = Object.assign({}, basket.collapsedGroups || {});
+          entries.forEach(function (e) {
+            if (shouldCollapse) nextMap[e.group.id] = true;
+            else delete nextMap[e.group.id];
+          });
+          STORE.saveBasket({ collapsedGroups: nextMap });
+        }
+        emitSound(shouldCollapse ? "remove" : "add");
+        renderAll();
+      });
+
+      document.addEventListener("click", function (e) {
+        if (clearConfirming && !clearBuyBtnEl.contains(e.target)) resetClearConfirm();
+      });
+
+      clearBuyBtnEl.addEventListener("click", function () {
+        var groups = H.getMarketGroups();
+        var basket = STORE.getBasket();
+        var dietId = STORE.getDietId();
+        if (getScopedStats(groups, basket, dietId).buy === 0) return;
+
+        if (!clearConfirming) {
+          clearConfirming = true;
+          clearBuyBtnEl.classList.add("is-confirming");
+          clearBuyIconEl.className = "fa-solid fa-triangle-exclamation";
+          clearBuyTextEl.textContent = t("btn.confirm", null, "Потврди");
+          emitSound("confirm");
+          var ms = STORE.getConfirmDurationMs();
+          if (ms > 0) clearConfirmTimer = setTimeout(resetClearConfirm, ms);
+          return;
+        }
+
+        var undoSnapshot = Object.assign({}, basket.toBuy || {});
+        var nextBuy = Object.assign({}, basket.toBuy || {});
+        if (!activeReperId && basket.dietOnly) {
+          groups.forEach(function (g) {
+            (g.items || []).forEach(function (it) {
+              if (H.isItemInDiet(it, dietId)) delete nextBuy[it.id];
+            });
+          });
+        } else {
+          nextBuy = {};
+        }
+
+        STORE.saveBasket({
+          toBuy: nextBuy,
+          filter: (!activeReperId && basket.filter === "missing") ? "all" : basket.filter
+        });
+        resetClearConfirm();
+        renderAll();
+        emitSound("clear");
+        showToast(t("toast.buyCleared", null, "Списокот Купи е празен"), {
+          undoSnapshot: Object.keys(undoSnapshot).length ? undoSnapshot : null
+        });
+      });
+
+      /* + Нов сопствен артикл (PRO) */
+      openAddItemBtnEl.addEventListener("click", function () {
+        if (!STORE.can("customMarket")) { openModal("proModal"); return; }
+        var sel = document.getElementById("newItemGroupSelect");
+        sel.innerHTML = "";
+        H.getMarketGroups().forEach(function (g) {
+          var opt = document.createElement("option");
+          opt.value = g.id;
+          opt.textContent = tr("marketGroups", g.id, null, g.title);
+          if (g.id === (MARKET_CFG.defaultCustomGroupId || "neprehrambeno")) opt.selected = true;
+          sel.appendChild(opt);
+        });
+        document.getElementById("newItemNameInput").value = "";
+        document.getElementById("newItemUnitSelect").value = "x";
+        document.getElementById("newItemBuyCheck").checked = true;
+        openModal("addItemModal");
+        setTimeout(function () { document.getElementById("newItemNameInput").focus(); }, 30);
+      });
+
+      document.getElementById("saveNewItemBtn").addEventListener("click", function () {
+        var name = document.getElementById("newItemNameInput").value.trim();
+        var groupId = document.getElementById("newItemGroupSelect").value;
+        var unit = document.getElementById("newItemUnitSelect").value || "x";
+        var putInBuy = document.getElementById("newItemBuyCheck").checked;
+        if (!name) { emitSound("error"); showToast(t("toast.enterMessage", null, "Внеси назив"), { isError: true }); return; }
+
+        var added = STORE.addCustomItem("marketItems", { name: name, groupId: groupId, qty: "1", unit: unit });
+        if (added && putInBuy) {
+          var basket = STORE.getBasket();
+          var nextBuy = Object.assign({}, basket.toBuy || {});
+          nextBuy[added.id] = true;
+          STORE.saveBasket({ toBuy: nextBuy });
+        }
+        closeModal("addItemModal");
+        emitSound("success");
+        renderAll();
+        showToast(t("toast.saved", null, "Зачувано") + " · " + name);
+      });
+
+      document.getElementById("unlockProBetaBtn").addEventListener("click", function () {
+        var next = STORE.getPlan() === "free" ? "pro" : "free";
+        STORE.setBetaPlan(next);
+        emitSound("success");
+        closeModal("proModal");
+        applyStaticTranslations();
+        renderAll();
+        showToast(t("plan." + STORE.getPlan(), null, STORE.getPlan().toUpperCase()));
+      });
+
+      /* =====================================================================
+         5. ПРАТИ СПИСОК (VIBER + СПОДЕЛИ + КОПИРАЈ)
+         ===================================================================== */
+      function buildShareText() {
+        var groups = H.getMarketGroups();
+        var basket = STORE.getBasket();
+        var dietId = STORE.getDietId();
+        var useDiet = !activeReperId && Boolean(basket.dietOnly);
+        var lines = [];
+
+        groups.forEach(function (g) {
+          (g.items || []).forEach(function (it) {
+            if (!basket.toBuy || !basket.toBuy[it.id]) return;
+            if (useDiet && !H.isItemInDiet(it, dietId)) return;
+            var nm = it.custom ? it.name : tr("market", it.id, null, it.name);
+            lines.push(formatQtyShort(getItemQtyVal(basket, it), it.unit) + "-" + nm);
+          });
+        });
+        return lines.join("\n");
+      }
+
+      function getFullShareText() {
+        var top = shareNoteInputEl.value.trim();
+        var body = sharePreviewTextEl.value.trim();
+        if (top && body) return top + "\n" + body;
+        return top || body;
+      }
+
+      function getViberLen(txt) {
+        return VIBER_URL_PREFIX.length + encodeURIComponent(H.toViberCompact(txt || "")).length;
+      }
+
+      function updateViberUI() {
+        var linesCount = sharePreviewTextEl.value.split(/\r?\n/).filter(function (x) { return x.trim() !== ""; }).length;
+        shareListLabelEl.textContent = t("market.shareListLabel", { n: linesCount }, "ЗА КУПУВАЊЕ (" + linesCount + "):");
+
+        var full = getFullShareText();
+        if (!full) {
+          viberMeterEl.className = "viber-meter is-hidden";
+          viberOverBarEl.classList.remove("is-visible");
+          sharePreviewTextEl.classList.remove("is-over");
+          sendViberBtnEl.classList.remove("is-limited");
+          return false;
+        }
+
+        var len = getViberLen(full);
+        var pct = Math.min(999, Math.round((len / MAX_VIBER_URL_LEN) * 100));
+        var isOver = len > MAX_VIBER_URL_LEN;
+        var isNear = !isOver && pct >= 85;
+
+        viberMeterEl.className = "viber-meter" + (isOver ? " is-over" : (isNear ? " is-near" : ""));
+        viberMeterEl.innerHTML = isOver
+          ? '<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>!</span>'
+          : '<i class="fa-brands fa-viber" aria-hidden="true"></i><span>' + pct + '%</span>';
+        viberOverBarEl.classList.toggle("is-visible", isOver);
+        sharePreviewTextEl.classList.toggle("is-over", isOver);
+        sendViberBtnEl.classList.toggle("is-limited", isOver);
+        return isOver;
+      }
+
+      openShareBtnEl.addEventListener("click", function () {
+        resetClearConfirm();
+        shareNoteInputEl.value = t("market.shareDefaultHeading", null, "КУПИ:");
+        sharePreviewTextEl.value = buildShareText();
+        updateViberUI();
+        openModal("shareModal");
+      });
+
+      shareNoteInputEl.addEventListener("input", updateViberUI);
+      sharePreviewTextEl.addEventListener("input", updateViberUI);
+
+      document.getElementById("viberTrimBtn").addEventListener("click", function () {
+        var top = shareNoteInputEl.value.trim();
+        var raw = sharePreviewTextEl.value.split(/\r?\n/);
+        var kept = [];
+        for (var i = 0; i < raw.length; i++) {
+          var ln = raw[i].trim();
+          if (!ln) continue;
+          var cand = kept.concat([ln]).join("\n");
+          if (getViberLen(top ? (top + "\n" + cand) : cand) <= MAX_VIBER_URL_LEN) kept.push(ln);
+          else break;
+        }
+        sharePreviewTextEl.value = kept.join("\n");
+        updateViberUI();
+        emitSound("success");
+      });
+
+      function copyTextSafe(text) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          return ok;
+        } catch (err) { return false; }
+      }
+
+      sendShareBtnEl.addEventListener("click", function () {
+        var txt = getFullShareText();
+        if (!txt) return;
+        if (navigator.share) {
+          emitSound("success");
+          navigator.share({ title: t("market.title", null, "МАРКЕТ"), text: txt }).catch(function () {});
+        } else if (copyTextSafe(txt)) {
+          sendShareBtnEl.classList.add("is-done");
+          sendShareIconEl.className = "fa-solid fa-check";
+          setTimeout(function () {
+            sendShareBtnEl.classList.remove("is-done");
+            sendShareIconEl.className = "fa-solid fa-share-nodes";
+          }, 2500);
+          emitSound("success");
+          showToast(t("toast.copied", null, "Копирано"));
+        }
+      });
+
+      sendViberBtnEl.addEventListener("click", function () {
+        var txt = getFullShareText();
+        if (!txt) return;
+        if (updateViberUI()) { emitSound("error"); return; }
+        emitSound("success");
+        window.location.href = VIBER_URL_PREFIX + encodeURIComponent(H.toViberCompact(txt));
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        var openModals = document.querySelectorAll(".modal-backdrop.is-open");
+        if (openModals.length) { openModals.forEach(function (m) { closeModal(m.id); }); return; }
+        if (searchOpen) { emitSound("search", { active: false }); setSearchOpen(false, false); return; }
+        if (appToastEl.classList.contains("is-visible")) { hideToast(); return; }
+        if (activeReperId) {
+          exitReperMode();
+          STORE.saveBasket({ filter: "all", dietOnly: false });
+          emitSound("remove");
+          renderAll();
+        }
+      });
+
+      /* Cross-tab & focus sync */
+      STORE.subscribe(function (_st, reason) {
+        if (reason === "storage" || reason === "prices") renderAll();
+      });
+      window.addEventListener("focus", function () { STORE.loadState(); renderAll(); });
+      window.addEventListener("pageshow", function () { STORE.loadState(); renderAll(); });
+
+      /* Иницијално стартување */
+      var boot = function () {
+        setupSmartBackLink();
+        applyUrlParams();
+        applyStaticTranslations();
+        renderAll();
+        STORE.refreshPrices(false);
+      };
+
+      if (I18N && typeof I18N.setLanguage === "function") {
+        I18N.setLanguage(STORE.getLang()).then(boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>

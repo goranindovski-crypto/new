@@ -1,0 +1,51 @@
+{
+"id": "./",
+"name": "Дневен ритам",
+"short_name": "Дневен ритам",
+"description": "Дневен ритам · Ден, Храна, Вежби и Одмор — 100% офлајн",
+"lang": "mk",
+"dir": "ltr",
+"start_url": "./index.html",
+"scope": "./",
+"display": "standalone",
+"orientation": "portrait",
+"background_color": "#f8fafc",
+"theme_color": "#0284c7",
+"categories": [
+"health",
+"fitness",
+"food",
+"lifestyle"
+],
+"icons": [
+{
+"src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%230284c7%22%2F%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M256%20416c-14-11-176-118-176-230%200-62%2048-106%20104-106%2034%200%2058%2018%2072%2044%2014-26%2038-44%2072-44%2056%200%20104%2044%20104%20106%200%20112-162%20219-176%20230z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%230284c7%22%20stroke-width%3D%2228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M132%20236h56l28-68%2044%20136%2032-68h88%22%2F%3E%3C%2Fsvg%3E",
+"sizes": "192x192 512x512",
+"type": "image/svg+xml",
+"purpose": "any"
+},
+{
+"src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20fill%3D%22%230284c7%22%2F%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M256%20388c-12-9-144-96-144-188%200-50%2039-86%2085-86%2028%200%2048%2015%2059%2036%2011-21%2031-36%2059-36%2046%200%2085%2036%2085%2086%200%2092-132%20179-144%20188z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%230284c7%22%20stroke-width%3D%2224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M152%20240h46l24-56%2036%20112%2026-56h76%22%2F%3E%3C%2Fsvg%3E",
+"sizes": "512x512",
+"type": "image/svg+xml",
+"purpose": "maskable"
+}
+],
+"shortcuts": [
+{
+"name": "Маркет",
+"short_name": "Маркет",
+"url": "./market.html"
+},
+{
+"name": "Рецепти",
+"short_name": "Рецепти",
+"url": "./recipes.html"
+},
+{
+"name": "Вежби",
+"short_name": "Вежби",
+"url": "./exercises.html?reset=1"
+}
+]
+}
