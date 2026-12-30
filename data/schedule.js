@@ -1,8 +1,8 @@
 /* =========================================================================
-   data/schedule.js — НЕДЕЛЕН РАСПОРЕД, ЦЕЛИ, ДЕН И СОВЕТИ (Дневен ритам · 2028 / V4)
+   data/schedule.js — НЕДЕЛЕН РАСПОРЕД, ЦЕЛИ, ДЕН И СОВЕТИ (BioDay)
    • Неделни менија (Пон–Нед × 3 оброци) за сите 4 диети:
        - mediteranska (100% зачуван оригиналниот V3 план)
-       - balansirana  (месо, риба, јајца, млечни, салати)
+       - balansirana  (животинско, млечни · Сре/Нед риба · Пет веган)
        - posna        (100% растителна исхрана)
        - slabeenje    (полесни вечери, салати и чист протеин без скроб навечер)
    • Заеднички балансиран 7-дневен план за Вежби + Одмор (home, homeGym, outdoor, gym, rest)
@@ -94,8 +94,9 @@
       }
     ],
 
-    /* 2.2 БАЛАНСИРАНА (Класична МК: месо, риба, јајца, млечни и 1 посен ден) */
+    /* 2.2 БАЛАНСИРАНА (Пон/Вто/Чет/Саб животинско · Сре/Нед риба · Пет веган) */
     balansirana: [
+      /* Пон */
       {
         theme: "meat",
         meals: [
@@ -104,20 +105,22 @@
           { slot: "Вечера",  slotKey: "vecera",  recipeId: "kefir-sirenje-salata" }
         ]
       },
-      {
-        theme: "sea",
-        meals: [
-          { slot: "Појадок", slotKey: "pojadok", recipeId: "grcki-jogurt-bobinki" },
-          { slot: "Ручек",   slotKey: "rucek",   recipeId: "pecena-skusa-kinoa" },
-          { slot: "Вечера",  slotKey: "vecera",  recipeId: "urda-avokado-salata" }
-        ]
-      },
+      /* Вто */
       {
         theme: "meat",
         meals: [
           { slot: "Појадок", slotKey: "pojadok", recipeId: "tonus-avokado-jajce" },
           { slot: "Ручек",   slotKey: "rucek",   recipeId: "telesko-corba-zelencuk" },
           { slot: "Вечера",  slotKey: "vecera",  recipeId: "salata-fermentirano" }
+        ]
+      },
+      /* Сре (Риба) */
+      {
+        theme: "sea",
+        meals: [
+          { slot: "Појадок", slotKey: "pojadok", recipeId: "grcki-jogurt-bobinki" },
+          { slot: "Ручек",   slotKey: "rucek",   recipeId: "pecena-skusa-kinoa" },
+          { slot: "Вечера",  slotKey: "vecera",  recipeId: "urda-avokado-salata" }
         ]
       },
       {

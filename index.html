@@ -5,27 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" id="metaThemeColor" content="#0284c7">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Дневен ритам">
-  <title>Дневен ритам · 2028</title>
+  <meta name="apple-mobile-web-app-title" content="BioDay">
+  <title>BioDay</title>
   <!-- PWA манифест и икона -->
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20fill%3D%22%230284c7%22%20d%3D%22M32%2057C30%2055.4%206%2039.5%206%2022.5%206%2013.4%2013.2%207%2021.5%207c5.1%200%208.7%202.7%2010.5%206.5C33.8%209.7%2037.4%207%2042.5%207%2050.8%207%2058%2013.4%2058%2022.5%2058%2039.5%2034%2055.4%2032%2057z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%224.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M13%2030h9l4.5-11%207%2022%205-11H51%22%2F%3E%3C%2Fsvg%3E">
-  <!-- Font Awesome 6.5.1 CDN за чисти икони -->
+  <!-- Font Awesome 6.5.1 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <!-- Заеднички V4 дизајн-систем -->
+  <!-- Заеднички дизајн-систем (BioDay) -->
   <link rel="stylesheet" href="styles/theme.css">
 
   <style>
     /* =========================================================================
-       СПЕЦИФИЧНИ СТИЛОВИ ЗА ПОЧЕТНАТА СТРАНИЦА (index.html · 2028 / V4)
-       • 1. Хедер + 7-дневен пастелен календар (Посно / Риба / Јајца / Месо)
-       • 2. 4-цилиндрична лента ([Ден] · [Храна] · [Вежби] · [Одмор]) + Под-лента
-       • 3. Чиста 16h временска скала БЕЗ точки (круг само на 1 активна икона + авто-бројки)
-       • 4. Панели: Ден (Вода/Суплементи/Ритуали/Биланс), Храна, Вежби, Одмор (Сон/Дишење)
-       • 5. Поставки (Исхрана, Алергени, 16h Распоред, Јазик, План, Звук, Известувања, Бекап, Ресет)
+       СПЕЦИФИЧНИ СТИЛОВИ ЗА BioDay (index.html)
+       • Обединет препознатлив стил: 9 икони на 16h лентата = 9 еднакви картички (3×3 PC)
+       • Паралелно обеледување (.is-passed) со горниот часовник за поминати блокови
+       • Поставки: Тежина најгоре · Поголеми алерген-чипови · Лиценца најдолу
+       • Суплементи Top Sheet со квадратно icon-btn [+] (без текст „Ново“)
        ========================================================================= */
 
     .doc-box { overflow: hidden; }
+    a.foot-btn, a.about-action-btn, a.ctx-btn { text-decoration: none !important; }
 
     /* 1. ГОРЕН ХЕДЕР + 7-ДНЕВЕН ЛИЗГАЧ */
     .home-header {
@@ -134,7 +134,7 @@
     .top-settings-btn:hover { background: var(--bg-hover); border-color: #94a3b8; }
     .top-settings-btn:active { transform: scale(0.96); }
 
-    /* 7-дневен пастелен календар */
+    /* 7-дневен пастелен календар (заклучена 3-бојна палета: Животинско · Морско · Посно) */
     .date-scrubber {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -240,9 +240,8 @@
 
     .doc-box.mode-food    .time-now-dot { background: var(--green-accent);  box-shadow: 0 0 0 1.5px rgba(21, 128, 61, 0.28); }
     .doc-box.mode-workout .time-now-dot { background: var(--purple-accent); box-shadow: 0 0 0 1.5px rgba(126, 34, 206, 0.28); }
-    .doc-box.mode-rest    .time-now-dot { background: var(--rest-accent);   box-shadow: 0 0 0 1.5px rgba(30, 58, 138, 0.28); }
 
-    /* 2. 4 РАМНОМЕРНИ КОПЧИЊА: [Ден] · [Храна] · [Вежби] · [Одмор] */
+    /* 2. 3 РАМНОМЕРНИ КОПЧИЊА СО ИКОНИ: [Ден] · [Храна] · [Вежби] */
     .tabs-bar {
       padding: 8px clamp(12px, 1.8vw, 18px);
       background: #ffffff;
@@ -251,8 +250,8 @@
 
     .tab-group {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 7px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
       width: 100%;
     }
 
@@ -263,7 +262,7 @@
       justify-content: center;
       gap: 6px;
       height: 36px;
-      padding: 0 8px;
+      padding: 0 10px;
       border-radius: var(--btn-radius);
       border: 1.5px solid var(--btn-border);
       background: var(--btn-bg);
@@ -280,7 +279,7 @@
     }
 
     .mode-tab-btn:active { transform: scale(0.96); }
-    .mode-tab-btn i { font-size: 14px; line-height: 1; }
+    .mode-tab-btn i { font-size: 14px; line-height: 1; flex-shrink: 0; }
 
     .mode-tab-btn--day i { color: var(--day-accent); }
     .mode-tab-btn--day:hover { background: var(--day-soft); border-color: var(--day-accent); }
@@ -296,11 +295,6 @@
     .mode-tab-btn--workout:hover { background: var(--purple-soft); border-color: var(--purple-accent); }
     .mode-tab-btn--workout.is-active { background: var(--purple-accent); border-color: var(--purple-accent); color: #ffffff; box-shadow: 0 2px 6px rgba(126, 34, 206, 0.28); }
     .mode-tab-btn--workout.is-active i { color: #ffffff; }
-
-    .mode-tab-btn--rest i { color: var(--rest-accent); }
-    .mode-tab-btn--rest:hover { background: var(--rest-soft); border-color: var(--rest-accent); }
-    .mode-tab-btn--rest.is-active { background: var(--rest-accent); border-color: var(--rest-accent); color: #ffffff; box-shadow: 0 2px 6px rgba(30, 58, 138, 0.28); }
-    .mode-tab-btn--rest.is-active i { color: #ffffff; }
 
     /* Контекстуална под-лента */
     .sub-action-bar {
@@ -333,7 +327,6 @@
     .doc-box.mode-day     .sub-status i { color: var(--day-accent); }
     .doc-box.mode-food    .sub-status i { color: var(--green-accent); }
     .doc-box.mode-workout .sub-status i { color: var(--purple-accent); }
-    .doc-box.mode-rest    .sub-status i { color: var(--rest-accent); }
 
     .sub-actions {
       display: inline-flex;
@@ -351,29 +344,29 @@
       border-radius: 8px;
     }
 
-    .ctx-btn--noise i { color: var(--rest-accent); }
-    .ctx-btn--noise:hover { background: var(--rest-soft); border-color: var(--rest-progress); }
-    .ctx-btn--noise.is-playing { background: var(--rest-accent); border-color: var(--rest-accent); color: #ffffff; }
-    .ctx-btn--noise.is-playing i { color: #93c5fd; }
+    .ctx-btn--sup i { color: #0e7490; }
+    .ctx-btn--sup:hover { background: #ecfeff; border-color: #67e8f9; }
+    .ctx-btn--sup.is-all-done { background: var(--day-soft); border-color: var(--day-accent); color: var(--day-text); }
 
-    .ctx-btn--tips i { color: var(--tips-color); }
-    .ctx-btn--tips:hover { background: var(--tips-bg); border-color: #f59e0b; }
+    .ctx-btn--sleep i { color: var(--rest-accent); }
+    .ctx-btn--sleep:hover { background: var(--rest-soft); border-color: var(--rest-border); }
 
-    .streak-pill {
+    .sup-count-badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      height: 28px;
-      padding: 0 9px;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
       border-radius: 999px;
-      background: var(--pro-soft);
-      border: 1.5px solid var(--pro-border);
-      color: var(--pro-color);
-      font-size: 12px;
-      font-weight: 800;
-      white-space: nowrap;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 10.5px;
+      font-weight: 900;
+      line-height: 1;
       font-variant-numeric: tabular-nums;
     }
+    .ctx-btn--sup.is-all-done .sup-count-badge { background: var(--day-accent); color: #ffffff; }
 
     .nav-buy-badge {
       display: inline-flex;
@@ -391,7 +384,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* 3. ЧИСТА 16h ВРЕМЕНСКА СКАЛА БЕЗ ТОЧКИ (КОНТРАСТЕН КРУГ САМО НА АКТИВНАТА) */
+    /* 3. ЧИСТА 16h ВРЕМЕНСКА СКАЛА (9 ИКОНИ = 9 КАРТИЧКИ ВО ДЕН) */
     .day-timeline-scale {
       position: relative;
       height: 28px;
@@ -427,23 +420,26 @@
       background: transparent;
       border: 0;
       border-radius: 50%;
-      transition: background-color 0.18s ease, color 0.18s ease, opacity 0.18s ease;
+      transition: background-color 0.18s ease, color 0.18s ease, opacity 0.18s ease, transform 0.14s ease;
     }
 
+    .tl-icon--link { cursor: pointer; }
+    .tl-icon--link:hover { transform: translate(-50%, -50%) scale(1.18); }
+    .tl-item--end.tl-icon--link:hover { transform: translate(-100%, -50%) scale(1.18); }
+
+    .tl-c--sup     { color: #0e7490; }
     .tl-c--water   { color: var(--day-accent); }
     .tl-c--meal    { color: var(--green-accent); }
     .tl-c--home    { color: var(--home-color-dark); }
     .tl-c--outdoor { color: var(--outdoor-color); }
     .tl-c--gym     { color: var(--gym-color); }
     .tl-c--rest    { color: var(--physio-color); }
-    .tl-c--bed     { color: var(--pm-color); }
+    .tl-c--bed     { color: var(--rest-accent); }
 
-    .tl-icon.is-passed { color: #94a3b8; opacity: 0.65; }
+    .tl-icon.is-passed { color: #94a3b8; opacity: 0.58; }
+    .tl-icon--secondary { font-size: 10.5px; opacity: 0.42; }
+    .tl-icon--secondary.is-passed { color: #94a3b8; opacity: 0.34; }
 
-    .tl-icon--secondary { font-size: 10.5px; opacity: 0.45; }
-    .tl-icon--secondary.is-passed { color: #94a3b8; opacity: 0.38; }
-
-    /* Контрастен полн круг (+2px) САМО за моментално активната икона */
     .tl-icon.is-active {
       width: 22px;
       height: 22px;
@@ -453,26 +449,25 @@
       z-index: 3;
     }
 
+    .tl-c--sup.is-active     { background: #0e7490;              box-shadow: 0 2px 6px rgba(14, 116, 144, 0.34); }
     .tl-c--water.is-active   { background: var(--day-accent);    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.34); }
     .tl-c--meal.is-active    { background: var(--green-accent);  box-shadow: 0 2px 6px rgba(21, 128, 61, 0.34); }
     .tl-c--home.is-active    { background: var(--home-color);    box-shadow: 0 2px 6px rgba(180, 83, 9, 0.34); }
     .tl-c--outdoor.is-active { background: var(--outdoor-color); box-shadow: 0 2px 6px rgba(29, 78, 216, 0.34); }
     .tl-c--gym.is-active     { background: var(--gym-color);     box-shadow: 0 2px 6px rgba(126, 34, 206, 0.34); }
     .tl-c--rest.is-active    { background: var(--physio-color);  box-shadow: 0 2px 6px rgba(21, 128, 61, 0.34); }
-    .tl-c--bed.is-active     { background: var(--pm-color);      box-shadow: 0 2px 6px rgba(30, 41, 59, 0.34); transform: translate(-100%, -50%); }
+    .tl-c--bed.is-active     { background: var(--rest-accent);   box-shadow: 0 2px 6px rgba(30, 58, 138, 0.34); transform: translate(-100%, -50%); }
 
-    /* Анимации за картички и табови */
+    /* Анимации */
     .cards-viewport { touch-action: pan-y; overflow: hidden; }
-
     @keyframes slideFromRight { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: translateX(0); } }
     @keyframes slideFromLeft  { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: translateX(0); } }
     @keyframes fadeSoft       { from { opacity: 0.42; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
     .anim-next { animation: slideFromRight 0.18s ease-out; }
     .anim-prev { animation: slideFromLeft 0.18s ease-out; }
     .anim-fade { animation: fadeSoft 0.16s ease-out; }
 
-    /* 4. МРЕЖИ И КАРТИЧКИ ЗА 4-ТЕ ЦИЛИНДРИ */
+    /* 4. УНИФИЦИРАНА 3-КОЛОНСКА МРЕЖА (9 КАРТИЧКИ 3×3 ВО ДЕН · 3 ВО ХРАНА · 3 ВО ВЕЖБИ) */
     .cards-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -480,245 +475,10 @@
       align-items: stretch;
     }
 
-    .cards-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      align-items: stretch;
-    }
-
     @media (max-width: 860px) {
-      .cards-grid-3,
-      .cards-grid-2 { grid-template-columns: 1fr; gap: 8px; }
+      .cards-grid-3 { grid-template-columns: 1fr; gap: 8px; }
     }
 
-    .info-card {
-      background: #ffffff;
-      border: 1.5px solid var(--border);
-      border-radius: var(--card-radius);
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      transition: border-color 0.14s ease, box-shadow 0.14s ease;
-    }
-
-    .info-card--accent-day  { border-left: 4px solid var(--day-accent); }
-    .info-card--accent-rest { border-left: 4px solid var(--rest-accent); }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .card-top-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .card-ico {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14.5px;
-      flex-shrink: 0;
-    }
-
-    .card-title-wrap { min-width: 0; }
-    .card-kicker {
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      line-height: 1.1;
-    }
-    .card-title {
-      font-size: 15px;
-      font-weight: 900;
-      color: var(--text-dark);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      line-height: 1.25;
-    }
-
-    /* Вода и чај */
-    .water-stats {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      font-variant-numeric: tabular-nums;
-    }
-    .water-big { font-size: 20px; font-weight: 900; color: var(--day-text); }
-    .water-sub { font-size: 13px; font-weight: 700; color: var(--text-muted); }
-
-    .water-bar-track {
-      width: 100%;
-      height: 9px;
-      border-radius: 999px;
-      background: var(--day-track);
-      overflow: hidden;
-    }
-    .water-bar-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #0284c7, #38bdf8);
-      transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .water-btns { display: flex; align-items: center; gap: 7px; margin-top: auto; }
-    .water-btn {
-      appearance: none;
-      height: 34px;
-      border-radius: 8px;
-      border: 1.5px solid var(--btn-border);
-      background: #ffffff;
-      color: var(--title-ink);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
-    }
-    .water-btn:active { transform: scale(0.96); }
-    .water-btn--minus { width: 40px; flex-shrink: 0; }
-    .water-btn--minus:hover { background: var(--bg-hover); border-color: #94a3b8; }
-    .water-btn--plus { flex: 1; background: var(--day-accent); border-color: var(--day-accent); color: #ffffff; }
-    .water-btn--plus:hover { background: var(--day-text); border-color: var(--day-text); }
-
-    /* Чек-листа (Суплементи / Ритуали) */
-    .check-list { display: flex; flex-direction: column; gap: 6px; }
-    .check-row-wrap { display: flex; align-items: center; gap: 5px; }
-
-    .check-row {
-      appearance: none;
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-height: 36px;
-      padding: 5px 9px;
-      background: var(--bg-subtle);
-      border: 1.5px solid var(--border-soft);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text-dark);
-      text-align: left;
-      cursor: pointer;
-      transition: background-color 0.14s ease, border-color 0.14s ease;
-    }
-
-    .check-row:hover { border-color: #94a3b8; }
-    .check-row.is-done { background: var(--day-soft); border-color: var(--day-border); color: var(--day-text); }
-    .check-row.is-done .check-text { text-decoration: line-through; opacity: 0.78; }
-
-    .chk-box {
-      width: 19px;
-      height: 19px;
-      border-radius: 5px;
-      border: 1.8px solid #cbd5e1;
-      background: #ffffff;
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 10px;
-      flex-shrink: 0;
-    }
-    .check-row.is-done .chk-box { background: var(--day-accent); border-color: var(--day-accent); }
-    .check-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .check-time { font-size: 11.5px; font-weight: 800; color: var(--text-muted); flex-shrink: 0; }
-
-    .custom-del-btn {
-      appearance: none;
-      width: 28px;
-      height: 36px;
-      border-radius: 8px;
-      border: 1.5px solid var(--border-soft);
-      background: #ffffff;
-      color: var(--text-muted);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11.5px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .custom-del-btn:hover { background: var(--buy-bg); border-color: var(--buy-border); color: var(--buy-accent); }
-
-    /* Дневен биланс */
-    .balance-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-    @media (max-width: 780px) { .balance-grid { grid-template-columns: 1fr; gap: 8px; } }
-
-    .balance-item {
-      background: var(--bg-subtle);
-      border: 1.5px solid var(--border-soft);
-      border-radius: 9px;
-      padding: 8px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .balance-lbl { font-size: 12.5px; font-weight: 800; color: var(--text-body); white-space: nowrap; }
-
-    .stepper { display: inline-flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums; }
-    .stepper-btn {
-      appearance: none;
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      border: 1.5px solid var(--btn-border);
-      background: #ffffff;
-      color: var(--title-ink);
-      font-weight: 900;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    .stepper-btn:hover { background: var(--day-soft); border-color: var(--day-accent); }
-    .stepper-val { min-width: 56px; text-align: center; font-size: 13.5px; font-weight: 900; color: var(--text-dark); }
-
-    .rating-pills { display: inline-flex; align-items: center; gap: 4px; }
-    .rate-pill {
-      appearance: none;
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      border: 1.5px solid var(--btn-border);
-      background: #ffffff;
-      color: var(--text-muted);
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .rate-pill.is-active { background: var(--day-accent); border-color: var(--day-accent); color: #ffffff; }
-
-    .pain-range-wrap { display: inline-flex; align-items: center; gap: 7px; flex: 1; max-width: 170px; }
-    .pain-range-wrap input[type="range"] { width: 100%; accent-color: var(--day-accent); cursor: pointer; }
-    .pain-val { min-width: 30px; text-align: right; font-size: 13px; font-weight: 900; color: var(--text-dark); font-variant-numeric: tabular-nums; }
-
-    /* ХРАНА и ВЕЖБИ дневни картички */
     .meal-card {
       display: flex;
       flex-direction: column;
@@ -729,15 +489,38 @@
       color: var(--text-body);
       text-decoration: none;
       overflow: hidden;
-      transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+      transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease, opacity 0.2s ease, filter 0.2s ease;
     }
 
-    .meal-card:hover { border-color: #86efac; background: #fafefa; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05); }
-    .meal-card.is-next-meal { border-color: #86efac; border-left: 4px solid var(--green-accent); background: #fafefa; }
-    .meal-card.has-allergen { border-color: var(--buy-border); background: #fffafa; }
+    /* Обединет hover и активни акценти по категорија */
+    .meal-card:hover { border-color: #94a3b8; background: #fcfdfd; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05); }
+    .meal-card.is-pulse { box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.25); }
 
+    .meal-card--meal:hover    { border-color: #86efac; background: #fafefa; }
     .meal-card--workout:hover { border-color: #d8b4fe; background: #fcfaff; }
-    .meal-card--workout.is-next-workout { border-color: #d8b4fe; border-left: 4px solid var(--purple-progress); background: #fcfaff; }
+    .meal-card--relax:hover   { border-color: #86efac; background: #f7fdf9; }
+    .meal-card--day:hover     { border-color: var(--day-border); background: #f8fcff; }
+    .meal-card--sleep:hover   { border-color: var(--rest-border); background: #f5f9ff; }
+
+    /* Моментално активна картичка (1 активна — паралелно со кругот на 16h лентата) */
+    .meal-card.is-next-meal    { border-color: #86efac; border-left: 4px solid var(--green-accent); background: #fafefa; }
+    .meal-card.is-next-workout { border-color: #d8b4fe; border-left: 4px solid var(--purple-progress); background: #fcfaff; }
+    .meal-card--relax.is-next-workout { border-color: #86efac; border-left: 4px solid var(--physio-color); background: #f7fdf9; }
+    .meal-card.is-next-day     { border-color: var(--day-border); border-left: 4px solid var(--day-accent); background: #f4faff; }
+    .meal-card.is-next-sleep   { border-color: var(--rest-border); border-left: 4px solid var(--rest-accent); background: #f2f6ff; }
+    .meal-card.has-allergen    { border-color: var(--buy-border); background: #fffafa; }
+
+    /* Паралелно обеледување со 16h часовникот (поминат час или извршена активност) */
+    .meal-card.is-passed {
+      opacity: 0.56;
+      filter: saturate(0.45);
+      background: #fafbfc;
+      border-color: var(--border-soft);
+    }
+    .meal-card.is-passed:hover {
+      opacity: 0.96;
+      filter: saturate(0.95);
+    }
 
     .meal-top { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
     .meal-icon {
@@ -766,11 +549,14 @@
       text-overflow: ellipsis;
     }
 
-    .meal-card.is-next-meal .meal-slot { color: var(--green-text); }
-    .meal-card--workout.is-next-workout .meal-slot { color: var(--purple-text); }
+    .meal-card.is-next-meal .meal-slot    { color: var(--green-text); }
+    .meal-card.is-next-workout .meal-slot { color: var(--purple-text); }
+    .meal-card--relax.is-next-workout .meal-slot { color: var(--physio-color); }
+    .meal-card.is-next-day .meal-slot     { color: var(--day-text); }
+    .meal-card.is-next-sleep .meal-slot   { color: var(--rest-accent); }
 
     .meal-title {
-      font-size: clamp(14.8px, 1.55vw, 15.8px);
+      font-size: clamp(14.5px, 1.55vw, 15.6px);
       font-weight: 800;
       color: var(--text-dark);
       line-height: 1.25;
@@ -780,200 +566,246 @@
     }
 
     .meal-card-actions { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; flex-shrink: 0; }
-    .meal-card-link { text-decoration: none; color: inherit; display: flex; flex-direction: column; flex: 1; }
 
-    .meal-portions-text {
-      display: block;
-      margin-top: 7px;
-      font-size: clamp(13.8px, 1.45vw, 14.6px);
-      font-weight: 500;
-      color: var(--text-body);
-      line-height: 1.35;
+    /* Иста копче-ознака кога дневна задача е чекирана */
+    .mini-edit-btn.is-checked {
+      background: var(--day-accent);
+      border-color: var(--day-accent);
+      color: #ffffff;
+    }
+    .mini-edit-btn.is-checked:hover {
+      background: var(--day-text);
+      border-color: var(--day-text);
+      color: #ffffff;
     }
 
-    .meal-inline-ico--green  { color: var(--green-accent); margin-right: 6px; font-size: 0.9em; }
-    .meal-inline-ico--purple { color: var(--purple-accent); margin-right: 6px; font-size: 0.9em; }
+    .meal-card-link {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    /* Точно 2 уредни реда текст со икона на почетокот (унифицирана висина на сите картички) */
+    .meal-portions-text {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-top: 7px;
+      font-size: clamp(13.4px, 1.42vw, 14.3px);
+      font-weight: 500;
+      color: var(--text-body);
+      line-height: 1.38;
+      min-height: 2.76em;
+    }
+
+    .meal-inline-ico { margin-right: 6px; font-size: 0.92em; }
+    .meal-inline-ico--green  { color: var(--green-accent); }
+    .meal-inline-ico--purple { color: var(--purple-accent); }
+    .meal-inline-ico--physio { color: var(--physio-color); }
+    .meal-inline-ico--sky    { color: var(--day-accent); }
+    .meal-inline-ico--teal   { color: #0e7490; }
+    .meal-inline-ico--rest   { color: var(--rest-accent); }
 
     .allergen-warn-line {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      margin-top: 6px;
+      margin-top: 5px;
       font-size: 11.5px;
       font-weight: 800;
       color: var(--buy-accent);
     }
 
-    .bridge-card {
-      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
-      border: 1.5px dashed #93c5fd;
+    /* 5. 1-КЛИК ЛЕНТА ЗА ВОДА НА ДНО НА ДЕН (0.5 · 1.0 · 1.5 · 2.0 · 2.5 l) */
+    .water-strip-card {
+      margin-top: 10px;
+      padding: 8px 11px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-soft);
+      border-left: 4px solid var(--day-accent);
       border-radius: var(--card-radius);
-      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .water-strip-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .water-strip-ico {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13.5px;
+      flex-shrink: 0;
+    }
+
+    .water-strip-meta {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      cursor: pointer;
-      text-align: left;
+      line-height: 1.15;
+    }
+
+    .water-strip-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .water-strip-val {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--day-text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .water-segments {
+      flex: 1;
+      max-width: 440px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    .water-seg {
+      appearance: none;
+      height: 30px;
+      padding: 0 2px;
+      border-radius: 7px;
+      border: 1.5px solid var(--day-border);
+      background: #ffffff;
+      color: var(--day-text);
       font-family: inherit;
-      color: var(--rest-text);
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.08s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .water-seg:hover { background: var(--day-track); border-color: var(--day-accent); }
+    .water-seg:active { transform: scale(0.96); }
+    .water-seg.is-filled {
+      background: var(--day-accent);
+      border-color: var(--day-accent);
+      color: #ffffff;
+      box-shadow: 0 1px 4px rgba(2, 132, 199, 0.22);
+    }
+
+    /* Чек-листа во модалот Суплементи */
+    .sup-modal-list { display: flex; flex-direction: column; gap: 6px; }
+    .check-row-wrap { display: flex; align-items: center; gap: 6px; }
+    .check-row {
+      appearance: none;
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 5px 10px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13.8px;
+      font-weight: 700;
+      color: var(--text-dark);
+      text-align: left;
+      cursor: pointer;
       transition: background-color 0.14s ease, border-color 0.14s ease;
     }
-    .bridge-card:hover { background: #dbeafe; border-color: var(--rest-accent); }
+    .check-row:hover { border-color: #94a3b8; }
+    .check-row.is-done { background: var(--day-soft); border-color: var(--day-border); color: var(--day-text); }
+    .check-row.is-done .check-text { text-decoration: line-through; opacity: 0.78; }
 
-    /* ОДМОР: Сон + Водено дишење */
-    .sleep-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .sleep-box {
-      background: var(--rest-soft);
-      border: 1.5px solid var(--rest-border);
-      border-radius: 10px;
-      padding: 8px 6px;
-      text-align: center;
-    }
-    .sleep-box-lbl {
-      font-size: 10.5px;
-      font-weight: 800;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-    .sleep-box-val {
-      font-size: clamp(16px, 2vw, 20px);
-      font-weight: 900;
-      color: var(--rest-accent);
-      font-variant-numeric: tabular-nums;
-      margin-top: 2px;
-    }
-
-    .noise-type-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: auto;
-      padding-top: 4px;
-    }
-    .noise-hint { font-size: 12.5px; font-weight: 600; color: var(--text-muted); line-height: 1.35; }
-
-    .breath-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 6px 4px 2px;
-    }
-
-    .breath-pattern-tabs {
+    .chk-box {
+      width: 19px;
+      height: 19px;
+      border-radius: 5px;
+      border: 1.8px solid #cbd5e1;
+      background: #ffffff;
+      color: #ffffff;
       display: inline-flex;
-      gap: 5px;
-      flex-wrap: wrap;
+      align-items: center;
       justify-content: center;
+      font-size: 10px;
+      flex-shrink: 0;
     }
-    .breath-pat-btn {
+    .check-row.is-done .chk-box { background: var(--day-accent); border-color: var(--day-accent); }
+    .check-clock {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--day-text);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+      min-width: 38px;
+    }
+    .check-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .custom-del-btn {
       appearance: none;
-      height: 26px;
-      padding: 0 9px;
-      border-radius: 7px;
-      border: 1.5px solid var(--border);
+      width: 30px;
+      height: 38px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-soft);
       background: #ffffff;
       color: var(--text-muted);
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .breath-pat-btn.is-active {
-      background: var(--rest-soft);
-      border-color: var(--rest-accent);
-      color: var(--rest-accent);
-    }
-
-    .breath-stage {
-      width: 142px;
-      height: 142px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .breath-ring-outer {
-      position: absolute;
-      inset: 8px;
-      border-radius: 50%;
-      border: 2px dashed var(--rest-border);
-    }
-
-    .breath-orb {
-      width: 92px;
-      height: 92px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #60a5fa 0%, #1e3a8a 100%);
-      color: #ffffff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 22px rgba(30, 58, 138, 0.25);
-      transform: scale(1);
-      transition: transform 0.8s ease-in-out, background 0.5s ease;
-    }
-
-    .breath-orb.phase-inhale { transform: scale(1.36); transition-duration: 4s; }
-    .breath-orb.phase-hold   { transform: scale(1.36); transition-duration: 0.4s; background: radial-gradient(circle at 35% 30%, #38bdf8 0%, #1d4ed8 100%); }
-    .breath-orb.phase-exhale { transform: scale(0.92); transition-duration: 8s; background: radial-gradient(circle at 35% 30%, #818cf8 0%, #1e3a8a 100%); }
-    .breath-orb.phase-exhale-4 { transform: scale(0.92); transition-duration: 4s; background: radial-gradient(circle at 35% 30%, #818cf8 0%, #1e3a8a 100%); }
-
-    .breath-phase-lbl { font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.92; }
-    .breath-count { font-size: 25px; font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; }
-
-    .breath-btn {
-      appearance: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      height: 33px;
-      padding: 0 16px;
-      border-radius: var(--btn-radius);
-      border: 1.5px solid var(--rest-accent);
-      background: var(--rest-accent);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 800;
+      font-size: 12px;
       cursor: pointer;
+      flex-shrink: 0;
     }
-    .breath-btn:hover { background: #1e40af; }
-    .breath-btn.is-stop { background: #ffffff; color: var(--rest-accent); }
-    .breath-cycles { font-size: 12px; font-weight: 800; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+    .custom-del-btn:hover { background: var(--buy-bg); border-color: var(--buy-border); color: var(--buy-accent); }
 
-    /* Долна лента: Бренд + План беџ (🔒 / 👑) */
-    .foot-brand-btn {
-      appearance: none;
-      display: inline-flex;
+    /* + копче во хедерот на Суплементи (исто icon-btn како X / print / send) */
+    .modal-head-btn--add i { color: #0e7490; font-size: 15px; }
+    .modal-head-btn--add:hover { background: #ecfeff; border-color: #67e8f9; }
+    .modal-head-btn--add.is-locked i { color: var(--pro-gold); font-size: 13.5px; }
+
+    /* 6. ДОЛНА ЛЕНТА: [Контакт] ··· BioDay © 2027 ··· [За нас] */
+    .home-foot-bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 7px;
-      padding: 4px 7px;
-      margin: -4px 0 -4px -5px;
-      border: 1.5px solid transparent;
-      border-radius: 8px;
-      background: transparent;
-      font-family: inherit;
-      font-size: 12.8px;
-      font-weight: 700;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 8px 10px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 10px;
+    }
+
+    .home-foot-left  { display: flex; justify-self: start; }
+    .home-foot-right { display: flex; justify-self: end; }
+    .home-foot-copy {
+      justify-self: center;
+      font-size: 12.5px;
+      font-weight: 800;
       color: var(--text-muted);
+      letter-spacing: 0.02em;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      min-width: 0;
-      cursor: pointer;
-      transition: background-color 0.14s ease, border-color 0.14s ease;
+      user-select: none;
     }
-    .foot-brand-btn:hover { background: var(--bg-hover); border-color: var(--border); }
 
-    /* 5. АЛЕРГЕНИ ЧИПОВИ ВО ПОСТАВКИ + PRO ЛИСТА + КОНТАКТ */
+    /* 7. ПОСТАВКИ: ПОГОЛЕМИ АЛЕРГЕНИ 3×2 (БЕЗ ШИРЕЊЕ И БЕЗ СУДИР) + ТЕЖИНА + ЛИЦЕНЦА */
     .setting-row--stacked {
       flex-direction: column;
       align-items: stretch;
@@ -988,87 +820,165 @@
     }
 
     .allergen-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
     }
 
     .allergen-chip {
       appearance: none;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      height: 28px;
-      padding: 0 9px;
-      border-radius: 999px;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 6px;
+      border-radius: 8px;
       border: 1.5px solid var(--btn-border);
       background: #ffffff;
       color: var(--title-ink);
       font-family: inherit;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 800;
+      line-height: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       cursor: pointer;
-      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
     }
-    .allergen-chip i { font-size: 11px; color: var(--text-muted); }
-    .allergen-chip.is-active { background: var(--buy-bg); border-color: var(--buy-accent); color: var(--buy-accent-dark); }
-    .allergen-chip.is-active i { color: var(--buy-accent); }
-    .allergen-chip.is-locked { opacity: 0.7; border-style: dashed; }
+    .allergen-chip i { font-size: 13px; color: var(--text-muted); flex-shrink: 0; }
+    .allergen-chip:hover { border-color: #94a3b8; background: var(--bg-subtle); }
 
-    .settings-foot-links {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      padding: 4px 0 0;
-      font-size: 12.5px;
-      font-weight: 700;
+    .allergen-chip.is-active {
+      background: var(--buy-accent);
+      border-color: var(--buy-accent-dark);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.30);
     }
-    .settings-foot-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .settings-foot-links a:hover { color: var(--day-accent); }
+    .allergen-chip.is-active i { color: #ffffff; }
+    .allergen-chip.is-locked { opacity: 0.72; border-style: dashed; }
 
-    .pro-feat-list { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
-    .pro-feat-item {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 7px 10px;
+    .stepper { display: inline-flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums; }
+    .stepper-btn {
+      appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      border: 1.5px solid var(--btn-border);
+      background: #ffffff;
+      color: var(--title-ink);
+      font-weight: 900;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .stepper-btn:hover { background: var(--day-soft); border-color: var(--day-accent); }
+    .stepper-val { min-width: 60px; text-align: center; font-size: 13.5px; font-weight: 900; color: var(--text-dark); }
+
+    /* About модал */
+    .about-desc {
+      margin: 0;
+      padding: 9px 11px;
       border-radius: 9px;
       background: var(--bg-subtle);
       border: 1.5px solid var(--border-soft);
       font-size: 13.5px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text-body);
+      line-height: 1.45;
+    }
+
+    .about-links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .about-action-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: var(--btn-radius);
+      border: 1.5px solid var(--btn-border);
+      background: var(--btn-bg);
+      color: var(--title-ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--btn-shadow);
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .about-action-btn:hover { background: var(--bg-hover); border-color: #94a3b8; }
+    .about-action-btn i { color: var(--day-accent); }
+
+    /* Модал Сон + Водено дишење */
+    .sleep-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .sleep-box {
+      background: var(--rest-soft);
+      border: 1.5px solid var(--rest-border);
+      border-radius: 9px;
+      padding: 7px 6px;
+      text-align: center;
+    }
+    .sleep-box-lbl { font-size: 10px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; }
+    .sleep-box-val { font-size: 16px; font-weight: 900; color: var(--rest-accent); font-variant-numeric: tabular-nums; margin-top: 2px; }
+
+    .breath-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 4px; }
+    .breath-pattern-tabs { display: inline-flex; gap: 5px; }
+    .breath-pat-btn {
+      appearance: none; height: 26px; padding: 0 9px; border-radius: 7px;
+      border: 1.5px solid var(--border); background: #ffffff; color: var(--text-muted);
+      font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .breath-pat-btn.is-active { background: var(--rest-soft); border-color: var(--rest-accent); color: var(--rest-accent); }
+    .breath-stage { width: 132px; height: 132px; display: flex; align-items: center; justify-content: center; position: relative; }
+    .breath-ring-outer { position: absolute; inset: 6px; border-radius: 50%; border: 2px dashed var(--rest-border); }
+    .breath-orb {
+      width: 86px; height: 86px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #60a5fa 0%, #1e3a8a 100%);
+      color: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transform: scale(1); transition: transform 0.8s ease-in-out, background 0.5s ease;
+    }
+    .breath-orb.phase-inhale   { transform: scale(1.32); transition-duration: 4s; }
+    .breath-orb.phase-hold     { transform: scale(1.32); transition-duration: 0.4s; }
+    .breath-orb.phase-exhale   { transform: scale(0.92); transition-duration: 8s; }
+    .breath-orb.phase-exhale-4 { transform: scale(0.92); transition-duration: 4s; }
+    .breath-phase-lbl { font-size: 10px; font-weight: 800; text-transform: uppercase; opacity: 0.92; }
+    .breath-count { font-size: 22px; font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .breath-btn {
+      appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 33px; padding: 0 16px; border-radius: var(--btn-radius);
+      border: 1.5px solid var(--rest-accent); background: var(--rest-accent); color: #ffffff;
+      font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .breath-btn.is-stop { background: #ffffff; color: var(--rest-accent); }
+    .breath-cycles { font-size: 12px; font-weight: 800; color: var(--text-muted); }
+
+    /* PRO листа и Контакт */
+    .pro-feat-list { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .pro-feat-item {
+      display: flex; align-items: center; gap: 9px; padding: 7px 10px; border-radius: 9px;
+      background: var(--bg-subtle); border: 1.5px solid var(--border-soft);
+      font-size: 13.5px; font-weight: 700; color: var(--text-body);
     }
     .pro-feat-item i { color: var(--pro-gold); width: 18px; text-align: center; flex-shrink: 0; }
-
     .pro-price-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 11px;
-      border-radius: 10px;
-      background: var(--pro-soft);
-      border: 1.5px solid var(--pro-border);
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--pro-color);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 11px; border-radius: 10px; background: var(--pro-soft);
+      border: 1.5px solid var(--pro-border); font-size: 12.5px; font-weight: 800; color: var(--pro-color);
     }
-
     .contact-modal-body { height: 290px; }
     .contact-field { display: flex; flex-direction: column; flex-shrink: 0; }
     .contact-field--msg { flex: 1 1 auto; min-height: 0; }
     .contact-field--msg .field-textarea { flex: 1 1 auto; min-height: 110px; }
 
     /* Мобилна оптимизација (360px безбедно) */
-    @media (max-width: 520px) {
+    @media (max-width: 560px) {
       .home-header { padding: 9px 10px 8px; gap: 7px; }
       .header-top-row { gap: 4px; }
       .active-day-title { font-size: 14px; gap: 5px; letter-spacing: 0.01em; }
@@ -1076,9 +986,9 @@
       .date-circle { width: 32px; height: 32px; font-size: 13px; }
 
       .tabs-bar { padding: 7px 10px; }
-      .tab-group { gap: 5px; }
-      .mode-tab-btn { height: 34px; padding: 0 4px; font-size: 13px; gap: 0; }
-      .mode-tab-btn i { display: none; }
+      .tab-group { gap: 6px; }
+      .mode-tab-btn { height: 35px; padding: 0 6px; font-size: 13px; gap: 5px; }
+      .mode-tab-btn i { display: inline-block; font-size: 13px; }
 
       .sub-action-bar { padding: 6px 10px; gap: 6px; min-height: 44px; }
       .sub-status { font-size: 12px; gap: 5px; }
@@ -1090,31 +1000,43 @@
       .tl-icon--secondary { font-size: 9.5px; }
       .tl-icon.is-active { width: 20px; height: 20px; font-size: 10px; }
 
-      .sleep-box-lbl { font-size: 9.5px; }
-      .sleep-box-val { font-size: 15.5px; }
+      .meal-portions-text { min-height: 0; }
+
+      .water-strip-card { flex-direction: column; align-items: stretch; gap: 7px; padding: 8px 10px; }
+      .water-strip-left { justify-content: space-between; width: 100%; }
+      .water-strip-meta { flex-direction: row; align-items: baseline; gap: 8px; flex: 1; justify-content: space-between; }
+      .water-segments { max-width: 100%; gap: 4px; }
+      .water-seg { height: 29px; font-size: 11.5px; }
+
+      /* Поголеми, читливи алергени на мобилен без судирање */
+      .allergen-chips { gap: 5px; }
+      .allergen-chip { height: 35px; font-size: 11.8px; padding: 0 4px; gap: 4px; }
+      .allergen-chip i { font-size: 12px; }
+      .home-foot-copy { font-size: 11.5px; }
     }
 
     @media (max-width: 355px) {
       .active-day-title { font-size: 13px; }
-      .wake-picker, .top-settings-btn { padding: 0 6px; font-size: 12px; }
-      .mode-tab-btn { font-size: 12.5px; }
+      .mode-tab-btn { font-size: 12px; gap: 4px; }
       .sub-actions .ctx-btn { padding: 0 7px; font-size: 11.5px; }
+      .allergen-chip { font-size: 11px; gap: 3px; }
+      .allergen-chip i { font-size: 11.5px; }
     }
 
     @media print {
       .wake-picker, .top-settings-btn, .tabs-bar, .sub-action-bar, .day-timeline-scale,
-      .water-btns, .breath-btn, .breath-pattern-tabs, .custom-del-btn {
+      .water-segments, .custom-del-btn, .home-foot-bar, .mini-edit-btn {
         display: none !important;
       }
       .tab-panel.is-hidden { display: block !important; margin-top: 12px; }
-      .meal-card, .info-card { break-inside: avoid; }
+      .meal-card, .water-strip-card { break-inside: avoid; opacity: 1 !important; filter: none !important; }
     }
   </style>
 </head>
 <body>
   <main class="page-wrap">
-    <!-- ЕДИНСТВЕН ОБЕДИНЕТ БОКС ЗА 4-ТЕ ЦИЛИНДРИ (ДЕН · ХРАНА · ВЕЖБИ · ОДМОР) -->
-    <section class="doc-box mode-day" id="mainDocBox" aria-label="Дневен ритам 2028">
+    <!-- ЕДИНСТВЕН ОБЕДИНЕТ БОКС ЗА BioDay (ДЕН · ХРАНА · ВЕЖБИ) -->
+    <section class="doc-box mode-day" id="mainDocBox" aria-label="BioDay">
       <!-- 1. ГОРЕН ХЕДЕР: БУДЕЊЕ · ДЕН · ПОСТАВКИ + 7 ПАСТЕЛНИ ДЕНА -->
       <header class="home-header">
         <div class="header-top-row">
@@ -1152,15 +1074,15 @@
         <div class="date-scrubber" id="dateScrubber" role="group" aria-label="7 дена"></div>
       </header>
 
-      <!-- 2. ЖИВА 3px ЛЕНТА ЗА ВРЕМЕТО (МЕНУВА БОЈА ПО 4-ТЕ ЦИЛИНДРИ) -->
+      <!-- 2. ЖИВА 3px ЛЕНТА ЗА ВРЕМЕТО -->
       <div class="box-progress-track" aria-hidden="true">
         <div class="box-progress-fill" id="dayTimeFill"></div>
         <span class="time-now-dot is-hidden" id="timeNowDot"></span>
       </div>
 
-      <!-- 3. 4 РАМНОМЕРНИ КОПЧИЊА: [Ден] · [Храна] · [Вежби] · [Одмор] -->
+      <!-- 3. 3 РАМНОМЕРНИ КОПЧИЊА СО ИКОНИ: [Ден] · [Храна] · [Вежби] -->
       <div class="tabs-bar">
-        <div class="tab-group" role="tablist" aria-label="Четири цилиндри">
+        <div class="tab-group" role="tablist" aria-label="Главни секции">
           <button type="button" class="mode-tab-btn mode-tab-btn--day is-active" data-tab="day" role="tab" aria-selected="true" aria-controls="panelDay">
             <i class="fa-solid fa-sun" aria-hidden="true"></i><span data-i18n="tab.day">Ден</span>
           </button>
@@ -1170,9 +1092,6 @@
           <button type="button" class="mode-tab-btn mode-tab-btn--workout" data-tab="workout" role="tab" aria-selected="false" aria-controls="panelWorkout">
             <i class="fa-solid fa-person-running" aria-hidden="true"></i><span data-i18n="tab.workout">Вежби</span>
           </button>
-          <button type="button" class="mode-tab-btn mode-tab-btn--rest" data-tab="rest" role="tab" aria-selected="false" aria-controls="panelRest">
-            <i class="fa-solid fa-moon" aria-hidden="true"></i><span data-i18n="tab.rest">Одмор</span>
-          </button>
         </div>
       </div>
 
@@ -1180,12 +1099,20 @@
       <div class="sub-action-bar">
         <span class="sub-status" id="subStatusText" aria-live="polite">
           <i class="fa-solid fa-gauge-high" aria-hidden="true"></i>
-          <span>Дневен ритам: 0%</span>
+          <span>BioDay: 0%</span>
         </span>
 
-        <!-- ДЕН -->
+        <!-- ДЕН: [💊 Суплементи] + [🌙 00:00] -->
         <div class="sub-actions" id="actionsDay">
-          <span class="streak-pill" id="streakBadge"><i class="fa-solid fa-fire" aria-hidden="true"></i> <span id="streakText">0 дена</span></span>
+          <button type="button" class="ctx-btn ctx-btn--sup" id="openSupplementsBtn">
+            <i class="fa-solid fa-capsules" aria-hidden="true"></i>
+            <span data-i18n="day.supplementsTitle">Суплементи</span>
+            <span class="sup-count-badge" id="supCountBadge">0/3</span>
+          </button>
+          <button type="button" class="ctx-btn ctx-btn--sleep" id="daySleepBtn" title="Сон и дишење">
+            <i class="fa-solid fa-moon" aria-hidden="true"></i>
+            <span id="daySleepTime">00:00</span>
+          </button>
         </div>
 
         <!-- ХРАНА -->
@@ -1212,129 +1139,41 @@
             <span data-i18n="btn.exercises">Вежби</span>
           </a>
         </div>
-
-        <!-- ОДМОР -->
-        <div class="sub-actions is-hidden" id="actionsRest">
-          <button type="button" class="ctx-btn ctx-btn--noise" id="noiseToggleBtn">
-            <i class="fa-solid fa-cloud-rain" id="noiseToggleIcon" aria-hidden="true"></i>
-            <span id="noiseToggleText">Звук за сон</span>
-            <span class="pro-mini-tag" id="noiseProTag">PRO</span>
-          </button>
-          <button type="button" class="ctx-btn ctx-btn--tips" id="openRestTipsBtn">
-            <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
-            <span data-i18n="btn.tips">Совети</span>
-          </button>
-        </div>
       </div>
 
-      <!-- 5. СОДРЖИНА НА АКТИВНИОТ ЦИЛИНДАР -->
+      <!-- 5. СОДРЖИНА НА АКТИВНИОТ ТАБ -->
       <div class="box-body">
-        <!-- ==================== ЦИЛИНДАР 1: ДЕН ==================== -->
+        <!-- ==================== ТАБ 1: ДЕН (9 ИКОНИ ГОРЕ = 9 КАРТИЧКИ 3×3) ==================== -->
         <div class="tab-panel" id="panelDay" role="tabpanel">
           <div class="day-timeline-scale" aria-label="16-часовен распоред">
             <div class="timeline-rail" id="railDay"></div>
           </div>
 
           <div class="cards-viewport" id="dayViewport">
-            <div class="cards-grid-3" id="dayCardsGrid">
-              <!-- Картичка 1: Вода и чај -->
-              <div class="info-card info-card--accent-day">
-                <div class="card-top">
-                  <div class="card-top-left">
-                    <span class="card-ico ic-sky"><i class="fa-solid fa-droplet" aria-hidden="true"></i></span>
-                    <div class="card-title-wrap">
-                      <div class="card-kicker" data-i18n="day.hydration">Хидратација</div>
-                      <div class="card-title" data-i18n="day.waterTitle">Вода и чај</div>
-                    </div>
-                  </div>
-                </div>
-                <div class="water-stats">
-                  <span class="water-big" id="waterCupsText">0 / 8 чаши</span>
-                  <span class="water-sub" id="waterLitersText">0.0 / 2.0 l</span>
-                </div>
-                <div class="water-bar-track"><div class="water-bar-fill" id="waterBarFill"></div></div>
-                <div class="water-btns">
-                  <button type="button" class="water-btn water-btn--minus" id="waterMinusBtn" aria-label="-">−</button>
-                  <button type="button" class="water-btn water-btn--plus" id="waterPlusBtn">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i><span>250 ml</span>
-                  </button>
+            <!-- 9 унифицирани картички (3×3 PC) синхронизирани со 16h лентата -->
+            <div class="cards-grid-3" id="dayCardsGrid" aria-live="polite"></div>
+
+            <!-- 1-клик лента за Вода (0.5 · 1.0 · 1.5 · 2.0 · 2.5 l) на дно -->
+            <div class="water-strip-card">
+              <div class="water-strip-left">
+                <span class="water-strip-ico ic-sky"><i class="fa-solid fa-droplet" aria-hidden="true"></i></span>
+                <div class="water-strip-meta">
+                  <span class="water-strip-title" data-i18n="day.waterShort">Вода</span>
+                  <span class="water-strip-val" id="waterLitersText">0.0 / 2.5 l</span>
                 </div>
               </div>
-
-              <!-- Картичка 2: Суплементи -->
-              <div class="info-card info-card--accent-day">
-                <div class="card-top">
-                  <div class="card-top-left">
-                    <span class="card-ico ic-teal"><i class="fa-solid fa-capsules" aria-hidden="true"></i></span>
-                    <div class="card-title-wrap">
-                      <div class="card-kicker" data-i18n="day.supplementsKicker">Поддршка</div>
-                      <div class="card-title" data-i18n="day.supplementsTitle">Суплементи</div>
-                    </div>
-                  </div>
-                  <button type="button" class="mini-edit-btn" id="addSupBtn">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i><span data-i18n="btn.new">Ново</span>
-                  </button>
-                </div>
-                <div class="check-list" id="supplementsList"></div>
-              </div>
-
-              <!-- Картичка 3: Дневни ритуали -->
-              <div class="info-card info-card--accent-day">
-                <div class="card-top">
-                  <div class="card-top-left">
-                    <span class="card-ico ic-amber"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span>
-                    <div class="card-title-wrap">
-                      <div class="card-kicker" data-i18n="day.habitsKicker">Микро-навики</div>
-                      <div class="card-title" data-i18n="day.habitsTitle">Дневни ритуали</div>
-                    </div>
-                  </div>
-                  <button type="button" class="mini-edit-btn" id="addHabitBtn">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i><span data-i18n="btn.new">Ново</span>
-                  </button>
-                </div>
-                <div class="check-list" id="habitsList"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- ДНЕВЕН БИЛАНС (10 секунди) -->
-          <div class="section-card">
-            <div class="section-head">
-              <div class="section-head-left">
-                <span class="section-ico ic-sky"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></span>
-                <span class="section-title" data-i18n="day.balanceTitle">ДНЕВЕН БИЛАНС (10 секунди)</span>
-              </div>
-              <span class="row-qty row-qty--day" id="balanceDateHint">Денес</span>
-            </div>
-            <div class="section-body">
-              <div class="balance-grid">
-                <div class="balance-item">
-                  <span class="balance-lbl" data-i18n="day.weight">Тежина</span>
-                  <div class="stepper">
-                    <button type="button" class="stepper-btn" id="weightMinusBtn" aria-label="-">−</button>
-                    <span class="stepper-val" id="weightValText">75.0 kg</span>
-                    <button type="button" class="stepper-btn" id="weightPlusBtn" aria-label="+">+</button>
-                  </div>
-                </div>
-
-                <div class="balance-item">
-                  <span class="balance-lbl" data-i18n="day.energy">Енергија</span>
-                  <div class="rating-pills" id="energyPills" role="group" aria-label="1-5"></div>
-                </div>
-
-                <div class="balance-item">
-                  <span class="balance-lbl" data-i18n="day.pain">Болка (грб/врат)</span>
-                  <div class="pain-range-wrap">
-                    <input type="range" id="painRange" min="0" max="10" step="1" value="0" aria-label="0-10">
-                    <span class="pain-val" id="painValText">0/10</span>
-                  </div>
-                </div>
+              <div class="water-segments" id="waterSegments" role="group" aria-label="Вода до 2.5 литри">
+                <button type="button" class="water-seg" data-liters="0.5">0.5</button>
+                <button type="button" class="water-seg" data-liters="1.0">1.0</button>
+                <button type="button" class="water-seg" data-liters="1.5">1.5</button>
+                <button type="button" class="water-seg" data-liters="2.0">2.0</button>
+                <button type="button" class="water-seg" data-liters="2.5">2.5 l</button>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- ==================== ЦИЛИНДАР 2: ХРАНА ==================== -->
+        <!-- ==================== ТАБ 2: ХРАНА ==================== -->
         <div class="tab-panel is-hidden" id="panelFood" role="tabpanel">
           <div class="day-timeline-scale" aria-label="Распоред на оброци">
             <div class="timeline-rail" id="railFood"></div>
@@ -1357,7 +1196,7 @@
           </div>
         </div>
 
-        <!-- ==================== ЦИЛИНДАР 3: ВЕЖБИ ==================== -->
+        <!-- ==================== ТАБ 3: ВЕЖБИ ==================== -->
         <div class="tab-panel is-hidden" id="panelWorkout" role="tabpanel">
           <div class="day-timeline-scale" aria-label="Распоред на движење">
             <div class="timeline-rail" id="railWorkout"></div>
@@ -1380,114 +1219,29 @@
           </div>
         </div>
 
-        <!-- ==================== ЦИЛИНДАР 4: ОДМОР ==================== -->
-        <div class="tab-panel is-hidden" id="panelRest" role="tabpanel">
-          <div class="cards-grid-2">
-            <!-- Сон и регенерација -->
-            <div class="info-card info-card--accent-rest">
-              <div class="card-top">
-                <div class="card-top-left">
-                  <span class="card-ico ic-rest"><i class="fa-solid fa-bed" aria-hidden="true"></i></span>
-                  <div class="card-title-wrap">
-                    <div class="card-kicker" data-i18n="rest.sleepKicker">Авто-пресметка од Будење</div>
-                    <div class="card-title" data-i18n="rest.sleepTitle">Ритамот на сонот (8 h)</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="sleep-metrics">
-                <div class="sleep-box">
-                  <div class="sleep-box-lbl" data-i18n="rest.lastCoffee">Последно кафе</div>
-                  <div class="sleep-box-val" id="lastCoffeeTime">16:00</div>
-                </div>
-                <div class="sleep-box">
-                  <div class="sleep-box-lbl" data-i18n="rest.noScreen">Без екран</div>
-                  <div class="sleep-box-val" id="windDownTime">23:15</div>
-                </div>
-                <div class="sleep-box">
-                  <div class="sleep-box-lbl" data-i18n="rest.bedTarget">Легни до</div>
-                  <div class="sleep-box-val" id="bedTargetTime">00:00</div>
-                </div>
-              </div>
-
-              <div class="noise-type-row">
-                <span class="noise-hint" id="sleepSummaryHint">8 h сон · 08:00 → 00:00</span>
-                <div class="breath-pattern-tabs" role="group" aria-label="Тип на шум">
-                  <button type="button" class="breath-pat-btn is-active" id="noiseBrownBtn" data-noise="brown">Кафеав</button>
-                  <button type="button" class="breath-pat-btn" id="noisePinkBtn" data-noise="pink">Дожд</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Водено дишење (4-7-8 и 4-4-4-4) -->
-            <div class="info-card info-card--accent-rest">
-              <div class="card-top">
-                <div class="card-top-left">
-                  <span class="card-ico ic-sky"><i class="fa-solid fa-wind" aria-hidden="true"></i></span>
-                  <div class="card-title-wrap">
-                    <div class="card-kicker" data-i18n="rest.breathingKicker">Инстант смирување</div>
-                    <div class="card-title" id="breathTitleText" data-i18n="rest.breathingTitle">Дишење 4-7-8</div>
-                  </div>
-                </div>
-                <span class="breath-cycles" id="breathCyclesText">0 циклуси</span>
-              </div>
-
-              <div class="breath-wrap">
-                <div class="breath-pattern-tabs" id="breathPatternTabs">
-                  <button type="button" class="breath-pat-btn is-active" data-pat="478">4-7-8</button>
-                  <button type="button" class="breath-pat-btn" data-pat="4444">4-4-4-4</button>
-                </div>
-
-                <div class="breath-stage">
-                  <div class="breath-ring-outer" aria-hidden="true"></div>
-                  <div class="breath-orb" id="breathOrb">
-                    <span class="breath-phase-lbl" id="breathPhaseLbl">Подготвен</span>
-                    <span class="breath-count" id="breathCountTxt">4-7-8</span>
-                  </div>
-                </div>
-
-                <button type="button" class="breath-btn" id="breathToggleBtn">
-                  <i class="fa-solid fa-play" id="breathBtnIco" aria-hidden="true"></i>
-                  <span id="breathBtnTxt">Започни</span>
-                </button>
-              </div>
-            </div>
+        <!-- ДОЛНА ЛЕНТА: [Контакт] ··· BioDay © 2027 ··· [За нас] -->
+        <footer class="home-foot-bar">
+          <div class="home-foot-left">
+            <button type="button" class="foot-btn foot-btn--contact" id="openContactBtn" aria-label="Контакт">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              <span data-i18n="btn.contact">Контакт</span>
+            </button>
           </div>
 
-          <!-- РЕЛАКС, МАСАЖА И ТЕРАПИЈА (9 рутини од data/exercises.js) -->
-          <div class="section-card">
-            <div class="section-head">
-              <div class="section-head-left">
-                <span class="section-ico ic-physio"><i class="fa-solid fa-spa" aria-hidden="true"></i></span>
-                <span class="section-title" data-i18n="rest.routinesTitle">РЕЛАКС, МАСАЖА И ТЕРАПИЈА</span>
-              </div>
-            </div>
-            <div class="section-body">
-              <div class="shopping-grid" id="relaxRoutinesGrid"></div>
-            </div>
+          <span class="home-foot-copy">BioDay © 2027</span>
+
+          <div class="home-foot-right">
+            <button type="button" class="foot-btn" id="openAboutBtn" aria-label="За нас">
+              <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+              <span data-i18n="btn.about">За нас</span>
+            </button>
           </div>
-        </div>
-
-        <!-- ДОЛНА ЛЕНТА: БРЕНД + ВЕРЗИЈА + 🔒/👑 БЕЏ ··· [✉ Контакт] -->
-        <footer class="list-foot-bar">
-          <button type="button" class="foot-brand-btn" id="openProInfoBtn" title="План и верзија">
-            <span id="homeFootInfo">Дневен ритам · 2028</span>
-            <span class="plan-badge" id="footPlanBadge">
-              <i class="fa-solid fa-lock" id="footPlanIco" aria-hidden="true"></i>
-              <span id="footPlanText">Бесплатна</span>
-            </span>
-          </button>
-
-          <button type="button" class="foot-btn foot-btn--contact" id="openContactBtn" aria-label="Контакт">
-            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-            <span data-i18n="btn.contact">Контакт</span>
-          </button>
         </footer>
       </div>
     </section>
   </main>
 
-  <!-- ==================== MODAL 1: ПОСТАВКИ ==================== -->
+  <!-- ==================== MODAL 1: ПОСТАВКИ (ТЕЖИНА НАЈГОРЕ · ЛИЦЕНЦА НАЈДОЛУ) ==================== -->
   <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
     <div class="sheet-modal">
       <div class="modal-head">
@@ -1501,7 +1255,22 @@
       </div>
 
       <div class="modal-body">
-        <!-- 1. Исхрана („лажици“) -->
+        <!-- 1. Тежина (НАЈГОРЕ) -->
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-ico ic-sky" aria-hidden="true"><i class="fa-solid fa-weight-scale"></i></span>
+            <span class="setting-title" data-i18n="day.weight">Тежина</span>
+          </div>
+          <div class="setting-actions">
+            <div class="stepper">
+              <button type="button" class="stepper-btn" id="weightMinusBtn" aria-label="-">−</button>
+              <span class="stepper-val" id="weightValText">75.0 kg</span>
+              <button type="button" class="stepper-btn" id="weightPlusBtn" aria-label="+">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Исхрана (4 диети) -->
         <div class="setting-row">
           <div class="setting-info">
             <span class="setting-ico ic-green" aria-hidden="true"><i class="fa-solid fa-utensils"></i></span>
@@ -1516,7 +1285,7 @@
           </div>
         </div>
 
-        <!-- 2. Алергени (5 брзи филтри) -->
+        <!-- 3. Алергени (6 филтри, 3×2, поголеми и чисти) -->
         <div class="setting-row setting-row--stacked">
           <div class="setting-row-top">
             <div class="setting-info">
@@ -1528,22 +1297,7 @@
           <div class="allergen-chips" id="allergenChips"></div>
         </div>
 
-        <!-- 3. 16h Распоред (3 глобални шаблони) -->
-        <div class="setting-row">
-          <div class="setting-info">
-            <span class="setting-ico ic-sky" aria-hidden="true"><i class="fa-solid fa-clock"></i></span>
-            <span class="setting-title" data-i18n="settings.timeline">16h Распоред</span>
-          </div>
-          <div class="setting-actions">
-            <label class="setting-picker" for="timelinePresetSelect">
-              <span class="setting-picker-label" id="timelinePresetLabel">16:8 Стандард</span>
-              <i class="fa-solid fa-chevron-down setting-picker-caret" aria-hidden="true"></i>
-              <select class="setting-select" id="timelinePresetSelect" aria-label="16h Распоред"></select>
-            </label>
-          </div>
-        </div>
-
-        <!-- 4. Јазик (автоматски од lang/*.js) -->
+        <!-- 4. Јазик -->
         <div class="setting-row">
           <div class="setting-info">
             <span class="setting-ico ic-ocean" aria-hidden="true"><i class="fa-solid fa-globe"></i></span>
@@ -1558,40 +1312,22 @@
           </div>
         </div>
 
-        <!-- 5. План / Уредување (Free ↔ PRO бета прекинувач) -->
-        <div class="setting-row" id="planSettingRow">
-          <div class="setting-info">
-            <span class="setting-ico ic-pro" aria-hidden="true"><i class="fa-solid fa-lock" id="proSettingIco"></i></span>
-            <span class="setting-title" data-i18n="settings.plan">План / Уредување</span>
-          </div>
-          <div class="setting-actions">
-            <label class="setting-picker" for="planSelect">
-              <span class="setting-picker-label" id="planLabel">Бесплатна</span>
-              <i class="fa-solid fa-chevron-down setting-picker-caret" aria-hidden="true"></i>
-              <select class="setting-select" id="planSelect" aria-label="План">
-                <option value="free">Бесплатна</option>
-                <option value="pro">PRO</option>
-              </select>
-            </label>
-          </div>
-        </div>
-
-        <!-- 6. Звук -->
+        <!-- 5. Сигнализација -->
         <div class="setting-row">
           <div class="setting-info">
             <span class="setting-ico ic-green" id="soundIcoBox" aria-hidden="true"><i class="fa-solid fa-volume-low" id="soundRowIco"></i></span>
-            <span class="setting-title" data-i18n="settings.sound">Звук</span>
+            <span class="setting-title" data-i18n="settings.signal">Сигнализација</span>
           </div>
           <div class="setting-actions">
             <label class="setting-picker" for="soundModeSelect">
-              <span class="setting-picker-label" id="soundModeLabel">Нормален</span>
+              <span class="setting-picker-label" id="soundModeLabel">Кратка (Бип)</span>
               <i class="fa-solid fa-chevron-down setting-picker-caret" aria-hidden="true"></i>
-              <select class="setting-select" id="soundModeSelect" aria-label="Звук"></select>
+              <select class="setting-select" id="soundModeSelect" aria-label="Сигнализација"></select>
             </label>
           </div>
         </div>
 
-        <!-- 7. Известувања -->
+        <!-- 6. Известувања -->
         <div class="setting-row">
           <div class="setting-info">
             <span class="setting-ico ic-amber" aria-hidden="true"><i class="fa-solid fa-stopwatch" id="toastRowIco"></i></span>
@@ -1606,7 +1342,7 @@
           </div>
         </div>
 
-        <!-- 8. Бекап -->
+        <!-- 7. Бекап -->
         <div class="setting-row">
           <div class="setting-info">
             <span class="setting-ico ic-ocean" aria-hidden="true"><i class="fa-solid fa-database"></i></span>
@@ -1626,7 +1362,7 @@
           </div>
         </div>
 
-        <!-- 9. Ресетирање (2-клик потврда) -->
+        <!-- 8. Ресетирање -->
         <div class="setting-row">
           <div class="setting-info">
             <span class="setting-ico ic-red" id="resetIcoBox" aria-hidden="true"><i class="fa-solid fa-rotate-left" id="resetRowIco"></i></span>
@@ -1639,21 +1375,102 @@
           </div>
         </div>
 
-        <div class="settings-foot-links">
-          <a href="help.html"><i class="fa-solid fa-circle-question" aria-hidden="true"></i> <span>Упатство</span></a>
-          <a href="privacy.html"><i class="fa-solid fa-shield" aria-hidden="true"></i> <span>Приватност</span></a>
+        <!-- 9. Лиценца (НАЈДОЛУ) -->
+        <div class="setting-row" id="planSettingRow">
+          <div class="setting-info">
+            <span class="setting-ico ic-pro" aria-hidden="true"><i class="fa-solid fa-lock" id="proSettingIco"></i></span>
+            <span class="setting-title" data-i18n="settings.license">Лиценца</span>
+          </div>
+          <div class="setting-actions">
+            <label class="setting-picker" for="planSelect">
+              <span class="setting-picker-label" id="planLabel">Бесплатна</span>
+              <i class="fa-solid fa-chevron-down setting-picker-caret" aria-hidden="true"></i>
+              <select class="setting-select" id="planSelect" aria-label="Лиценца">
+                <option value="free">Бесплатна</option>
+                <option value="pro">PRO</option>
+              </select>
+            </label>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL 2: PRO ПРЕГЛЕД ==================== -->
+  <!-- ==================== MODAL 2: СУПЛЕМЕНТИ (САМО ИКОНА [+] КАКО [✕]) ==================== -->
+  <div class="modal-backdrop" id="supplementsModal" role="dialog" aria-modal="true" aria-labelledby="supplementsModalTitle">
+    <div class="sheet-modal sheet-modal--edit">
+      <div class="modal-head">
+        <h2 class="modal-title" id="supplementsModalTitle">
+          <i class="fa-solid fa-capsules" style="color:#0e7490;" aria-hidden="true"></i>
+          <span data-i18n="day.supplementsTitle">Суплементи</span>
+        </h2>
+        <div class="modal-head-actions">
+          <button type="button" class="icon-btn modal-head-btn--add" id="addSupBtn" aria-label="Додај суплемент" title="Додај">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="icon-btn" data-close="supplementsModal" aria-label="Затвори">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="sup-modal-list" id="supplementsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: ЗА НАС (ABOUT) ==================== -->
+  <div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+    <div class="sheet-modal">
+      <div class="modal-head">
+        <h2 class="modal-title" id="aboutModalTitle">
+          <i class="fa-solid fa-circle-info" style="color:var(--day-accent);" aria-hidden="true"></i>
+          <span>BioDay</span>
+        </h2>
+        <button type="button" class="icon-btn" data-close="aboutModal" aria-label="Затвори">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="about-desc" id="aboutDescText">
+          BioDay е офлајн организатор за секојдневен ритам, исхрана, пазарење и движење. Сите податоци остануваат зачувани локално на твојот уред.
+        </p>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-ico ic-pro" aria-hidden="true"><i class="fa-solid fa-lock" id="aboutLicenseIco"></i></span>
+            <span class="setting-title" data-i18n="settings.license">Лиценца</span>
+          </div>
+          <button type="button" class="setting-btn" id="openProFromAboutBtn">
+            <span id="aboutLicenseText">Бесплатна</span>
+          </button>
+        </div>
+
+        <div class="about-links-grid">
+          <a href="help.html" class="about-action-btn">
+            <i class="fa-solid fa-circle-question" aria-hidden="true"></i>
+            <span data-i18n="btn.guide">Упатство</span>
+          </a>
+          <a href="privacy.html" class="about-action-btn">
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            <span data-i18n="btn.privacy">Приватност</span>
+          </a>
+        </div>
+
+        <div style="text-align:center;font-size:12px;font-weight:800;color:var(--text-muted);padding-top:2px;">
+          BioDay © 2027
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: ЛИЦЕНЦА (PRO) ==================== -->
   <div class="modal-backdrop" id="proModal" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
     <div class="sheet-modal sheet-modal--pro">
       <div class="modal-head">
         <h2 class="modal-title" id="proModalTitle">
           <i class="fa-solid fa-crown" aria-hidden="true"></i>
-          <span>Дневен ритам · PRO</span>
+          <span>BioDay PRO</span>
         </h2>
         <button type="button" class="icon-btn" data-close="proModal" aria-label="Затвори">
           <i class="fa-solid fa-xmark" aria-hidden="true"></i>
@@ -1661,15 +1478,14 @@
       </div>
       <div class="modal-body">
         <ul class="pro-feat-list">
-          <li class="pro-feat-item"><i class="fa-solid fa-utensils" aria-hidden="true"></i> Сите 4 режими на исхрана + 5 алерген-филтри</li>
-          <li class="pro-feat-item"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Брза замена на оброк (↻) и уредување (✏️)</li>
-          <li class="pro-feat-item"><i class="fa-solid fa-plus" aria-hidden="true"></i> Сопствени артикли, рецепти, вежби, суплементи и ритуали</li>
-          <li class="pro-feat-item"><i class="fa-solid fa-cloud-rain" aria-hidden="true"></i> Офлајн кафеав шум и звук на дожд за сон</li>
-          <li class="pro-feat-item"><i class="fa-solid fa-cloud" aria-hidden="true"></i> Cloud синхронизација, буџет во Маркет и Семејна корпа</li>
+          <li class="pro-feat-item"><i class="fa-solid fa-utensils" aria-hidden="true"></i> Сите 4 режими на исхрана + 6 алерген-филтри</li>
+          <li class="pro-feat-item"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Брза замена на оброк и вежба (↻)</li>
+          <li class="pro-feat-item"><i class="fa-solid fa-plus" aria-hidden="true"></i> Сопствени артикли, рецепти, вежби и суплементи</li>
+          <li class="pro-feat-item"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Неограничен МОЈ ФОКУС и лични бекапи</li>
         </ul>
 
         <div class="pro-price-strip" id="proPriceStrip">
-          <span>PRO План</span>
+          <span>BioDay PRO</span>
           <span id="proPriceText">1.190 ден./год. · 2.490 ден. засекогаш</span>
         </div>
 
@@ -1680,54 +1496,88 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 3: + НОВО / ✏️ УРЕДИ ==================== -->
-  <div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+  <!-- ==================== MODAL 5: СОН И ДИШЕЊЕ ==================== -->
+  <div class="modal-backdrop" id="breathModal" role="dialog" aria-modal="true" aria-labelledby="breathModalTitle">
+    <div class="sheet-modal">
+      <div class="modal-head">
+        <h2 class="modal-title" id="breathModalTitle">
+          <i class="fa-solid fa-moon" style="color:var(--rest-accent);" aria-hidden="true"></i>
+          <span id="breathTitleText" data-i18n="rest.sleepModalTitle">Сон и дишење</span>
+        </h2>
+        <button type="button" class="icon-btn" data-close="breathModal" aria-label="Затвори">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="sleep-metrics">
+          <div class="sleep-box">
+            <div class="sleep-box-lbl" data-i18n="rest.lastCoffee">Последно кафе</div>
+            <div class="sleep-box-val" id="lastCoffeeTime">16:00</div>
+          </div>
+          <div class="sleep-box">
+            <div class="sleep-box-lbl" data-i18n="rest.noScreen">Без екран</div>
+            <div class="sleep-box-val" id="windDownTime">23:15</div>
+          </div>
+          <div class="sleep-box">
+            <div class="sleep-box-lbl" data-i18n="rest.bedTarget">Легни до</div>
+            <div class="sleep-box-val" id="bedTargetTime">00:00</div>
+          </div>
+        </div>
+
+        <div class="breath-wrap">
+          <div class="breath-pattern-tabs" id="breathPatternTabs">
+            <button type="button" class="breath-pat-btn is-active" data-pat="478">4-7-8</button>
+            <button type="button" class="breath-pat-btn" data-pat="4444">4-4-4-4</button>
+          </div>
+          <div class="breath-stage">
+            <div class="breath-ring-outer" aria-hidden="true"></div>
+            <div class="breath-orb" id="breathOrb">
+              <span class="breath-phase-lbl" id="breathPhaseLbl">Подготвен</span>
+              <span class="breath-count" id="breathCountTxt">4-7-8</span>
+            </div>
+          </div>
+          <button type="button" class="breath-btn" id="breathToggleBtn">
+            <i class="fa-solid fa-play" id="breathBtnIco" aria-hidden="true"></i>
+            <span id="breathBtnTxt">Започни</span>
+          </button>
+          <span class="breath-cycles" id="breathCyclesText">0 циклуси</span>
+        </div>
+
+        <a href="exercises.html?cat=relaks" class="about-action-btn" style="width:100%;">
+          <i class="fa-solid fa-spa" aria-hidden="true"></i>
+          <span data-i18n="rest.routinesTitle">Релакс, масажа и терапија</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 6: НОВ СУПЛЕМЕНТ ==================== -->
+  <div class="modal-backdrop" id="addDailyModal" role="dialog" aria-modal="true" aria-labelledby="addDailyModalTitle">
     <div class="sheet-modal sheet-modal--edit">
       <div class="modal-head">
-        <h2 class="modal-title" id="editModalTitle">
-          <i class="fa-solid fa-pen" style="color:var(--day-accent);" aria-hidden="true"></i>
-          <span id="editModalHeading">Ново</span>
+        <h2 class="modal-title" id="addDailyModalTitle">
+          <i class="fa-solid fa-plus" style="color:#0e7490;" aria-hidden="true"></i>
+          <span id="addDailyHeading">Суплемент</span>
         </h2>
-        <button type="button" class="icon-btn" data-close="editModal" aria-label="Затвори">
+        <button type="button" class="icon-btn" data-close="addDailyModal" aria-label="Затвори">
           <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
       </div>
       <div class="modal-body">
         <div>
-          <label class="field-label" for="editTitleInput" id="editTitleLabel">Назив</label>
-          <input type="text" class="field-input" id="editTitleInput" maxlength="70">
+          <label class="field-label" for="addDailyTitleInput">Назив</label>
+          <input type="text" class="field-input" id="addDailyTitleInput" maxlength="70" placeholder="пр. Витамин C, Цинк...">
         </div>
         <div>
-          <label class="field-label" for="editSubInput" id="editSubLabel">Детал</label>
-          <input type="text" class="field-input" id="editSubInput" maxlength="120">
+          <label class="field-label" for="addDailyTimeSelect">Време по будење</label>
+          <select class="field-select" id="addDailyTimeSelect"></select>
         </div>
-        <button type="button" class="primary-action-btn" id="editSaveBtn" data-i18n="btn.save">Зачувај</button>
+        <button type="button" class="primary-action-btn" id="addDailySaveBtn" data-i18n="btn.save">Зачувај</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL 4: СОВЕТИ · ОДМОР И СОН ==================== -->
-  <div class="modal-backdrop" id="tipsModal" role="dialog" aria-modal="true" aria-labelledby="tipsModalTitle">
-    <div class="sheet-modal sheet-modal--tips">
-      <div class="modal-head">
-        <h2 class="modal-title" id="tipsModalTitle">
-          <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
-          <span data-i18n="rest.tipsTitle">Совети · Одмор и сон</span>
-        </h2>
-        <div class="modal-head-actions">
-          <button type="button" class="icon-btn modal-head-btn--share" id="tipsShareBtn" aria-label="Сподели">
-            <i class="fa-solid fa-share-nodes" id="tipsShareIcon" aria-hidden="true"></i>
-          </button>
-          <button type="button" class="icon-btn" data-close="tipsModal" aria-label="Затвори">
-            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-          </button>
-        </div>
-      </div>
-      <div class="modal-body" id="tipsModalBody"></div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL 5: КОНТАКТ ==================== -->
+  <!-- ==================== MODAL 7: КОНТАКТ ==================== -->
   <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
     <div class="sheet-modal sheet-modal--contact">
       <div class="modal-head">
@@ -1737,7 +1587,7 @@
         </h2>
         <div class="modal-head-actions">
           <button type="button" class="icon-btn modal-head-btn--share" id="contactShareBtn" aria-label="Сподели / Копирај">
-            <i class="fa-solid fa-share-nodes" id="contactShareIcon" aria-hidden="true"></i>
+            <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
           </button>
           <button type="button" class="icon-btn" id="contactSendBtn" aria-label="Прати">
             <i class="fa-solid fa-paper-plane" style="color:var(--contact-color);" aria-hidden="true"></i>
@@ -1760,13 +1610,13 @@
     </div>
   </div>
 
-  <!-- 1-редна инфо-лента (Варијанта А) -->
+  <!-- 1-редна инфо-лента -->
   <div class="app-toast" id="appToast" role="status" aria-live="polite">
     <span class="app-toast-text" id="appToastText"></span>
     <button type="button" class="toast-close-btn" id="toastCloseBtn" data-i18n="btn.ok">Добро</button>
   </div>
 
-  <!-- МОДУЛАРНА БАЗА + ТИТЛ ПРЕВОДИ + CORE МОТОРИ (100% file:// & офлајн безбедно) -->
+  <!-- МОДУЛАРНА БАЗА + ПРЕВОДИ + CORE МОТОРИ -->
   <script src="data/config.js"></script>
   <script src="data/market.js"></script>
   <script src="data/recipes.js"></script>
@@ -1790,13 +1640,13 @@
       var I18N = window.DR_I18N;
 
       if (!DATA || !STORE || !H) {
-        var wrap = document.getElementById("dayCardsGrid");
-        if (wrap) {
-          wrap.innerHTML =
+        var box = document.getElementById("dayCardsGrid");
+        if (box) {
+          box.innerHTML =
             '<div class="empty-state">' +
               '<i class="fa-solid fa-triangle-exclamation" style="color:var(--buy-accent);" aria-hidden="true"></i>' +
               '<p class="empty-state-title">Не се вчитани data/ или core/ модулите</p>' +
-              '<p class="empty-state-sub">Провери ја структурата на папките: data/, core/, lang/, styles/.</p>' +
+              '<p class="empty-state-sub">Провери: data/, core/ (со i18n.js), lang/, styles/.</p>' +
             '</div>';
         }
         return;
@@ -1806,24 +1656,126 @@
 
       var CFG = DATA.CONFIG || {};
       var TODAY_SLOT = 3;
+      var WATER_GOAL_LITERS = 2.5;
+      var WATER_STEP_CUPS = 2; /* 2 × 250 ml = 0.5 l по сегмент (5 сегменти = 2.5 l) */
+      var ACTIVE_WIN_H = (CFG.TIMELINE && CFG.TIMELINE.activeWindowHours) || 0.75;
       var menuWindow = H.buildCenteredMenuWindow(7);
       var activeSlot = TODAY_SLOT;
       var lastSwipeAt = 0;
 
-      /* Локална состојба за дишење и шум */
+      /* Резервни преводи за нови клучеви (гарантира 0 латински ID-ја на МК и полн EN) */
+      var LOCAL_UI = {
+        mk: {
+          "btn.about": "За нас",
+          "btn.guide": "Упатство",
+          "btn.privacy": "Приватност",
+          "settings.license": "Лиценца",
+          "settings.signal": "Сигнализација",
+          "day.waterShort": "Вода",
+          "day.morningSlot": "Утро",
+          "day.morningTitle": "Суплементи и вода",
+          "day.hydrationSlot": "Хидратација",
+          "day.hydrationTitle": "Вода и чекори",
+          "day.sleepSlot": "Сон",
+          "day.sleepCardTitle": "Регенерација (8 h)",
+          "rest.sleepModalTitle": "Сон и дишење",
+          "diet.balansirana": "Балансирана",
+          "diet.mediteranska": "Медитеранска",
+          "diet.posna": "Веганска",
+          "diet.slabeenje": "Слабеење",
+          "sound.loud": "Целосна",
+          "sound.normal": "Кратка (Бип)",
+          "sound.off": "Исклучена",
+          "toastMode.short": "Краткотрајни",
+          "toastMode.long": "Долготрајни",
+          "toastMode.click": "Интерактивни",
+          "allergen.gluten": "Без глутен",
+          "allergen.nuts": "Без јатки",
+          "allergen.lactose": "Без лактоза",
+          "allergen.eggs": "Без јајца",
+          "allergen.meat": "Без месо",
+          "allergen.fish": "Без морско",
+          "about.desc": "BioDay е офлајн организатор за секојдневен ритам, исхрана, пазарење и движење. Сите податоци остануваат зачувани локално на твојот уред."
+        },
+        en: {
+          "btn.about": "About",
+          "btn.guide": "Guide",
+          "btn.privacy": "Privacy",
+          "settings.license": "License",
+          "settings.signal": "Signals",
+          "day.waterShort": "Water",
+          "day.morningSlot": "Morning",
+          "day.morningTitle": "Supplements & Water",
+          "day.hydrationSlot": "Hydration",
+          "day.hydrationTitle": "Water & Steps",
+          "day.sleepSlot": "Sleep",
+          "day.sleepCardTitle": "Recovery (8 h)",
+          "rest.sleepModalTitle": "Sleep & Breathing",
+          "diet.balansirana": "Balanced",
+          "diet.mediteranska": "Mediterranean",
+          "diet.posna": "Vegan",
+          "diet.slabeenje": "Weight Loss",
+          "sound.loud": "Full (On)",
+          "sound.normal": "Short (Bip)",
+          "sound.off": "Off",
+          "toastMode.short": "Short",
+          "toastMode.long": "Long",
+          "toastMode.click": "Interactive",
+          "allergen.gluten": "Gluten-free",
+          "allergen.nuts": "Nut-free",
+          "allergen.lactose": "Lactose-free",
+          "allergen.eggs": "Egg-free",
+          "allergen.meat": "Meat-free",
+          "allergen.fish": "Seafood-free",
+          "about.desc": "BioDay is an offline organizer for your daily rhythm, meals, shopping, and movement. All data stays saved locally on your device."
+        }
+      };
+
+      /* 6 алергени строго 3×2: Глутен, Јатки, Лактоза | Јајца, Месо, Морско */
+      var ALLERGEN_LIST = [
+        { id: "gluten",  icon: "fa-wheat-awn-circle-exclamation" },
+        { id: "nuts",    icon: "fa-seedling" },
+        { id: "lactose", icon: "fa-cow" },
+        { id: "eggs",    icon: "fa-egg" },
+        { id: "meat",    icon: "fa-drumstick-bite" },
+        { id: "fish",    icon: "fa-fish" }
+      ];
+
+      var DIET_ORDER = ["balansirana", "mediteranska", "posna", "slabeenje"];
+      var DIET_VISUAL = {
+        balansirana:  { icon: "fa-utensils", color: "var(--animal-color)" },
+        mediteranska: { icon: "fa-fish",     color: "var(--sea-color)" },
+        posna:        { icon: "fa-leaf",     color: "var(--vegan-color)" },
+        slabeenje:    { icon: "fa-feather",  color: "var(--slim-color)" }
+      };
+
+      /* Водено дишење */
       var activeBreathPatternId = "478";
       var breathTimer = null;
       var breathRunning = false;
       var breathCycles = 0;
-      var activeNoiseType = "brown";
 
-      /* Кратенки за превод */
+      function currentLangCode() {
+        var c = (I18N && typeof I18N.getLanguage === "function") ? I18N.getLanguage() : STORE.getLang();
+        return c === "en" ? "en" : "mk";
+      }
+
       function t(key, vars, fb) {
-        return I18N ? I18N.t(key, vars, fb) : (fb || key);
+        var lang = currentLangCode();
+        if (LOCAL_UI[lang] && Object.prototype.hasOwnProperty.call(LOCAL_UI[lang], key)) {
+          return LOCAL_UI[lang][key];
+        }
+        if (I18N && typeof I18N.t === "function") {
+          var res = I18N.t(key, vars, "");
+          if (res && res !== key) return res;
+        }
+        return fb || key;
       }
+
       function tr(sec, id, field, fb) {
-        return I18N ? I18N.tr(sec, id, field, fb) : (fb || "");
+        return I18N && typeof I18N.tr === "function" ? I18N.tr(sec, id, field, fb) : (fb || "");
       }
+
       function emitSound(ev, opts) {
         if (AUDIO && typeof AUDIO.playEventSound === "function") AUDIO.playEventSound(ev, opts);
       }
@@ -1834,6 +1786,29 @@
 
       function currentDateKey() {
         return currentSlotInfo().dateKey;
+      }
+
+      function getOffsetForDailyItem(item) {
+        if (!item) return 1.0;
+        if (typeof item.offsetHours === "number" && !isNaN(item.offsetHours)) return item.offsetHours;
+        if (item.id === "sup_d3")    return 1.0;
+        if (item.id === "sup_omega") return 8.0;
+        if (item.id === "sup_mg")    return 15.0;
+        var w = String(item.when || "").toLowerCase().trim();
+        var num = parseFloat(w);
+        if (!isNaN(num) && w.indexOf(":") === -1) return num;
+        if (w.indexOf("наутро") !== -1 || w.indexOf("утро") !== -1 || w.indexOf("morning") !== -1) return 1.0;
+        if (w.indexOf("појадок") !== -1 || w.indexOf("breakfast") !== -1) return 4.0;
+        if (w.indexOf("ручек") !== -1 || w.indexOf("lunch") !== -1) return 8.0;
+        if (w.indexOf("вечера") !== -1 || w.indexOf("dinner") !== -1) return 12.0;
+        if (w.indexOf("вечер") !== -1 || w.indexOf("сон") !== -1 || w.indexOf("evening") !== -1) return 15.0;
+        return 6.0;
+      }
+
+      function formatDailyItemClock(item, wakeHour) {
+        var w = String((item && item.when) || "").trim();
+        if (/^\d{1,2}:\d{2}$/.test(w)) return w;
+        return H.formatClockFromHours(wakeHour + getOffsetForDailyItem(item));
       }
 
       /* DOM референци */
@@ -1847,21 +1822,19 @@
       var timeNowDotEl = document.getElementById("timeNowDot");
       var subStatusTextEl = document.getElementById("subStatusText");
 
+      var openSupplementsBtnEl = document.getElementById("openSupplementsBtn");
+      var supCountBadgeEl = document.getElementById("supCountBadge");
       var marketBuyBadgeEl = document.getElementById("marketBuyBadge");
       var weatherToggleBtnEl = document.getElementById("weatherToggleBtn");
       var weatherToggleIconEl = document.getElementById("weatherToggleIcon");
       var weatherToggleTextEl = document.getElementById("weatherToggleText");
-      var noiseToggleBtnEl = document.getElementById("noiseToggleBtn");
-      var noiseToggleIconEl = document.getElementById("noiseToggleIcon");
-      var noiseToggleTextEl = document.getElementById("noiseToggleText");
-      var noiseProTagEl = document.getElementById("noiseProTag");
 
       var appToastEl = document.getElementById("appToast");
       var appToastTextEl = document.getElementById("appToastText");
       var toastCloseBtnEl = document.getElementById("toastCloseBtn");
 
       /* =====================================================================
-         1. 1-РЕДНА ИНФО-ЛЕНТА (ТОАСТ) И МОДАЛИ
+         1. ТОАСТ И МОДАЛИ
          ===================================================================== */
       var toastTimerId = null;
 
@@ -1892,6 +1865,7 @@
       function closeModal(id) {
         var el = document.getElementById(id);
         if (!el) return;
+        if (id === "breathModal") stopBreathing();
         el.classList.remove("is-open");
         if (!document.querySelector(".modal-backdrop.is-open")) {
           document.body.classList.remove("modal-open");
@@ -1909,17 +1883,17 @@
       });
 
       /* =====================================================================
-         2. СТАТИЧНИ ПРЕВОДИ (АВТОМАТСКИ ПРИ ПРОМЕНА НА ЈАЗИК)
+         2. СТАТИЧНИ ПРЕВОДИ
          ===================================================================== */
       function applyStaticTranslations() {
+        document.documentElement.lang = currentLangCode();
+        document.title = "BioDay";
         document.querySelectorAll("[data-i18n]").forEach(function (el) {
           var key = el.getAttribute("data-i18n");
           if (key) el.textContent = t(key, null, el.textContent);
         });
-        var appName = t("app.name", null, "Дневен ритам");
-        var ver = (CFG.APP && CFG.APP.version) || "2028";
-        document.title = appName + " · " + ver;
-        document.getElementById("homeFootInfo").textContent = appName + " · " + ver;
+        var aboutDesc = document.getElementById("aboutDescText");
+        if (aboutDesc) aboutDesc.textContent = t("about.desc", null, aboutDesc.textContent);
         var cn = document.getElementById("contactNameInput");
         var cm = document.getElementById("contactMsgText");
         if (cn) cn.placeholder = t("contact.namePlaceholder", null, "Твоето име...");
@@ -1927,7 +1901,7 @@
       }
 
       /* =====================================================================
-         3. ЧИСТА 16h ВРЕМЕНСКА СКАЛА БЕЗ ТОЧКИ (АВТО-БРОЈКИ + 1 АКТИВЕН КРУГ)
+         3. ЕДИНСТВЕН 9-ТОЧКОВЕН 16h МОДЕЛ (9 ИКОНИ НА ЛЕНТАТА = 9 КАРТИЧКИ ВО ДЕН)
          ===================================================================== */
       function getScaleHourDisplay(realHour) {
         var mod24 = ((Math.round(realHour) % 24) + 24) % 24;
@@ -1942,113 +1916,182 @@
         return now.getHours() + now.getMinutes() / 60;
       }
 
-      function renderTimelineOnRail(railEl, tabMode, model, isGym) {
+      function getNineTimelineSpec(model, isGym) {
+        var findOff = function (kind, slotIdx, fb) {
+          for (var i = 0; i < model.events.length; i++) {
+            var ev = model.events[i];
+            if (ev.kind === kind && (slotIdx == null || ev.slotIdx === slotIdx)) {
+              return Number(ev.offset);
+            }
+          }
+          return fb;
+        };
+
+        var offMorning = findOff("water", null, 1);
+        var offStart   = findOff("workout", 0, 2);
+        var offMeal0   = findOff("meal", 0, 4);
+        var offMeal1   = findOff("meal", 1, 8);
+        var offHydra   = Math.round((offMeal0 + offMeal1) / 2); /* 6h — точно меѓу Појадок и Ручек */
+        var offTrain   = findOff("workout", 1, 10);
+        var offMeal2   = findOff("meal", 2, 12);
+        var offRelax   = findOff("rest", null, 14);
+        var offSleep   = model.spanHours || 16;
+
+        return [
+          { idx: 0, key: "morning",   kind: "sup",     offset: offMorning, icon: "fa-capsules",                           colorCls: "tl-c--sup",     label: t("day.morningSlot", null, "Утро") },
+          { idx: 1, key: "start",     kind: "workout", slotIdx: 0, offset: offStart, icon: "fa-house",                    colorCls: "tl-c--home",    label: t("workout.slot.start", null, "Старт") },
+          { idx: 2, key: "pojadok",   kind: "meal",    slotIdx: 0, offset: offMeal0, icon: "fa-utensils",                 colorCls: "tl-c--meal",    label: t("food.slot.pojadok", null, "Појадок") },
+          { idx: 3, key: "hydration", kind: "water",   offset: offHydra,   icon: "fa-droplet",                            colorCls: "tl-c--water",   label: t("day.hydrationSlot", null, "Хидратација") },
+          { idx: 4, key: "rucek",     kind: "meal",    slotIdx: 1, offset: offMeal1, icon: "fa-utensils",                 colorCls: "tl-c--meal",    label: t("food.slot.rucek", null, "Ручек") },
+          { idx: 5, key: "trening",   kind: "workout", slotIdx: 1, offset: offTrain, icon: isGym ? "fa-building" : "fa-mountain-sun", colorCls: isGym ? "tl-c--gym" : "tl-c--outdoor", label: t("workout.slot.trening", null, "Тренинг") },
+          { idx: 6, key: "vecera",    kind: "meal",    slotIdx: 2, offset: offMeal2, icon: "fa-utensils",                 colorCls: "tl-c--meal",    label: t("food.slot.vecera", null, "Вечера") },
+          { idx: 7, key: "relaks",    kind: "rest",    offset: offRelax,   icon: "fa-spa",                                colorCls: "tl-c--rest",    label: t("workout.slot.relaks", null, "Релакс") },
+          { idx: 8, key: "sleep",     kind: "bed",     offset: offSleep,   icon: "fa-bed",                                colorCls: "tl-c--bed",     label: t("day.sleepSlot", null, "Сон"), isEnd: true }
+        ];
+      }
+
+      /* Синхронизирана проверка за поминат / активен блок (100% идентична за 16h лентата и картичките) */
+      function computeSlotStates(spec, model, rel) {
+        var activeIdx = -1;
+        if (rel === "today") {
+          if (model.isPastBed) {
+            activeIdx = spec.length - 1;
+          } else {
+            for (var i = 0; i < spec.length; i++) {
+              var evHour = model.startHour + spec[i].offset;
+              if (model.nowHour < evHour + ACTIVE_WIN_H) {
+                activeIdx = i;
+                break;
+              }
+            }
+            if (activeIdx === -1) activeIdx = spec.length - 1;
+          }
+        }
+
+        return spec.map(function (ev, idx) {
+          var evHour = model.startHour + ev.offset;
+          var isPassed = false;
+          if (rel === "past") {
+            isPassed = true;
+          } else if (rel === "today") {
+            if (idx === spec.length - 1) {
+              isPassed = false;
+            } else {
+              isPassed = model.isPastBed || (model.nowHour >= evHour + ACTIVE_WIN_H);
+            }
+          }
+          var isActive = (rel === "today") && (idx === activeIdx);
+          return { ev: ev, evHour: evHour, isPassed: isPassed, isActive: isActive };
+        });
+      }
+
+      function renderTimelineOnRail(railEl, tabMode, model, spec, slotStates) {
         if (!railEl) return;
         railEl.innerHTML = "";
-        var span = model.spanHours;
+        var span = model.spanHours || 16;
 
-        /* 1. Автоматски бројки на секој слободен час */
-        model.numbers.forEach(function (off) {
-          var realHour = model.startHour + off;
-          var pct = (off / span) * 100;
+        /* Зафатени часови за да не се преклопува бројка со икона */
+        var occupied = {};
+        spec.forEach(function (ev) { occupied[Math.round(ev.offset)] = true; });
+
+        for (var hOff = 0; hOff < span; hOff++) {
+          if (hOff > 0 && occupied[hOff]) continue;
+          var realHour = model.startHour + hOff;
+          var pct = (hOff / span) * 100;
           var disp = getScaleHourDisplay(realHour);
           var numEl = document.createElement("span");
-          numEl.className = "tl-item " + (off === 0 ? "tl-item--start " : "") + "tl-num " + (disp.isDark ? "tl-num--pm" : "tl-num--am");
-          if (off > 0) {
-            numEl.style.left = off >= span - 1 ? ("min(" + pct.toFixed(2) + "%, calc(100% - 24px))") : (pct.toFixed(2) + "%");
+          numEl.className = "tl-item " + (hOff === 0 ? "tl-item--start " : "") + "tl-num " + (disp.isDark ? "tl-num--pm" : "tl-num--am");
+          if (hOff > 0) {
+            numEl.style.left = hOff >= span - 1 ? ("min(" + pct.toFixed(2) + "%, calc(100% - 24px))") : (pct.toFixed(2) + "%");
           }
           numEl.textContent = disp.text;
           numEl.title = H.formatClockFromHours(realHour);
           railEl.appendChild(numEl);
-        });
-
-        /* 2. Одреди точно 1 примарен активен индекс за тековниот таб */
-        var primaryMatch = function (ev) {
-          if (tabMode === "day") return true;
-          if (tabMode === "food") return ev.kind === "meal" || ev.kind === "water";
-          if (tabMode === "workout") return ev.kind === "workout" || ev.kind === "rest";
-          return ev.kind === "rest";
-        };
-
-        var activeIdx = -1;
-        if (!model.isPastBed) {
-          var sortedIdx = model.events.map(function (ev, i) { return { ev: ev, i: i }; })
-            .sort(function (a, b) { return a.ev.offset - b.ev.offset; });
-          for (var s = 0; s < sortedIdx.length; s++) {
-            var item = sortedIdx[s];
-            if (!primaryMatch(item.ev)) continue;
-            var evHour = model.startHour + Number(item.ev.offset);
-            if (model.nowHour < evHour + ((CFG.TIMELINE && CFG.TIMELINE.activeWindowHours) || 0.75)) {
-              activeIdx = item.i;
-              break;
-            }
-          }
         }
 
-        /* 3. Сите настани како чисти икони (без точки и без неактивни кругови) */
-        model.events.forEach(function (ev, idx) {
-          var evHour = model.startHour + Number(ev.offset);
-          var pct = (Number(ev.offset) / span) * 100;
-          var isPrimary = primaryMatch(ev);
-          var isPassed = model.nowHour >= evHour + ((CFG.TIMELINE && CFG.TIMELINE.activeWindowHours) || 0.75);
-          var isActive = idx === activeIdx;
+        var isPrimaryForTab = function (ev) {
+          if (tabMode === "day") return true;
+          if (tabMode === "food") return ev.kind === "meal" || ev.kind === "water" || ev.kind === "sup";
+          return ev.kind === "workout" || ev.kind === "rest" || ev.kind === "bed";
+        };
 
-          var iconName = ev.icon || "fa-circle";
-          var colorCls = "tl-c--water";
-          if (ev.kind === "meal") {
-            colorCls = "tl-c--meal";
-          } else if (ev.kind === "workout") {
-            if (ev.slotIdx === 0) {
-              colorCls = "tl-c--home";
-            } else {
-              colorCls = isGym ? "tl-c--gym" : "tl-c--outdoor";
-              iconName = isGym ? "fa-building" : "fa-mountain-sun";
-            }
-          } else if (ev.kind === "rest") {
-            colorCls = "tl-c--rest";
+        /* Определи точно 1 активен круг за тековниот таб */
+        var rel = currentSlotInfo().rel;
+        var tabActiveIdx = -1;
+        if (rel === "today") {
+          for (var s = 0; s < slotStates.length; s++) {
+            if (!isPrimaryForTab(slotStates[s].ev)) continue;
+            if (!slotStates[s].isPassed) { tabActiveIdx = s; break; }
           }
+          if (tabActiveIdx === -1 && model.isPastBed) tabActiveIdx = slotStates.length - 1;
+        }
+
+        slotStates.forEach(function (st, idx) {
+          var ev = st.ev;
+          var isPrimary = isPrimaryForTab(ev);
+          var isActive = idx === tabActiveIdx;
+          var pct = (ev.offset / span) * 100;
 
           var sp = document.createElement("span");
-          sp.className = "tl-item tl-icon " + colorCls +
+          sp.className = "tl-item " + (ev.isEnd ? "tl-item--end " : "") + "tl-icon " + ev.colorCls +
+            (tabMode === "day" ? " tl-icon--link" : "") +
             (!isPrimary ? " tl-icon--secondary" : "") +
-            (isActive ? " is-active" : (isPassed ? " is-passed" : ""));
+            (isActive ? " is-active" : (st.isPassed ? " is-passed" : ""));
 
-          sp.style.left = Number(ev.offset) <= 1 ? ("max(" + pct.toFixed(2) + "%, 22px)") : (pct.toFixed(2) + "%");
-          sp.title = (ev.label || "") + " · " + H.formatClockFromHours(evHour);
-          sp.innerHTML = '<i class="fa-solid ' + iconName + '" aria-hidden="true"></i>';
+          if (!ev.isEnd) {
+            sp.style.left = ev.offset <= 1 ? ("max(" + pct.toFixed(2) + "%, 22px)") : (pct.toFixed(2) + "%");
+          }
+          sp.title = ev.label + " · " + H.formatClockFromHours(st.evHour);
+          sp.innerHTML = '<i class="fa-solid ' + ev.icon + '" aria-hidden="true"></i>';
+
+          if (tabMode === "day") {
+            sp.addEventListener("click", function () {
+              var cardEl = document.getElementById("day-card-" + idx);
+              if (cardEl) {
+                cardEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                cardEl.classList.add("is-pulse");
+                setTimeout(function () { cardEl.classList.remove("is-pulse"); }, 900);
+              }
+            });
+          }
+
           railEl.appendChild(sp);
         });
-
-        /* 4. Сон на десниот крај (16h) */
-        var bedEl = document.createElement("span");
-        bedEl.className = "tl-item tl-item--end tl-icon tl-c--bed" + (model.isPastBed ? " is-active" : "");
-        bedEl.title = t("rest.bedTarget", null, "Сон") + " · " + H.formatClockFromHours(model.bedHour);
-        bedEl.innerHTML = '<i class="fa-solid fa-bed" aria-hidden="true"></i>';
-        railEl.appendChild(bedEl);
       }
 
       function renderAllTimelines() {
         var prof = STORE.getProfile();
-        var model = H.buildTimelineModel(prof.wakeHour, prof.timelinePreset, getNowDecimalHour());
+        var model = H.buildTimelineModel(prof.wakeHour, "eu_16_8", getNowDecimalHour());
         var dayRec = STORE.getDayState(currentDateKey());
         var isGym = Boolean(dayRec.weatherGym);
+        var rel = currentSlotInfo().rel;
 
-        dayTimeFillEl.style.width = model.progressPct.toFixed(2) + "%";
-        if (model.isInsideDay) {
+        var spec = getNineTimelineSpec(model, isGym);
+        var states = computeSlotStates(spec, model, rel);
+
+        dayTimeFillEl.style.width = (rel === "past" ? 100 : (rel === "future" ? 0 : model.progressPct)).toFixed(2) + "%";
+        if (rel === "today" && model.isInsideDay) {
           timeNowDotEl.style.left = model.progressPct.toFixed(2) + "%";
           timeNowDotEl.classList.remove("is-hidden");
         } else {
           timeNowDotEl.classList.add("is-hidden");
         }
 
-        renderTimelineOnRail(document.getElementById("railDay"), "day", model, isGym);
-        renderTimelineOnRail(document.getElementById("railFood"), "food", model, isGym);
-        renderTimelineOnRail(document.getElementById("railWorkout"), "workout", model, isGym);
-        return model;
+        renderTimelineOnRail(document.getElementById("railDay"), "day", model, spec, states);
+        renderTimelineOnRail(document.getElementById("railFood"), "food", model, spec, states);
+        renderTimelineOnRail(document.getElementById("railWorkout"), "workout", model, spec, states);
+
+        var bedStr = H.formatClockFromHours(model.bedHour);
+        document.getElementById("daySleepTime").textContent = bedStr;
+        document.getElementById("lastCoffeeTime").textContent = H.formatClockFromHours(model.lastCoffeeHour);
+        document.getElementById("windDownTime").textContent = H.formatClockFromHours(model.windDownHour);
+        document.getElementById("bedTargetTime").textContent = bedStr;
+
+        return { model: model, spec: spec, states: states };
       }
 
       /* =====================================================================
-         4. 7-ДНЕВЕН ПАСТЕЛЕН КАЛЕНДАР (SCRUBBING + SWIPE + СТРЕЛКИ)
+         4. 7-ДНЕВЕН ПАСТЕЛЕН КАЛЕНДАР
          ===================================================================== */
       function renderScrubber() {
         dateScrubberEl.innerHTML = "";
@@ -2144,64 +2187,202 @@
       bindSwipe(document.getElementById("workoutViewport"));
 
       /* =====================================================================
-         5. РЕНДЕР НА 4-ТЕ ЦИЛИНДРИ (ДЕН · ХРАНА · ВЕЖБИ · ОДМОР)
+         5. ФЕР ПРОЦЕНТ (БЕЗ СОН) + ПОМОШНИ ЗА ОБРОЦИ / ВЕЖБИ / СУПЛЕМЕНТИ
          ===================================================================== */
       function computeDayCompletion(dateKey) {
-        var goalCups = (CFG.DAILY && CFG.DAILY.waterGoalCups) || 8;
         var dayRec = STORE.getDayState(dateKey);
         var sups = H.getSupplements();
-        var habs = H.getHabits();
-        var total = goalCups + sups.length + habs.length;
-        var done = Math.min(goalCups, dayRec.waterCups || 0);
-        sups.forEach(function (s) { if (dayRec.supDone && dayRec.supDone[s.id]) done++; });
-        habs.forEach(function (h) { if (dayRec.habitDone && dayRec.habitDone[h.id]) done++; });
-        return total > 0 ? Math.round((done / total) * 100) : 0;
+
+        /* Суплементи = 20% (1 или повеќе = 20%) */
+        var supDoneCnt = 0;
+        sups.forEach(function (s) { if (dayRec.supDone && dayRec.supDone[s.id]) supDoneCnt++; });
+        var supScore = sups.length > 0 ? (supDoneCnt > 0 ? 20 : 0) : 20;
+
+        /* Утрински + дневен ритуал (hab_sun + hab_steps) = 40% */
+        var sunDone = Boolean(dayRec.habitDone && dayRec.habitDone.hab_sun);
+        var stepsDone = Boolean(dayRec.habitDone && dayRec.habitDone.hab_steps);
+        var habScore = (sunDone ? 20 : 0) + (stepsDone ? 20 : 0);
+
+        /* Вода = 40% (пропорционално до 2.5 l) */
+        var liters = ((dayRec.waterCups || 0) * 250) / 1000;
+        var waterScore = Math.min(1, liters / WATER_GOAL_LITERS) * 40;
+
+        return Math.round(supScore + habScore + waterScore);
       }
 
-      function renderDayPanel() {
+      function resolveDayWorkouts(slotInfo, dayRec) {
+        var plan = H.getDayPlan(slotInfo.menuIdx, slotInfo.dateKey);
+        var dw = plan.workouts || {};
+        var isGym = Boolean(dayRec.weatherGym);
+        var swaps = dayRec.workoutSwaps || {};
+
+        return {
+          isGym: isGym,
+          startId: swaps.start || ((isGym && dw.homeGym) ? dw.homeGym : dw.home),
+          trainId: (isGym ? swaps.trainGym : swaps.trainOut) || (isGym ? dw.gym : dw.outdoor),
+          restId:  swaps.rest || dw.rest || "fizikalna-veceren-son"
+        };
+      }
+
+      function swapMealAt(key, meal, mIdx, dietId, activeAllergens) {
+        if (!STORE.can("mealSwap")) { openModal("proModal"); return; }
+        var allRecipes = H.buildCatalogIndexes().recipes;
+        var pool = allRecipes.filter(function (r) {
+          return r.slot === meal.slotKey && H.isItemInDiet(r, dietId) && !H.hasAllergenConflict(r, activeAllergens);
+        });
+        if (pool.length < 2) pool = allRecipes.filter(function (r) { return r.slot === meal.slotKey; });
+        if (!pool.length) return;
+        var curIdx = pool.findIndex(function (r) { return r.id === meal.recipeId; });
+        var nextRec = pool[(curIdx + 1) % pool.length];
+        STORE.updateDayState(key, function (d) { d.mealSwaps[String(mIdx)] = nextRec.id; });
+        emitSound("add");
+        renderAll("fade");
+        showToast(t("btn.swap", null, "Заменето") + " · " + tr("recipes", nextRec.id, "title", nextRec.title));
+      }
+
+      function swapWorkoutAt(key, swapKey, poolSlot, poolPlace, currentId) {
+        if (!STORE.can("mealSwap")) { openModal("proModal"); return; }
+        var allWorkouts = H.getWorkouts();
+        var pool = allWorkouts.filter(function (w) {
+          if (w.slot !== poolSlot) return false;
+          if (poolPlace && w.place !== poolPlace) return false;
+          return true;
+        });
+        if (pool.length < 2) pool = allWorkouts.filter(function (w) { return w.slot === poolSlot; });
+        if (!pool.length) return;
+        var curIdx = pool.findIndex(function (w) { return w.id === currentId; });
+        var nextW = pool[(curIdx + 1) % pool.length];
+        STORE.updateDayState(key, function (d) {
+          if (!d.workoutSwaps) d.workoutSwaps = {};
+          d.workoutSwaps[swapKey] = nextW.id;
+        });
+        emitSound("add");
+        renderAll("fade");
+        showToast(t("btn.swap", null, "Заменето") + " · " + tr("workouts", nextW.id, "title", nextW.title));
+      }
+
+      /* УНИФИЦИРАН ГРАДИТЕЛ НА КАРТИЧКА (ист стил низ сите 9 картички во Ден + Храна + Вежби) */
+      function buildUnifiedCard(opts) {
+        var card = document.createElement("div");
+        card.className = "meal-card " + (opts.cardTypeCls || "") +
+          (opts.activeCls ? (" " + opts.activeCls) : "") +
+          (opts.isPassed ? " is-passed" : "") +
+          (opts.hasAllergen ? " has-allergen" : "");
+        if (opts.cardId) card.id = opts.cardId;
+
+        var top = document.createElement("div");
+        top.className = "meal-top";
+
+        var ico = document.createElement("div");
+        ico.className = "meal-icon " + (opts.iconBg || "ic-sky");
+        ico.innerHTML = '<i class="fa-solid ' + (opts.icon || "fa-circle") + '" aria-hidden="true"></i>';
+
+        var lwrap = document.createElement("div");
+        lwrap.className = "meal-label-wrap";
+        lwrap.innerHTML = '<div class="meal-slot"></div><div class="meal-title"></div>';
+        lwrap.querySelector(".meal-slot").textContent = opts.slotText || "";
+        lwrap.querySelector(".meal-title").textContent = opts.titleText || "";
+
+        top.appendChild(ico);
+        top.appendChild(lwrap);
+
+        if (opts.actionBtn) {
+          var acts = document.createElement("div");
+          acts.className = "meal-card-actions";
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "mini-edit-btn mini-edit-btn--icon" +
+            (opts.actionBtn.locked ? " is-locked" : "") +
+            (opts.actionBtn.checked ? " is-checked" : "");
+          b.title = opts.actionBtn.title || "";
+          b.setAttribute("aria-label", opts.actionBtn.title || "");
+          b.innerHTML = '<i class="fa-solid ' + (opts.actionBtn.locked ? "fa-lock" : opts.actionBtn.icon) + '" aria-hidden="true"></i>';
+          b.addEventListener("click", function (e) {
+            e.stopPropagation();
+            if (typeof opts.actionBtn.onClick === "function") opts.actionBtn.onClick();
+          });
+          acts.appendChild(b);
+          top.appendChild(acts);
+        }
+
+        card.appendChild(top);
+
+        var bodyEl = document.createElement(opts.href ? "a" : "div");
+        bodyEl.className = "meal-card-link";
+        if (opts.href) {
+          bodyEl.href = opts.href;
+          bodyEl.addEventListener("click", function (e) {
+            if (Date.now() - lastSwipeAt < 350) e.preventDefault();
+          });
+        } else if (typeof opts.onBodyClick === "function") {
+          bodyEl.setAttribute("role", "button");
+          bodyEl.setAttribute("tabindex", "0");
+          bodyEl.addEventListener("click", function () {
+            if (Date.now() - lastSwipeAt < 350) return;
+            opts.onBodyClick();
+          });
+          bodyEl.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); opts.onBodyClick(); }
+          });
+        }
+
+        var desc = document.createElement("span");
+        desc.className = "meal-portions-text";
+        if (opts.inlineIcon) {
+          desc.innerHTML = '<i class="fa-solid ' + opts.inlineIcon + ' meal-inline-ico ' + (opts.inlineIconCls || "") + '" aria-hidden="true"></i>';
+        }
+        desc.appendChild(document.createTextNode(opts.descText || ""));
+        bodyEl.appendChild(desc);
+
+        if (opts.hasAllergen) {
+          var warn = document.createElement("span");
+          warn.className = "allergen-warn-line";
+          warn.innerHTML = '<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>' + t("settings.allergens", null, "Алерген") + '</span>';
+          bodyEl.appendChild(warn);
+        }
+
+        card.appendChild(bodyEl);
+        return card;
+      }
+
+      function renderSupplementsModalList() {
         var key = currentDateKey();
         var dayRec = STORE.getDayState(key);
-        var goalCups = (CFG.DAILY && CFG.DAILY.waterGoalCups) || 8;
-        var cupMl = (CFG.DAILY && CFG.DAILY.waterCupMl) || 250;
-        var cups = dayRec.waterCups || 0;
-
-        document.getElementById("waterCupsText").textContent = t("day.waterCups", { done: cups, goal: goalCups }, cups + " / " + goalCups + " чаши");
-        document.getElementById("waterLitersText").textContent = ((cups * cupMl) / 1000).toFixed(1) + " / " + ((goalCups * cupMl) / 1000).toFixed(1) + " l";
-        document.getElementById("waterBarFill").style.width = Math.min(100, (cups / goalCups) * 100) + "%";
-
+        var wakeHour = STORE.getProfile().wakeHour || 8;
+        var sups = H.getSupplements();
         var canAddDaily = STORE.can("customDaily");
-        ["addSupBtn", "addHabitBtn"].forEach(function (btnId) {
-          var b = document.getElementById(btnId);
-          if (!b) return;
-          b.classList.toggle("is-locked", !canAddDaily);
-          var ico = b.querySelector("i");
-          if (ico) ico.className = "fa-solid " + (canAddDaily ? "fa-plus" : "fa-lock");
-        });
 
-        /* Суплементи */
-        var supListEl = document.getElementById("supplementsList");
-        supListEl.innerHTML = "";
-        H.getSupplements().forEach(function (item) {
+        var addBtn = document.getElementById("addSupBtn");
+        if (addBtn) {
+          addBtn.classList.toggle("is-locked", !canAddDaily);
+          var ico = addBtn.querySelector("i");
+          if (ico) ico.className = "fa-solid " + (canAddDaily ? "fa-plus" : "fa-lock");
+        }
+
+        var doneCnt = 0;
+        var listEl = document.getElementById("supplementsList");
+        listEl.innerHTML = "";
+
+        sups.forEach(function (item) {
           var done = Boolean(dayRec.supDone && dayRec.supDone[item.id]);
+          if (done) doneCnt++;
+
           var wrap = document.createElement("div");
           wrap.className = "check-row-wrap";
 
           var btn = document.createElement("button");
           btn.type = "button";
           btn.className = "check-row" + (done ? " is-done" : "");
-          var nm = tr("supplements", item.id, "name", item.name);
-          var wh = tr("supplements", item.id, "when", item.when || "");
           btn.innerHTML =
             '<span class="chk-box">' + (done ? '<i class="fa-solid fa-check" aria-hidden="true"></i>' : '') + '</span>' +
-            '<span class="check-text"></span>' +
-            '<span class="check-time"></span>';
-          btn.querySelector(".check-text").textContent = nm;
-          btn.querySelector(".check-time").textContent = wh;
+            '<span class="check-clock"></span>' +
+            '<span class="check-text"></span>';
+          btn.querySelector(".check-clock").textContent = formatDailyItemClock(item, wakeHour);
+          btn.querySelector(".check-text").textContent = tr("supplements", item.id, "name", item.name);
           btn.addEventListener("click", function () {
             STORE.updateDayState(key, function (d) { d.supDone[item.id] = !done; });
             emitSound(!done ? "add" : "remove");
-            renderDayPanel();
-            updateSubBarAndChrome();
+            renderAll(null);
           });
           wrap.appendChild(btn);
 
@@ -2209,122 +2390,348 @@
             var del = document.createElement("button");
             del.type = "button";
             del.className = "custom-del-btn";
-            del.title = t("btn.delete", null, "Избриши");
             del.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
             del.addEventListener("click", function () {
               STORE.deleteCustomItem("supplements", item.id);
               emitSound("remove");
-              renderDayPanel();
-              updateSubBarAndChrome();
+              renderAll(null);
             });
             wrap.appendChild(del);
           }
-          supListEl.appendChild(wrap);
+          listEl.appendChild(wrap);
         });
 
-        /* Дневни ритуали */
-        var habListEl = document.getElementById("habitsList");
-        habListEl.innerHTML = "";
-        H.getHabits().forEach(function (item) {
-          var done = Boolean(dayRec.habitDone && dayRec.habitDone[item.id]);
-          var wrap = document.createElement("div");
-          wrap.className = "check-row-wrap";
-
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "check-row" + (done ? " is-done" : "");
-          var nm = tr("habits", item.id, "name", item.name);
-          var wh = tr("habits", item.id, "when", item.when || "");
-          btn.innerHTML =
-            '<span class="chk-box">' + (done ? '<i class="fa-solid fa-check" aria-hidden="true"></i>' : '') + '</span>' +
-            '<span class="check-text"></span>' +
-            '<span class="check-time"></span>';
-          btn.querySelector(".check-text").textContent = nm;
-          btn.querySelector(".check-time").textContent = wh;
-          btn.addEventListener("click", function () {
-            STORE.updateDayState(key, function (d) { d.habitDone[item.id] = !done; });
-            emitSound(!done ? "add" : "remove");
-            renderDayPanel();
-            updateSubBarAndChrome();
-          });
-          wrap.appendChild(btn);
-
-          if (item.custom) {
-            var del = document.createElement("button");
-            del.type = "button";
-            del.className = "custom-del-btn";
-            del.title = t("btn.delete", null, "Избриши");
-            del.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
-            del.addEventListener("click", function () {
-              STORE.deleteCustomItem("habits", item.id);
-              emitSound("remove");
-              renderDayPanel();
-              updateSubBarAndChrome();
-            });
-            wrap.appendChild(del);
-          }
-          habListEl.appendChild(wrap);
-        });
-
-        /* Дневен биланс */
-        var slotInfo = currentSlotInfo();
-        var plan = H.getDayPlan(slotInfo.menuIdx, key);
-        var bal = dayRec.balance || { weight: 75.0, energy: 4, pain: 0 };
-        document.getElementById("balanceDateHint").textContent = slotInfo.rel === "today" ? t("app.today", null, "Денес") : plan.fullName;
-        document.getElementById("weightValText").textContent = Number(bal.weight || 75).toFixed(1) + " kg";
-
-        var pills = document.getElementById("energyPills");
-        pills.innerHTML = "";
-        for (var n = 1; n <= 5; n++) {
-          (function (val) {
-            var p = document.createElement("button");
-            p.type = "button";
-            p.className = "rate-pill" + (bal.energy === val ? " is-active" : "");
-            p.textContent = String(val);
-            p.addEventListener("click", function () {
-              STORE.updateDayState(key, function (d) { d.balance.energy = val; });
-              emitSound("add");
-              renderDayPanel();
-            });
-            pills.appendChild(p);
-          })(n);
-        }
-
-        document.getElementById("painRange").value = String(bal.pain || 0);
-        document.getElementById("painValText").textContent = (bal.pain || 0) + "/10";
-
-        var streak = STORE.getStreakDays();
-        document.getElementById("streakText").textContent = t("day.streak", { n: streak }, streak + " дена");
+        if (supCountBadgeEl) supCountBadgeEl.textContent = doneCnt + "/" + sups.length;
+        if (openSupplementsBtnEl) openSupplementsBtnEl.classList.toggle("is-all-done", sups.length > 0 && doneCnt === sups.length);
       }
 
-      function renderFoodPanel(tlModel, animDir) {
+      /* =====================================================================
+         6. РЕНДЕР НА 3-ТЕ ТАБА: ДЕН (9 КАРТИЧКИ 3×3) · ХРАНА (3) · ВЕЖБИ (3)
+         ===================================================================== */
+      function renderDayPanel(tl, animDir) {
+        var slotInfo = currentSlotInfo();
+        var key = slotInfo.dateKey;
+        var dayRec = STORE.getDayState(key);
+        var dietId = STORE.getDietId();
+        var plan = H.getDayPlan(slotInfo.menuIdx, key, dietId);
+        var catalogIdx = H.buildCatalogIndexes();
+        var activeAllergens = STORE.can("allergenFilter") ? STORE.getAllergens() : [];
+        var canSwap = STORE.can("mealSwap");
+        var resolvedW = resolveDayWorkouts(slotInfo, dayRec);
+        var catMeta = DATA.WORKOUT_CAT_META || {};
+
+        var sups = H.getSupplements();
+        var supDoneCnt = 0;
+        var supNames = sups.map(function (s) {
+          if (dayRec.supDone && dayRec.supDone[s.id]) supDoneCnt++;
+          return tr("supplements", s.id, "name", s.name);
+        });
+
+        var liters = ((dayRec.waterCups || 0) * 250) / 1000;
+        var sunDone = Boolean(dayRec.habitDone && dayRec.habitDone.hab_sun);
+        var stepsDone = Boolean(dayRec.habitDone && dayRec.habitDone.hab_steps);
+
+        var grid = document.getElementById("dayCardsGrid");
+        grid.classList.remove("anim-next", "anim-prev", "anim-fade");
+        if (animDir) { void grid.offsetWidth; grid.classList.add("anim-" + animDir); }
+        grid.innerHTML = "";
+
+        var states = tl.states;
+        var mealVisuals = [
+          { icon: "fa-sun",       bg: "ic-amber", i18nKey: "food.slot.pojadok" },
+          { icon: "fa-bowl-food", bg: "ic-ocean", i18nKey: "food.slot.rucek" },
+          { icon: "fa-moon",      bg: "ic-green", i18nKey: "food.slot.vecera" }
+        ];
+
+        var getWk = function (id, fbSlot) {
+          var w = H.getWorkoutById(id);
+          if (w) return w;
+          return H.getWorkouts().filter(function (x) { return x.slot === fbSlot; })[0] || null;
+        };
+
+        /* 9 КАРТИЧКИ — 1-НА-1 СО 9-ТЕ ИКОНИ ОД 16h ЧАСОВНИКОТ */
+        /* 0. Утро · Суплементи и вода */
+        var st0 = states[0];
+        var morningDesc = (supNames.length ? (supNames.join(", ") + " (" + supDoneCnt + "/" + sups.length + ")") : "Чаша вода по будење") + " · 10 min утринско сонце.";
+        grid.appendChild(buildUnifiedCard({
+          cardId: "day-card-0",
+          cardTypeCls: "meal-card--day",
+          activeCls: st0.isActive ? "is-next-day" : "",
+          isPassed: st0.isPassed || (sunDone && sups.length > 0 && supDoneCnt === sups.length),
+          icon: "fa-capsules",
+          iconBg: "ic-teal",
+          slotText: t("day.morningSlot", null, "Утро") + " · " + H.formatClockFromHours(st0.evHour),
+          titleText: t("day.morningTitle", null, "Суплементи и вода"),
+          inlineIcon: "fa-sun",
+          inlineIconCls: "meal-inline-ico--teal",
+          descText: morningDesc,
+          onBodyClick: function () { renderSupplementsModalList(); openModal("supplementsModal"); },
+          actionBtn: {
+            icon: "fa-check",
+            checked: sunDone,
+            title: "Утрински старт",
+            onClick: function () {
+              STORE.updateDayState(key, function (d) { d.habitDone.hab_sun = !sunDone; });
+              emitSound(!sunDone ? "add" : "remove");
+              renderAll(null);
+            }
+          }
+        }));
+
+        /* 1. Старт · Дома вежби */
+        var st1 = states[1];
+        var wStart = getWk(resolvedW.startId, "start");
+        if (wStart) {
+          var mStart = catMeta.home || { icon: "fa-house", color: "ic-home", label: "Старт" };
+          grid.appendChild(buildUnifiedCard({
+            cardId: "day-card-1",
+            cardTypeCls: "meal-card--workout",
+            activeCls: st1.isActive ? "is-next-workout" : "",
+            isPassed: st1.isPassed,
+            icon: mStart.icon,
+            iconBg: mStart.color,
+            slotText: t("workout.slot.start", null, "Старт") + " · " + H.formatClockFromHours(st1.evHour),
+            titleText: tr("workouts", wStart.id, "title", wStart.title),
+            inlineIcon: "fa-stopwatch",
+            inlineIconCls: "meal-inline-ico--purple",
+            descText: wStart.shortDesc || H.formatDurationShort(wStart.time),
+            href: "exercises.html?cat=start&id=" + encodeURIComponent(wStart.id),
+            actionBtn: {
+              icon: "fa-rotate",
+              locked: !canSwap,
+              title: t("btn.swap", null, "Замени"),
+              onClick: function () { swapWorkoutAt(key, "start", "start", null, wStart.id); }
+            }
+          }));
+        }
+
+        /* 2. Појадок */
+        var st2 = states[2];
+        var meal0 = plan.meals[0];
+        if (meal0) {
+          var r0 = catalogIdx.recipeById[meal0.recipeId];
+          var mv0 = mealVisuals[0];
+          grid.appendChild(buildUnifiedCard({
+            cardId: "day-card-2",
+            cardTypeCls: "meal-card--meal",
+            activeCls: st2.isActive ? "is-next-meal" : "",
+            isPassed: st2.isPassed,
+            hasAllergen: r0 ? H.hasAllergenConflict(r0, activeAllergens) : false,
+            icon: mv0.icon,
+            iconBg: mv0.bg,
+            slotText: t(mv0.i18nKey, null, meal0.slot) + " · " + H.formatClockFromHours(st2.evHour),
+            titleText: r0 ? H.getRecipeGroupsTitle(r0, catalogIdx) : "",
+            inlineIcon: "fa-book-open",
+            inlineIconCls: "meal-inline-ico--green",
+            descText: r0 ? (r0.summary || H.getRecipeIngredientsSummary(r0)) : "",
+            href: "recipes.html?slot=" + encodeURIComponent(meal0.slotKey || "pojadok") + "&id=" + encodeURIComponent(meal0.recipeId),
+            actionBtn: {
+              icon: "fa-rotate",
+              locked: !canSwap,
+              title: t("btn.swap", null, "Замени"),
+              onClick: function () { swapMealAt(key, meal0, 0, dietId, activeAllergens); }
+            }
+          }));
+        }
+
+        /* 3. Хидратација · Вода и чекори */
+        var st3 = states[3];
+        grid.appendChild(buildUnifiedCard({
+          cardId: "day-card-3",
+          cardTypeCls: "meal-card--day",
+          activeCls: st3.isActive ? "is-next-day" : "",
+          isPassed: st3.isPassed || (stepsDone && liters >= 1.5),
+          icon: "fa-droplet",
+          iconBg: "ic-sky",
+          slotText: t("day.hydrationSlot", null, "Хидратација") + " · " + H.formatClockFromHours(st3.evHour),
+          titleText: t("day.hydrationTitle", null, "Вода и чекори"),
+          inlineIcon: "fa-shoe-prints",
+          inlineIconCls: "meal-inline-ico--sky",
+          descText: "Вода: " + liters.toFixed(1) + " / " + WATER_GOAL_LITERS.toFixed(1) + " l · Цел: 8.000 чекори и кратка пауза за истегнување.",
+          onBodyClick: function () {
+            var nextCups = Math.min(10, (dayRec.waterCups || 0) + WATER_STEP_CUPS);
+            STORE.updateDayState(key, function (d) { d.waterCups = nextCups; });
+            emitSound("add");
+            renderAll(null);
+            showToast(t("day.waterShort", null, "Вода") + " · " + ((nextCups * 250) / 1000).toFixed(1) + " l");
+          },
+          actionBtn: {
+            icon: "fa-check",
+            checked: stepsDone,
+            title: "8.000 чекори",
+            onClick: function () {
+              STORE.updateDayState(key, function (d) { d.habitDone.hab_steps = !stepsDone; });
+              emitSound(!stepsDone ? "add" : "remove");
+              renderAll(null);
+            }
+          }
+        }));
+
+        /* 4. Ручек */
+        var st4 = states[4];
+        var meal1 = plan.meals[1];
+        if (meal1) {
+          var r1 = catalogIdx.recipeById[meal1.recipeId];
+          var mv1 = mealVisuals[1];
+          grid.appendChild(buildUnifiedCard({
+            cardId: "day-card-4",
+            cardTypeCls: "meal-card--meal",
+            activeCls: st4.isActive ? "is-next-meal" : "",
+            isPassed: st4.isPassed,
+            hasAllergen: r1 ? H.hasAllergenConflict(r1, activeAllergens) : false,
+            icon: mv1.icon,
+            iconBg: mv1.bg,
+            slotText: t(mv1.i18nKey, null, meal1.slot) + " · " + H.formatClockFromHours(st4.evHour),
+            titleText: r1 ? H.getRecipeGroupsTitle(r1, catalogIdx) : "",
+            inlineIcon: "fa-book-open",
+            inlineIconCls: "meal-inline-ico--green",
+            descText: r1 ? (r1.summary || H.getRecipeIngredientsSummary(r1)) : "",
+            href: "recipes.html?slot=" + encodeURIComponent(meal1.slotKey || "rucek") + "&id=" + encodeURIComponent(meal1.recipeId),
+            actionBtn: {
+              icon: "fa-rotate",
+              locked: !canSwap,
+              title: t("btn.swap", null, "Замени"),
+              onClick: function () { swapMealAt(key, meal1, 1, dietId, activeAllergens); }
+            }
+          }));
+        }
+
+        /* 5. Тренинг (Надвор / Внатре) */
+        var st5 = states[5];
+        var wTrain = getWk(resolvedW.trainId, "trening");
+        if (wTrain) {
+          var mTr = catMeta[resolvedW.isGym ? "gym" : "outdoor"] || { icon: "fa-dumbbell", color: "ic-gym", label: "Тренинг" };
+          grid.appendChild(buildUnifiedCard({
+            cardId: "day-card-5",
+            cardTypeCls: "meal-card--workout",
+            activeCls: st5.isActive ? "is-next-workout" : "",
+            isPassed: st5.isPassed,
+            icon: mTr.icon,
+            iconBg: mTr.color,
+            slotText: t("workout.slot.trening", null, "Тренинг") + " · " + H.formatClockFromHours(st5.evHour),
+            titleText: tr("workouts", wTrain.id, "title", wTrain.title),
+            inlineIcon: "fa-stopwatch",
+            inlineIconCls: "meal-inline-ico--purple",
+            descText: wTrain.shortDesc || H.formatDurationShort(wTrain.time),
+            href: "exercises.html?cat=trening&id=" + encodeURIComponent(wTrain.id),
+            actionBtn: {
+              icon: "fa-rotate",
+              locked: !canSwap,
+              title: t("btn.swap", null, "Замени"),
+              onClick: function () { swapWorkoutAt(key, resolvedW.isGym ? "trainGym" : "trainOut", "trening", resolvedW.isGym ? "gym" : "outdoor", wTrain.id); }
+            }
+          }));
+        }
+
+        /* 6. Вечера */
+        var st6 = states[6];
+        var meal2 = plan.meals[2];
+        if (meal2) {
+          var r2 = catalogIdx.recipeById[meal2.recipeId];
+          var mv2 = mealVisuals[2];
+          grid.appendChild(buildUnifiedCard({
+            cardId: "day-card-6",
+            cardTypeCls: "meal-card--meal",
+            activeCls: st6.isActive ? "is-next-meal" : "",
+            isPassed: st6.isPassed,
+            hasAllergen: r2 ? H.hasAllergenConflict(r2, activeAllergens) : false,
+            icon: mv2.icon,
+            iconBg: mv2.bg,
+            slotText: t(mv2.i18nKey, null, meal2.slot) + " · " + H.formatClockFromHours(st6.evHour),
+            titleText: r2 ? H.getRecipeGroupsTitle(r2, catalogIdx) : "",
+            inlineIcon: "fa-book-open",
+            inlineIconCls: "meal-inline-ico--green",
+            descText: r2 ? (r2.summary || H.getRecipeIngredientsSummary(r2)) : "",
+            href: "recipes.html?slot=" + encodeURIComponent(meal2.slotKey || "vecera") + "&id=" + encodeURIComponent(meal2.recipeId),
+            actionBtn: {
+              icon: "fa-rotate",
+              locked: !canSwap,
+              title: t("btn.swap", null, "Замени"),
+              onClick: function () { swapMealAt(key, meal2, 2, dietId, activeAllergens); }
+            }
+          }));
+        }
+
+        /* 7. Релакс · Вечерна рутина */
+        var st7 = states[7];
+        var wRelax = getWk(resolvedW.restId, "relaks");
+        if (wRelax) {
+          grid.appendChild(buildUnifiedCard({
+            cardId: "day-card-7",
+            cardTypeCls: "meal-card--relax",
+            activeCls: st7.isActive ? "is-next-workout" : "",
+            isPassed: st7.isPassed,
+            icon: "fa-spa",
+            iconBg: "ic-physio",
+            slotText: t("workout.slot.relaks", null, "Релакс") + " · " + H.formatClockFromHours(st7.evHour),
+            titleText: tr("workouts", wRelax.id, "title", wRelax.title),
+            inlineIcon: "fa-spa",
+            inlineIconCls: "meal-inline-ico--physio",
+            descText: wRelax.shortDesc || H.formatDurationShort(wRelax.time),
+            href: "exercises.html?cat=relaks&id=" + encodeURIComponent(wRelax.id),
+            actionBtn: {
+              icon: "fa-rotate",
+              locked: !canSwap,
+              title: t("btn.swap", null, "Замени"),
+              onClick: function () { swapWorkoutAt(key, "rest", "relaks", null, wRelax.id); }
+            }
+          }));
+        }
+
+        /* 8. Сон · Регенерација (8 h) */
+        var st8 = states[8];
+        grid.appendChild(buildUnifiedCard({
+          cardId: "day-card-8",
+          cardTypeCls: "meal-card--sleep",
+          activeCls: st8.isActive ? "is-next-sleep" : "",
+          isPassed: st8.isPassed,
+          icon: "fa-bed",
+          iconBg: "ic-rest",
+          slotText: t("day.sleepSlot", null, "Сон") + " · " + H.formatClockFromHours(st8.evHour),
+          titleText: t("day.sleepCardTitle", null, "Регенерација (8 h)"),
+          inlineIcon: "fa-moon",
+          inlineIconCls: "meal-inline-ico--rest",
+          descText: "Последно кафе " + H.formatClockFromHours(tl.model.lastCoffeeHour) + " · Без екран " + H.formatClockFromHours(tl.model.windDownHour) + " · 4-7-8 дишење.",
+          onBodyClick: function () { openModal("breathModal"); },
+          actionBtn: {
+            icon: "fa-wind",
+            title: "4-7-8 дишење",
+            onClick: function () { openModal("breathModal"); }
+          }
+        }));
+
+        /* 1-клик лента за Вода (до 2.5 l) */
+        document.getElementById("waterLitersText").textContent = liters.toFixed(1) + " / " + WATER_GOAL_LITERS.toFixed(1) + " l";
+        document.querySelectorAll("#waterSegments .water-seg").forEach(function (seg) {
+          var segL = parseFloat(seg.getAttribute("data-liters")) || 0;
+          var filled = liters >= segL - 0.01;
+          seg.classList.toggle("is-filled", filled);
+          seg.setAttribute("aria-pressed", filled ? "true" : "false");
+        });
+
+        renderSupplementsModalList();
+      }
+
+      function renderFoodPanel(tl, animDir) {
         var slotInfo = currentSlotInfo();
         var key = slotInfo.dateKey;
         var dietId = STORE.getDietId();
         var plan = H.getDayPlan(slotInfo.menuIdx, key, dietId);
-        var isToday = activeSlot === TODAY_SLOT;
         var activeAllergens = STORE.can("allergenFilter") ? STORE.getAllergens() : [];
         var canSwap = STORE.can("mealSwap");
-        var canEdit = STORE.can("editExisting");
 
-        /* Пронајди ги точните часови на 3-те оброци од активниот 16h шаблон */
-        var mealEvs = tlModel.events.filter(function (ev) { return ev.kind === "meal"; })
-          .sort(function (a, b) { return a.slotIdx - b.slotIdx; });
-
-        var nextMealSlot = -1;
-        if (isToday && !tlModel.isPastBed) {
-          for (var mi = 0; mi < mealEvs.length; mi++) {
-            if (tlModel.nowHour < tlModel.startHour + Number(mealEvs[mi].offset) + 0.75) {
-              nextMealSlot = mi;
-              break;
-            }
+        var mealStates = [tl.states[2], tl.states[4], tl.states[6]];
+        var nextMealIdx = -1;
+        if (slotInfo.rel === "today") {
+          for (var i = 0; i < mealStates.length; i++) {
+            if (!mealStates[i].isPassed) { nextMealIdx = i; break; }
           }
         }
 
         var slotVisuals = [
-          { icon: "fa-sun", color: "ic-amber", i18nKey: "food.slot.pojadok" },
-          { icon: "fa-bowl-food", color: "ic-ocean", i18nKey: "food.slot.rucek" },
-          { icon: "fa-moon", color: "ic-green", i18nKey: "food.slot.vecera" }
+          { icon: "fa-sun",       bg: "ic-amber", i18nKey: "food.slot.pojadok" },
+          { icon: "fa-bowl-food", bg: "ic-ocean", i18nKey: "food.slot.rucek" },
+          { icon: "fa-moon",      bg: "ic-green", i18nKey: "food.slot.vecera" }
         ];
 
         var grid = document.getElementById("mealsGrid");
@@ -2333,118 +2740,33 @@
         grid.innerHTML = "";
 
         var catalogIdx = H.buildCatalogIndexes();
-        var allRecipes = catalogIdx.recipes;
 
         plan.meals.forEach(function (meal, mIdx) {
           var recipe = catalogIdx.recipeById[meal.recipeId];
           var vis = slotVisuals[mIdx] || slotVisuals[0];
-          var mHour = mealEvs[mIdx] ? (tlModel.startHour + Number(mealEvs[mIdx].offset)) : (tlModel.startHour + 4 + mIdx * 4);
-          var slotLbl = t(vis.i18nKey, null, meal.slot) + " · " + H.formatClockFromHours(mHour);
-          var titleText = recipe ? H.getRecipeGroupsTitle(recipe, catalogIdx) : "";
-          var summaryText = recipe ? (recipe.summary || H.getRecipeIngredientsSummary(recipe)) : "";
-          var hasConflict = recipe ? H.hasAllergenConflict(recipe, activeAllergens) : false;
-
-          var card = document.createElement("div");
-          card.className = "meal-card" + (mIdx === nextMealSlot ? " is-next-meal" : "") + (hasConflict ? " has-allergen" : "");
-
-          var top = document.createElement("div");
-          top.className = "meal-top";
-
-          var ico = document.createElement("div");
-          ico.className = "meal-icon " + vis.color;
-          ico.innerHTML = '<i class="fa-solid ' + vis.icon + '" aria-hidden="true"></i>';
-
-          var lwrap = document.createElement("div");
-          lwrap.className = "meal-label-wrap";
-          lwrap.innerHTML = '<div class="meal-slot"></div><div class="meal-title"></div>';
-          lwrap.querySelector(".meal-slot").textContent = slotLbl;
-          lwrap.querySelector(".meal-title").textContent = titleText;
-
-          var acts = document.createElement("div");
-          acts.className = "meal-card-actions";
-
-          /* Копче ↻ Замени оброк (PRO) */
-          var swapBtn = document.createElement("button");
-          swapBtn.type = "button";
-          swapBtn.className = "mini-edit-btn mini-edit-btn--icon" + (canSwap ? "" : " is-locked");
-          swapBtn.title = t("btn.swap", null, "Замени");
-          swapBtn.innerHTML = '<i class="fa-solid ' + (canSwap ? "fa-rotate" : "fa-lock") + '" aria-hidden="true"></i>';
-          swapBtn.addEventListener("click", function (e) {
-            e.stopPropagation();
-            if (!canSwap) { openModal("proModal"); return; }
-            var pool = allRecipes.filter(function (r) {
-              return r.slot === meal.slotKey && H.isItemInDiet(r, dietId) && !H.hasAllergenConflict(r, activeAllergens);
-            });
-            if (pool.length < 2) {
-              pool = allRecipes.filter(function (r) { return r.slot === meal.slotKey; });
+          var st = mealStates[mIdx];
+          grid.appendChild(buildUnifiedCard({
+            cardTypeCls: "meal-card--meal",
+            activeCls: mIdx === nextMealIdx ? "is-next-meal" : "",
+            isPassed: st ? st.isPassed : false,
+            hasAllergen: recipe ? H.hasAllergenConflict(recipe, activeAllergens) : false,
+            icon: vis.icon,
+            iconBg: vis.bg,
+            slotText: t(vis.i18nKey, null, meal.slot) + " · " + H.formatClockFromHours(st ? st.evHour : (tl.model.startHour + 4 + mIdx * 4)),
+            titleText: recipe ? H.getRecipeGroupsTitle(recipe, catalogIdx) : "",
+            inlineIcon: "fa-book-open",
+            inlineIconCls: "meal-inline-ico--green",
+            descText: recipe ? (recipe.summary || H.getRecipeIngredientsSummary(recipe)) : "",
+            href: "recipes.html?slot=" + encodeURIComponent(meal.slotKey || "all") + "&id=" + encodeURIComponent(meal.recipeId),
+            actionBtn: {
+              icon: "fa-rotate",
+              locked: !canSwap,
+              title: t("btn.swap", null, "Замени"),
+              onClick: function () { swapMealAt(key, meal, mIdx, dietId, activeAllergens); }
             }
-            if (!pool.length) return;
-            var curIdx = pool.findIndex(function (r) { return r.id === meal.recipeId; });
-            var nextRec = pool[(curIdx + 1) % pool.length];
-            STORE.updateDayState(key, function (d) { d.mealSwaps[String(mIdx)] = nextRec.id; });
-            emitSound("add");
-            renderFoodPanel(tlModel, "fade");
-            showToast(t("btn.swap", null, "Заменето") + " · " + tr("recipes", nextRec.id, "title", nextRec.title));
-          });
-
-          /* Копче ✏️ Уреди рецепт (PRO) */
-          var editBtn = document.createElement("button");
-          editBtn.type = "button";
-          editBtn.className = "mini-edit-btn mini-edit-btn--icon" + (canEdit ? "" : " is-locked");
-          editBtn.title = t("btn.edit", null, "Уреди");
-          editBtn.innerHTML = '<i class="fa-solid ' + (canEdit ? "fa-pen" : "fa-lock") + '" aria-hidden="true"></i>';
-          editBtn.addEventListener("click", function (e) {
-            e.stopPropagation();
-            if (!canEdit) { openModal("proModal"); return; }
-            if (!recipe) return;
-            openEditModal({
-              heading: t("btn.edit", null, "Уреди") + " · " + t(vis.i18nKey, null, meal.slot),
-              titleLabel: t("market.shareHeadingLabel", null, "Наслов"),
-              title: recipe.title || titleText,
-              subLabel: t("workout.viewDesc", null, "Опис"),
-              sub: summaryText,
-              onSave: function (nt, ns) {
-                STORE.setOverride(recipe.id, { title: nt, summary: ns });
-                emitSound("success");
-                renderFoodPanel(tlModel, null);
-                showToast(t("toast.saved", null, "Зачувано"));
-              }
-            });
-          });
-
-          acts.appendChild(swapBtn);
-          acts.appendChild(editBtn);
-
-          top.appendChild(ico);
-          top.appendChild(lwrap);
-          top.appendChild(acts);
-
-          var link = document.createElement("a");
-          link.className = "meal-card-link";
-          link.href = "recipes.html?slot=" + encodeURIComponent(meal.slotKey || "all") + "&id=" + encodeURIComponent(meal.recipeId);
-          link.addEventListener("click", function (e) {
-            if (Date.now() - lastSwipeAt < 350) e.preventDefault();
-          });
-
-          var descSpan = document.createElement("span");
-          descSpan.className = "meal-portions-text";
-          descSpan.innerHTML = '<i class="fa-solid fa-book-open meal-inline-ico--green" aria-hidden="true"></i>';
-          descSpan.appendChild(document.createTextNode(summaryText));
-          link.appendChild(descSpan);
-
-          if (hasConflict) {
-            var warn = document.createElement("span");
-            warn.className = "allergen-warn-line";
-            warn.innerHTML = '<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>' + t("settings.allergens", null, "Алерген") + '</span>';
-            link.appendChild(warn);
-          }
-
-          card.appendChild(top);
-          card.appendChild(link);
-          grid.appendChild(card);
+          }));
         });
 
-        /* НЕДЕЛНА ЦЕЛ — ХРАНА по активна диета */
         var dietLabel = t("diet." + dietId, null, dietId);
         document.getElementById("foodReperTitle").textContent = t("food.weeklyGoal", null, "НЕДЕЛНА ЦЕЛ") + " · " + dietLabel.toUpperCase();
 
@@ -2454,16 +2776,14 @@
           var row = document.createElement("a");
           row.href = "market.html?reper=" + encodeURIComponent(item.id);
           row.className = "shop-row shop-row--food";
-          var rTitle = tr("reper", item.id, null, item.title);
           row.innerHTML =
             '<div class="row-icon ' + item.color + '"><i class="fa-solid ' + item.icon + '" aria-hidden="true"></i></div>' +
             '<div class="row-title"></div>' +
             '<div class="row-qty">' + (item.qty || "") + '</div>';
-          row.querySelector(".row-title").textContent = rTitle;
+          row.querySelector(".row-title").textContent = tr("reper", item.id, null, item.title);
           rg.appendChild(row);
         });
 
-        /* Бројач во Маркет копчето */
         var buyCount = H.countValidBasketBuy(false);
         if (marketBuyBadgeEl) {
           marketBuyBadgeEl.textContent = String(buyCount);
@@ -2471,40 +2791,31 @@
         }
       }
 
-      function renderWorkoutPanel(tlModel, animDir) {
+      function renderWorkoutPanel(tl, animDir) {
         var slotInfo = currentSlotInfo();
         var key = slotInfo.dateKey;
         var dayRec = STORE.getDayState(key);
-        var isGym = Boolean(dayRec.weatherGym);
-        var plan = H.getDayPlan(slotInfo.menuIdx, key);
-        var dw = plan.workouts || {};
-        var isToday = activeSlot === TODAY_SLOT;
+        var resolvedW = resolveDayWorkouts(slotInfo, dayRec);
+        var isGym = resolvedW.isGym;
+        var canSwap = STORE.can("mealSwap");
 
         weatherToggleBtnEl.classList.toggle("is-gym", isGym);
         weatherToggleBtnEl.setAttribute("aria-pressed", isGym ? "true" : "false");
         weatherToggleIconEl.className = "fa-solid " + (isGym ? "fa-building" : "fa-mountain-sun");
         weatherToggleTextEl.textContent = isGym ? t("btn.indoor", null, "Внатре") : t("btn.outdoor", null, "Надвор");
 
-        var startId = (isGym && dw.homeGym) ? dw.homeGym : dw.home;
-        var treningId = isGym ? dw.gym : dw.outdoor;
-
-        var wkEvs = tlModel.events.filter(function (ev) { return ev.kind === "workout"; })
-          .sort(function (a, b) { return a.slotIdx - b.slotIdx; });
-        var restEv = tlModel.events.filter(function (ev) { return ev.kind === "rest"; })[0];
-
-        var nextWkSlot = -1;
-        if (isToday && !tlModel.isPastBed) {
-          for (var wi = 0; wi < wkEvs.length; wi++) {
-            if (tlModel.nowHour < tlModel.startHour + Number(wkEvs[wi].offset) + 0.75) {
-              nextWkSlot = wi;
-              break;
-            }
+        var wkStates = [tl.states[1], tl.states[5], tl.states[7]];
+        var nextWkIdx = -1;
+        if (slotInfo.rel === "today") {
+          for (var i = 0; i < wkStates.length; i++) {
+            if (!wkStates[i].isPassed) { nextWkIdx = i; break; }
           }
         }
 
         var dailyList = [
-          { cat: "home",                    hrefCat: "start",   id: startId,   slotKey: "workout.slot.start",   hour: wkEvs[0] ? (tlModel.startHour + Number(wkEvs[0].offset)) : (tlModel.startHour + 2) },
-          { cat: isGym ? "gym" : "outdoor", hrefCat: "trening", id: treningId, slotKey: "workout.slot.trening", hour: wkEvs[1] ? (tlModel.startHour + Number(wkEvs[1].offset)) : (tlModel.startHour + 10) }
+          { swapKey: "start", poolSlot: "start", poolPlace: null, cat: "home", hrefCat: "start", id: resolvedW.startId, slotKey: "workout.slot.start", st: wkStates[0], isRelax: false },
+          { swapKey: isGym ? "trainGym" : "trainOut", poolSlot: "trening", poolPlace: isGym ? "gym" : "outdoor", cat: isGym ? "gym" : "outdoor", hrefCat: "trening", id: resolvedW.trainId, slotKey: "workout.slot.trening", st: wkStates[1], isRelax: false },
+          { swapKey: "rest", poolSlot: "relaks", poolPlace: null, cat: "rest", hrefCat: "relaks", id: resolvedW.restId, slotKey: "workout.slot.relaks", st: wkStates[2], isRelax: true }
         ];
 
         var grid = document.getElementById("workoutsGrid");
@@ -2513,104 +2824,71 @@
         grid.innerHTML = "";
 
         var catMeta = DATA.WORKOUT_CAT_META || {};
+        var allWorkouts = H.getWorkouts();
 
         dailyList.forEach(function (entry, idx) {
-          var workout = H.getWorkoutById(entry.id);
+          var workout = H.getWorkoutById(entry.id) || allWorkouts.filter(function (w) { return w.slot === entry.poolSlot; })[0];
           if (!workout) return;
-          var meta = catMeta[entry.cat] || { icon: "fa-dumbbell", color: "ic-gym" };
-          var slotTitle = t(entry.slotKey, null, meta.label) + " · " + H.formatClockFromHours(entry.hour);
-          var wTitle = tr("workouts", workout.id, "title", workout.title);
 
-          var a = document.createElement("a");
-          a.className = "meal-card meal-card--workout" + (idx === nextWkSlot ? " is-next-workout" : "");
-          a.href = "exercises.html?cat=" + encodeURIComponent(entry.hrefCat) + "&id=" + encodeURIComponent(workout.id);
-          a.addEventListener("click", function (e) {
-            if (Date.now() - lastSwipeAt < 350) e.preventDefault();
-          });
+          var meta = entry.isRelax
+            ? { icon: "fa-spa", color: "ic-physio", label: "Релакс" }
+            : (catMeta[entry.cat] || { icon: "fa-dumbbell", color: "ic-gym", label: "Тренинг" });
 
-          a.innerHTML =
-            '<div class="meal-top">' +
-              '<div class="meal-icon ' + meta.color + '"><i class="fa-solid ' + meta.icon + '" aria-hidden="true"></i></div>' +
-              '<div class="meal-label-wrap">' +
-                '<div class="meal-slot"></div>' +
-                '<div class="meal-title"></div>' +
-              '</div>' +
-            '</div>' +
-            '<span class="meal-portions-text"><i class="fa-solid fa-stopwatch meal-inline-ico--purple" aria-hidden="true"></i><span class="wk-desc-txt"></span></span>';
-          a.querySelector(".meal-slot").textContent = slotTitle;
-          a.querySelector(".meal-title").textContent = wTitle;
-          a.querySelector(".wk-desc-txt").textContent = workout.shortDesc || H.formatDurationShort(workout.time);
-          grid.appendChild(a);
+          grid.appendChild(buildUnifiedCard({
+            cardTypeCls: entry.isRelax ? "meal-card--relax" : "meal-card--workout",
+            activeCls: idx === nextWkIdx ? "is-next-workout" : "",
+            isPassed: entry.st ? entry.st.isPassed : false,
+            icon: meta.icon,
+            iconBg: meta.color,
+            slotText: t(entry.slotKey, null, meta.label) + " · " + H.formatClockFromHours(entry.st ? entry.st.evHour : tl.model.startHour + 2),
+            titleText: tr("workouts", workout.id, "title", workout.title),
+            inlineIcon: entry.isRelax ? "fa-spa" : "fa-stopwatch",
+            inlineIconCls: entry.isRelax ? "meal-inline-ico--physio" : "meal-inline-ico--purple",
+            descText: workout.shortDesc || H.formatDurationShort(workout.time),
+            href: "exercises.html?cat=" + encodeURIComponent(entry.hrefCat) + "&id=" + encodeURIComponent(workout.id),
+            actionBtn: {
+              icon: "fa-rotate",
+              locked: !canSwap,
+              title: t("btn.swap", null, "Замени"),
+              onClick: function () { swapWorkoutAt(key, entry.swapKey, entry.poolSlot, entry.poolPlace, workout.id); }
+            }
+          }));
         });
 
-        /* Мост-картичка кон Одмор */
-        var restHour = restEv ? (tlModel.startHour + Number(restEv.offset)) : (tlModel.startHour + 14);
-        var bridge = document.createElement("button");
-        bridge.type = "button";
-        bridge.className = "bridge-card";
-        bridge.innerHTML =
-          '<div class="meal-top">' +
-            '<div class="meal-icon ic-rest"><i class="fa-solid fa-moon" aria-hidden="true"></i></div>' +
-            '<div class="meal-label-wrap">' +
-              '<div class="meal-slot" style="color:var(--rest-accent);">' + t("workout.slot.relaks", null, "Релакс") + ' · ' + H.formatClockFromHours(restHour) + '</div>' +
-              '<div class="meal-title" style="color:var(--rest-accent);">' + t("workout.bridgeTitle", null, "Релакс, дишење и сон →") + '</div>' +
-            '</div>' +
-          '</div>' +
-          '<span style="font-size:13.5px; font-weight:600; color:var(--text-body);">' + t("workout.bridgeDesc", null, "4-7-8 дишење, терапии и звук за сон се во табот Одмор.") + '</span>';
-        bridge.addEventListener("click", function () { switchTab("rest"); });
-        grid.appendChild(bridge);
-
-        /* НЕДЕЛНА ЦЕЛ — ВЕЖБИ */
+        /* НЕДЕЛНА ЦЕЛ — ВЕЖБИ + РЕЛАКС + ДИШЕЊЕ + СОН (сите 5 реда заедно) */
         var wr = document.getElementById("workoutReperGrid");
         wr.innerHTML = "";
-        (DATA.WORKOUT_REPER || []).forEach(function (item) {
-          var row = document.createElement("a");
-          row.className = "shop-row shop-row--work";
-          row.href = "exercises.html?reset=1&cat=" + encodeURIComponent(item.cat || "all");
+        [].concat(DATA.WORKOUT_REPER || [], DATA.REST_REPER || []).forEach(function (item) {
+          var isBreathOrSleep = item.action === "breathing" || item.isRule;
+          var el = document.createElement(isBreathOrSleep ? "button" : "a");
+          if (isBreathOrSleep) {
+            el.type = "button";
+            el.className = "shop-row shop-row--rest";
+            el.addEventListener("click", function () { openModal("breathModal"); });
+          } else {
+            el.href = "exercises.html?reset=1&cat=" + encodeURIComponent(item.cat || "all");
+            el.className = "shop-row " + (item.cat === "relaks" ? "shop-row--rest" : "shop-row--work");
+          }
           var qtyTxt = (item.freq ? (item.freq + " · ") : "") + H.formatDurationShort(item.time);
-          row.innerHTML =
+          var qtyCls = (item.cat === "relaks" || isBreathOrSleep) ? "row-qty--rest" : "row-qty--purple";
+          el.innerHTML =
             '<div class="row-icon ' + item.color + '"><i class="fa-solid ' + item.icon + '" aria-hidden="true"></i></div>' +
             '<div class="row-title"></div>' +
-            '<div class="row-qty row-qty--purple">' + qtyTxt + '</div>';
-          row.querySelector(".row-title").textContent = item.title;
-          wr.appendChild(row);
+            '<div class="row-qty ' + qtyCls + '">' + qtyTxt + '</div>';
+          el.querySelector(".row-title").textContent = item.title;
+          wr.appendChild(el);
         });
-      }
-
-      function renderRestPanel(tlModel) {
-        var wakeStr = H.formatClockFromHours(tlModel.startHour);
-        var bedStr = H.formatClockFromHours(tlModel.bedHour);
-        document.getElementById("lastCoffeeTime").textContent = H.formatClockFromHours(tlModel.lastCoffeeHour);
-        document.getElementById("windDownTime").textContent = H.formatClockFromHours(tlModel.windDownHour);
-        document.getElementById("bedTargetTime").textContent = bedStr;
-        document.getElementById("sleepSummaryHint").textContent = wakeStr + " → " + bedStr + " (8 h)";
-
-        var rg = document.getElementById("relaxRoutinesGrid");
-        rg.innerHTML = "";
-        H.getWorkouts("rest").forEach(function (w) {
-          var a = document.createElement("a");
-          a.className = "shop-row shop-row--rest";
-          a.href = "exercises.html?cat=relaks&id=" + encodeURIComponent(w.id);
-          a.innerHTML =
-            '<div class="row-icon ic-physio"><i class="fa-solid fa-spa" aria-hidden="true"></i></div>' +
-            '<div class="row-title"></div>' +
-            '<div class="row-qty row-qty--rest">' + H.formatDurationShort(w.time) + '</div>';
-          a.querySelector(".row-title").textContent = tr("workouts", w.id, "title", w.title);
-          rg.appendChild(a);
-        });
-
-        syncNoiseUI();
       }
 
       /* =====================================================================
-         6. ВОДЕНО ДИШЕЊЕ (4-7-8 / 4-4-4-4) И ОФЛАЈН ШУМ ЗА СОН
+         7. ВОДЕНО ДИШЕЊЕ (4-7-8 / 4-4-4-4)
          ===================================================================== */
       function getActiveBreathPattern() {
         var list = Array.isArray(CFG.BREATHING_PATTERNS) ? CFG.BREATHING_PATTERNS : [];
         for (var i = 0; i < list.length; i++) {
           if (list[i].id === activeBreathPatternId) return list[i];
         }
-        return list[0] || {
+        return {
           id: "478",
           phases: [
             { cls: "inhale", label: "Вдиши", sec: 4, freq: 396 },
@@ -2689,51 +2967,19 @@
             b.classList.toggle("is-active", b === btn);
           });
           stopBreathing();
-          document.getElementById("breathTitleText").textContent = activeBreathPatternId === "4444"
-            ? "Коцка 4-4-4-4"
-            : t("rest.breathingTitle", null, "Дишење 4-7-8");
-        });
-      });
-
-      function syncNoiseUI() {
-        var playing = AUDIO && typeof AUDIO.isSleepNoisePlaying === "function" && AUDIO.isSleepNoisePlaying();
-        var canNoise = STORE.can("sleepNoise");
-        noiseToggleBtnEl.classList.toggle("is-playing", playing);
-        noiseToggleIconEl.className = "fa-solid " + (playing ? "fa-stop" : "fa-cloud-rain");
-        noiseToggleTextEl.textContent = playing ? t("rest.stopNoise", null, "Исклучи шум") : t("rest.sleepNoise", null, "Звук за сон");
-        noiseProTagEl.classList.toggle("is-hidden", canNoise);
-      }
-
-      noiseToggleBtnEl.addEventListener("click", function () {
-        if (!STORE.can("sleepNoise")) { openModal("proModal"); return; }
-        var nowPlaying = AUDIO.toggleSleepNoise({ type: activeNoiseType, autoStopMin: 45 });
-        syncNoiseUI();
-        showToast(nowPlaying ? t("rest.sleepNoise", null, "Звук за сон") : t("rest.stopNoise", null, "Исклучи шум"), false);
-      });
-
-      ["noiseBrownBtn", "noisePinkBtn"].forEach(function (id) {
-        var btn = document.getElementById(id);
-        if (!btn) return;
-        btn.addEventListener("click", function () {
-          activeNoiseType = btn.getAttribute("data-noise") || "brown";
-          document.getElementById("noiseBrownBtn").classList.toggle("is-active", activeNoiseType === "brown");
-          document.getElementById("noisePinkBtn").classList.toggle("is-active", activeNoiseType === "pink");
-          if (AUDIO && AUDIO.isSleepNoisePlaying()) {
-            AUDIO.startSleepNoise({ type: activeNoiseType, autoStopMin: 45 });
-          }
         });
       });
 
       /* =====================================================================
-         7. ТАБОВИ, ПОД-ЛЕНТА И PRO ВИЗУЕЛИ
+         8. ТАБОВИ И ПОД-ЛЕНТА
          ===================================================================== */
       function updateSubBarAndChrome() {
         var prof = STORE.getProfile();
         var tab = prof.activeTab || "day";
-        if (["day", "food", "workout", "rest"].indexOf(tab) === -1) tab = "day";
+        if (["day", "food", "workout"].indexOf(tab) === -1) tab = "day";
 
         mainDocBoxEl.className = "doc-box mode-" + tab;
-        var themeMap = { day: "#0284c7", food: "#15803d", workout: "#7e22ce", rest: "#1e3a8a" };
+        var themeMap = { day: "#0284c7", food: "#15803d", workout: "#7e22ce" };
         if (metaThemeColorEl) metaThemeColorEl.setAttribute("content", themeMap[tab] || "#0284c7");
 
         document.querySelectorAll(".mode-tab-btn").forEach(function (btn) {
@@ -2742,7 +2988,7 @@
           btn.setAttribute("aria-selected", act ? "true" : "false");
         });
 
-        ["day", "food", "workout", "rest"].forEach(function (cyl) {
+        ["day", "food", "workout"].forEach(function (cyl) {
           var cap = cyl.charAt(0).toUpperCase() + cyl.slice(1);
           document.getElementById("actions" + cap).classList.toggle("is-hidden", cyl !== tab);
           document.getElementById("panel" + cap).classList.toggle("is-hidden", cyl !== tab);
@@ -2750,31 +2996,27 @@
 
         if (tab === "day") {
           var pct = computeDayCompletion(currentDateKey());
-          subStatusTextEl.innerHTML = '<i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span>' + t("day.status", { pct: pct }, "Дневен ритам: " + pct + "%") + '</span>';
+          subStatusTextEl.innerHTML = '<i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span>BioDay: ' + pct + '%</span>';
         } else if (tab === "food") {
           var dId = STORE.getDietId();
-          subStatusTextEl.innerHTML = '<i class="fa-solid fa-leaf" aria-hidden="true"></i><span>' + t("diet." + dId, null, dId) + '</span>';
-        } else if (tab === "workout") {
-          subStatusTextEl.innerHTML = '<i class="fa-solid fa-bolt" aria-hidden="true"></i><span>' + t("workout.activeMotion", null, "Активно движење") + '</span>';
+          var dv = DIET_VISUAL[dId] || DIET_VISUAL.mediteranska;
+          subStatusTextEl.innerHTML = '<i class="fa-solid ' + dv.icon + '" style="color:' + dv.color + ';" aria-hidden="true"></i><span>' + t("diet." + dId, null, dId) + '</span>';
         } else {
-          var bedTime = H.formatClockFromHours(prof.wakeHour + 16);
-          subStatusTextEl.innerHTML = '<i class="fa-solid fa-bed" aria-hidden="true"></i><span>' + t("rest.bedBy", { time: bedTime }, "Легни до " + bedTime) + '</span>';
+          subStatusTextEl.innerHTML = '<i class="fa-solid fa-bolt" aria-hidden="true"></i><span>' + t("workout.activeMotion", null, "Активно движење") + '</span>';
         }
 
-        /* PRO статус беџ долу */
         var plan = STORE.getPlan();
         var isPro = plan !== "free";
-        var badge = document.getElementById("footPlanBadge");
-        badge.classList.toggle("is-pro", isPro);
-        document.getElementById("footPlanIco").className = "fa-solid " + (isPro ? "fa-crown" : "fa-lock");
-        document.getElementById("footPlanText").textContent = t("plan." + plan, null, isPro ? "PRO" : "Бесплатна");
+        var planLabel = t("plan." + plan, null, isPro ? "PRO" : "Бесплатна");
+        document.getElementById("aboutLicenseIco").className = "fa-solid " + (isPro ? "fa-crown" : "fa-lock");
+        document.getElementById("aboutLicenseText").textContent = planLabel;
         document.getElementById("toggleProFromModalBtn").textContent = isPro
           ? t("plan.lockBtn", null, "Врати на Бесплатна (тест)")
           : t("plan.unlockBtn", null, "Отклучи PRO (бета тест)");
       }
 
       function switchTab(nextTab) {
-        if (["day", "food", "workout", "rest"].indexOf(nextTab) === -1) return;
+        if (["day", "food", "workout"].indexOf(nextTab) === -1) return;
         if (STORE.getProfile().activeTab === nextTab) return;
         STORE.updateProfile({ activeTab: nextTab });
         emitSound("tab", { active: true });
@@ -2789,7 +3031,7 @@
       });
 
       /* =====================================================================
-         8. ПОСТАВКИ (ИСХРАНА, АЛЕРГЕНИ, 16h ШАБЛОН, ЈАЗИК, PRO, ЗВУК, БЕКАП, РЕСЕТ)
+         9. ПОСТАВКИ (ТЕЖИНА НАЈГОРЕ · АЛЕРГЕНИ 3×2 · ЛИЦЕНЦА НАЈДОЛУ)
          ===================================================================== */
       var resetConfirming = false;
       var resetConfirmTimer = null;
@@ -2803,35 +3045,39 @@
       }
 
       function populateSettingsControls() {
-        var prof = STORE.getProfile();
         var canDiets = STORE.can("allDiets");
         var canAllergens = STORE.can("allergenFilter");
-        var canPresets = STORE.can("allTimelinePresets");
 
-        /* 1. Исхрана */
+        var dayRec = STORE.getDayState(currentDateKey());
+        var wt = (dayRec.balance && dayRec.balance.weight != null) ? dayRec.balance.weight : 75.0;
+        document.getElementById("weightValText").textContent = Number(wt).toFixed(1) + " kg";
+
         var dietSel = document.getElementById("dietSelect");
         dietSel.innerHTML = "";
-        (CFG.DIET_PROFILES || []).forEach(function (d) {
+        var cfgDiets = CFG.DIET_PROFILES || [];
+        DIET_ORDER.forEach(function (dId) {
+          var meta = cfgDiets.filter(function (x) { return x.id === dId; })[0] || { id: dId, pro: false };
           var opt = document.createElement("option");
-          opt.value = d.id;
-          var lbl = t("diet." + d.id, null, d.label);
-          opt.textContent = (d.pro && !canDiets) ? (lbl + " (PRO)") : lbl;
+          opt.value = dId;
+          var lbl = t("diet." + dId, null, dId);
+          opt.textContent = (meta.pro && !canDiets) ? (lbl + " (PRO)") : lbl;
           dietSel.appendChild(opt);
         });
-        dietSel.value = STORE.getDietId();
-        document.getElementById("dietLabel").textContent = t("diet." + STORE.getDietId(), null, STORE.getDietId());
+        var activeDiet = STORE.getDietId();
+        dietSel.value = activeDiet;
+        document.getElementById("dietLabel").textContent = t("diet." + activeDiet, null, activeDiet);
 
-        /* 2. Алергени */
         document.getElementById("allergensProTag").classList.toggle("is-hidden", canAllergens);
         var chipsWrap = document.getElementById("allergenChips");
         chipsWrap.innerHTML = "";
         var activeAllergens = STORE.getAllergens();
-        (CFG.ALLERGENS || []).forEach(function (al) {
+        ALLERGEN_LIST.forEach(function (al) {
           var active = canAllergens && activeAllergens.indexOf(al.id) !== -1;
           var btn = document.createElement("button");
           btn.type = "button";
           btn.className = "allergen-chip" + (active ? " is-active" : "") + (!canAllergens ? " is-locked" : "");
-          btn.innerHTML = '<i class="fa-solid ' + (canAllergens ? al.icon : "fa-lock") + '" aria-hidden="true"></i><span>' + t("allergen." + al.id, null, al.label) + '</span>';
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+          btn.innerHTML = '<i class="fa-solid ' + (canAllergens ? (active ? "fa-check" : al.icon) : "fa-lock") + '" aria-hidden="true"></i><span>' + t("allergen." + al.id, null, al.id) + '</span>';
           btn.addEventListener("click", function () {
             if (!canAllergens) { openModal("proModal"); return; }
             STORE.toggleAllergen(al.id);
@@ -2842,49 +3088,30 @@
           chipsWrap.appendChild(btn);
         });
 
-        /* 3. 16h Распоред */
-        var tlSel = document.getElementById("timelinePresetSelect");
-        tlSel.innerHTML = "";
-        var presets = (CFG.TIMELINE && CFG.TIMELINE.presets) || {};
-        Object.keys(presets).forEach(function (pId) {
-          var pr = presets[pId];
-          var opt = document.createElement("option");
-          opt.value = pr.id;
-          var lbl = t("preset." + pr.id, null, pr.label);
-          opt.textContent = (pr.pro && !canPresets) ? (lbl + " (PRO)") : lbl;
-          tlSel.appendChild(opt);
-        });
-        tlSel.value = prof.timelinePreset || "eu_16_8";
-        document.getElementById("timelinePresetLabel").textContent = t("preset." + tlSel.value, null, (presets[tlSel.value] && presets[tlSel.value].label) || tlSel.value);
-
-        /* 4. Јазик (АВТОМАТСКИ од core/i18n.js!) */
         var langSel = document.getElementById("langSelect");
         langSel.innerHTML = "";
-        var availLangs = I18N ? I18N.getAvailableLanguages() : [{ code: "mk", name: "Македонски" }];
+        var availLangs = (I18N && typeof I18N.getAvailableLanguages === "function") ? I18N.getAvailableLanguages().slice() : [];
+        var ensureLang = function (code, name) {
+          if (!availLangs.some(function (l) { return l.code === code; })) {
+            availLangs.push({ code: code, name: name });
+          }
+        };
+        ensureLang("mk", "Македонски");
+        ensureLang("en", "English");
         availLangs.forEach(function (l) {
           var opt = document.createElement("option");
           opt.value = l.code;
           opt.textContent = l.name;
           langSel.appendChild(opt);
         });
-        var curLang = I18N ? I18N.getLanguage() : STORE.getLang();
+        var curLang = currentLangCode();
         langSel.value = curLang;
         var foundLang = availLangs.filter(function (l) { return l.code === curLang; })[0];
-        document.getElementById("langLabel").textContent = foundLang ? foundLang.name : curLang.toUpperCase();
+        document.getElementById("langLabel").textContent = foundLang ? foundLang.name : (curLang === "en" ? "English" : "Македонски");
 
-        /* 5. План / PRO прекинувач */
-        var allowBeta = !(CFG.PLANS && CFG.PLANS.betaAllowLocalToggle === false);
-        document.getElementById("planSettingRow").classList.toggle("is-hidden", !allowBeta);
-        var plan = STORE.getPlan();
-        var isPro = plan !== "free";
-        document.getElementById("planSelect").value = isPro ? "pro" : "free";
-        document.getElementById("planLabel").textContent = t("plan." + plan, null, isPro ? "PRO" : "Бесплатна");
-        document.getElementById("proSettingIco").className = "fa-solid " + (isPro ? "fa-crown" : "fa-lock");
-
-        /* 6. Звук */
         var sndSel = document.getElementById("soundModeSelect");
         sndSel.innerHTML = "";
-        ((CFG.SOUND && CFG.SOUND.options) || ["loud", "normal", "off"]).forEach(function (m) {
+        ["loud", "normal", "off"].forEach(function (m) {
           var opt = document.createElement("option");
           opt.value = m;
           opt.textContent = t("sound." + m, null, m);
@@ -2896,10 +3123,9 @@
         document.getElementById("soundRowIco").className = "fa-solid " + (AUDIO ? AUDIO.getSoundModeIcon(sm) : "fa-volume-low");
         document.getElementById("soundIcoBox").className = "setting-ico " + (sm === "off" ? "ic-red" : "ic-green");
 
-        /* 7. Известувања */
         var tstSel = document.getElementById("toastModeSelect");
         tstSel.innerHTML = "";
-        ((CFG.TOAST && CFG.TOAST.options) || ["short", "long", "click"]).forEach(function (m) {
+        ["short", "long", "click"].forEach(function (m) {
           var opt = document.createElement("option");
           opt.value = m;
           opt.textContent = t("toastMode." + m, null, m);
@@ -2910,7 +3136,6 @@
         document.getElementById("toastModeLabel").textContent = t("toastMode." + tm, null, tm);
         document.getElementById("toastRowIco").className = "fa-solid " + (tm === "click" ? "fa-hand-pointer" : (tm === "long" ? "fa-clock" : "fa-stopwatch"));
 
-        /* 8. Бекап опции на активен јазик */
         var bkSel = document.getElementById("backupActionSelect");
         if (bkSel && bkSel.options.length >= 3) {
           bkSel.options[0].textContent = t("settings.backupChoose", null, "Избери");
@@ -2919,7 +3144,17 @@
           bkSel.value = "";
         }
 
-        /* Ценовник во PRO модал */
+        var allowBeta = !(CFG.PLANS && CFG.PLANS.betaAllowLocalToggle === false);
+        document.getElementById("planSettingRow").classList.toggle("is-hidden", !allowBeta);
+        var plan = STORE.getPlan();
+        var isPro = plan !== "free";
+        var planSel = document.getElementById("planSelect");
+        planSel.options[0].textContent = t("plan.free", null, "Бесплатна");
+        planSel.options[1].textContent = "PRO";
+        planSel.value = isPro ? "pro" : "free";
+        document.getElementById("planLabel").textContent = t("plan." + plan, null, isPro ? "PRO" : "Бесплатна");
+        document.getElementById("proSettingIco").className = "fa-solid " + (isPro ? "fa-crown" : "fa-lock");
+
         var pricing = CFG.PLANS && CFG.PLANS.pricingMK;
         if (pricing) {
           document.getElementById("proPriceText").textContent = pricing.yearly + " · " + pricing.lifetime;
@@ -2927,63 +3162,62 @@
       }
 
       /* =====================================================================
-         9. + НОВО / ✏️ УРЕДИ МОДАЛ И СЛУШАЧИ
+         10. СЛУШАЧИ И АКЦИИ
          ===================================================================== */
-      var activeEditCallback = null;
-      function openEditModal(opts) {
-        document.getElementById("editModalHeading").textContent = opts.heading || t("btn.new", null, "Ново");
-        document.getElementById("editTitleLabel").textContent = opts.titleLabel || "Назив";
-        document.getElementById("editTitleInput").value = opts.title || "";
-        document.getElementById("editSubLabel").textContent = opts.subLabel || "Детал";
-        document.getElementById("editSubInput").value = opts.sub || "";
-        activeEditCallback = opts.onSave || null;
-        openModal("editModal");
-        setTimeout(function () { document.getElementById("editTitleInput").focus(); }, 30);
+      function openAddSupModal() {
+        var wakeH = STORE.getProfile().wakeHour || 8;
+        document.getElementById("addDailyHeading").textContent = t("day.supplementsTitle", null, "Суплементи");
+        document.getElementById("addDailyTitleInput").value = "";
+
+        var sel = document.getElementById("addDailyTimeSelect");
+        var offsets = [
+          { off: 1.0,  lbl: H.formatClockFromHours(wakeH + 1.0) + " (+1h)" },
+          { off: 4.0,  lbl: H.formatClockFromHours(wakeH + 4.0) + " (+4h)" },
+          { off: 8.0,  lbl: H.formatClockFromHours(wakeH + 8.0) + " (+8h)" },
+          { off: 12.0, lbl: H.formatClockFromHours(wakeH + 12.0) + " (+12h)" },
+          { off: 15.0, lbl: H.formatClockFromHours(wakeH + 15.0) + " (+15h)" }
+        ];
+        sel.innerHTML = "";
+        offsets.forEach(function (o) {
+          var opt = document.createElement("option");
+          opt.value = String(o.off);
+          opt.textContent = o.lbl;
+          sel.appendChild(opt);
+        });
+        openModal("addDailyModal");
+        setTimeout(function () { document.getElementById("addDailyTitleInput").focus(); }, 30);
       }
 
-      document.getElementById("editSaveBtn").addEventListener("click", function () {
-        var title = document.getElementById("editTitleInput").value.trim();
-        var sub = document.getElementById("editSubInput").value.trim();
-        if (!title) { emitSound("error"); showToast(t("toast.enterMessage", null, "Внеси назив"), true); return; }
-        if (typeof activeEditCallback === "function") activeEditCallback(title, sub);
-        closeModal("editModal");
-      });
-
       document.getElementById("addSupBtn").addEventListener("click", function () {
-        if (!STORE.can("customDaily")) { openModal("proModal"); return; }
-        openEditModal({
-          heading: t("btn.new", null, "Ново") + " · " + t("day.supplementsTitle", null, "Суплемент"),
-          titleLabel: t("day.supplementsTitle", null, "Суплемент"),
-          subLabel: "Кога",
-          sub: "наутро",
-          onSave: function (nt, ns) {
-            STORE.addCustomItem("supplements", { name: nt, when: ns || "ден", icon: "fa-capsules" });
-            emitSound("success");
-            renderDayPanel();
-            updateSubBarAndChrome();
-            showToast(t("toast.saved", null, "Зачувано"));
-          }
-        });
+        if (!STORE.can("customDaily")) { closeModal("supplementsModal"); openModal("proModal"); return; }
+        openAddSupModal();
       });
 
-      document.getElementById("addHabitBtn").addEventListener("click", function () {
-        if (!STORE.can("customDaily")) { openModal("proModal"); return; }
-        openEditModal({
-          heading: t("btn.new", null, "Ново") + " · " + t("day.habitsTitle", null, "Ритуал"),
-          titleLabel: t("day.habitsTitle", null, "Ритуал"),
-          subLabel: "Кога",
-          sub: "ден",
-          onSave: function (nt, ns) {
-            STORE.addCustomItem("habits", { name: nt, when: ns || "ден", icon: "fa-check" });
-            emitSound("success");
-            renderDayPanel();
-            updateSubBarAndChrome();
-            showToast(t("toast.saved", null, "Зачувано"));
-          }
+      document.getElementById("addDailySaveBtn").addEventListener("click", function () {
+        var title = document.getElementById("addDailyTitleInput").value.trim();
+        var offVal = parseFloat(document.getElementById("addDailyTimeSelect").value);
+        if (!title) { emitSound("error"); showToast(t("toast.enterMessage", null, "Внеси назив"), true); return; }
+        STORE.addCustomItem("supplements", {
+          name: title,
+          offsetHours: isNaN(offVal) ? 1.0 : offVal,
+          when: String(isNaN(offVal) ? 1.0 : offVal),
+          icon: "fa-capsules"
         });
+        closeModal("addDailyModal");
+        emitSound("success");
+        renderAll(null);
+        showToast(t("toast.saved", null, "Зачувано"));
       });
 
-      /* Будење, Вода, Биланс, Време */
+      openSupplementsBtnEl.addEventListener("click", function () {
+        renderSupplementsModalList();
+        openModal("supplementsModal");
+      });
+
+      document.getElementById("daySleepBtn").addEventListener("click", function () {
+        openModal("breathModal");
+      });
+
       wakeHourSelectEl.addEventListener("change", function () {
         var h = parseInt(wakeHourSelectEl.value, 10) || 8;
         STORE.updateProfile({ wakeHour: h });
@@ -2992,38 +3226,31 @@
         showToast(t("btn.wake", null, "Будење") + " · " + H.formatClockFromHours(h));
       });
 
-      document.getElementById("waterPlusBtn").addEventListener("click", function () {
-        STORE.updateDayState(currentDateKey(), function (d) { d.waterCups = Math.min(20, (d.waterCups || 0) + 1); });
-        emitSound("add");
-        renderDayPanel();
-        updateSubBarAndChrome();
-      });
-
-      document.getElementById("waterMinusBtn").addEventListener("click", function () {
-        STORE.updateDayState(currentDateKey(), function (d) { d.waterCups = Math.max(0, (d.waterCups || 0) - 1); });
-        emitSound("remove");
-        renderDayPanel();
-        updateSubBarAndChrome();
+      document.querySelectorAll("#waterSegments .water-seg").forEach(function (seg) {
+        seg.addEventListener("click", function () {
+          var segL = parseFloat(seg.getAttribute("data-liters")) || 0.5;
+          var targetCups = Math.round((segL * 1000) / 250);
+          var key = currentDateKey();
+          var curCups = STORE.getDayState(key).waterCups || 0;
+          var nextCups = (curCups === targetCups) ? Math.max(0, targetCups - WATER_STEP_CUPS) : targetCups;
+          STORE.updateDayState(key, function (d) { d.waterCups = nextCups; });
+          emitSound(nextCups > curCups ? "add" : "remove");
+          renderAll(null);
+        });
       });
 
       document.getElementById("weightPlusBtn").addEventListener("click", function () {
         STORE.updateDayState(currentDateKey(), function (d) {
           d.balance.weight = Math.min(250, Number(((d.balance.weight || 75) + 0.5).toFixed(1)));
         });
-        renderDayPanel();
+        populateSettingsControls();
       });
 
       document.getElementById("weightMinusBtn").addEventListener("click", function () {
         STORE.updateDayState(currentDateKey(), function (d) {
           d.balance.weight = Math.max(30, Number(((d.balance.weight || 75) - 0.5).toFixed(1)));
         });
-        renderDayPanel();
-      });
-
-      document.getElementById("painRange").addEventListener("input", function (e) {
-        var val = parseInt(e.target.value, 10) || 0;
-        STORE.updateDayState(currentDateKey(), function (d) { d.balance.pain = val; });
-        document.getElementById("painValText").textContent = val + "/10";
+        populateSettingsControls();
       });
 
       weatherToggleBtnEl.addEventListener("click", function () {
@@ -3031,11 +3258,9 @@
         var next = !Boolean(STORE.getDayState(key).weatherGym);
         STORE.updateDayState(key, { weatherGym: next });
         emitSound("filter", { active: next });
-        var tl = renderAllTimelines();
-        renderWorkoutPanel(tl, "fade");
+        renderAll("fade");
       });
 
-      /* Поставки слушачи */
       document.getElementById("openSettingsBtn").addEventListener("click", function () {
         if (AUDIO) AUDIO.unlockAudio();
         clearResetConfirm();
@@ -3043,7 +3268,13 @@
         openModal("settingsModal");
       });
 
-      document.getElementById("openProInfoBtn").addEventListener("click", function () {
+      document.getElementById("openAboutBtn").addEventListener("click", function () {
+        updateSubBarAndChrome();
+        openModal("aboutModal");
+      });
+
+      document.getElementById("openProFromAboutBtn").addEventListener("click", function () {
+        closeModal("aboutModal");
         populateSettingsControls();
         openModal("proModal");
       });
@@ -3063,21 +3294,6 @@
         showToast(t("settings.diet", null, "Исхрана") + " · " + t("diet." + nextDiet, null, nextDiet));
       });
 
-      document.getElementById("timelinePresetSelect").addEventListener("change", function (e) {
-        var nextPreset = e.target.value;
-        var pObj = CFG.TIMELINE && CFG.TIMELINE.presets && CFG.TIMELINE.presets[nextPreset];
-        if (pObj && pObj.pro && !STORE.can("allTimelinePresets")) {
-          e.target.value = STORE.getProfile().timelinePreset || "eu_16_8";
-          openModal("proModal");
-          return;
-        }
-        STORE.updateProfile({ timelinePreset: nextPreset });
-        emitSound("success");
-        populateSettingsControls();
-        renderAll(null);
-        showToast(t("settings.timeline", null, "16h Распоред") + " · " + t("preset." + nextPreset, null, nextPreset));
-      });
-
       document.getElementById("langSelect").addEventListener("change", function (e) {
         var code = e.target.value;
         STORE.setLang(code).then(function () {
@@ -3091,9 +3307,6 @@
 
       function toggleProBeta(nextPlan) {
         STORE.setBetaPlan(nextPlan);
-        if (!STORE.can("sleepNoise") && AUDIO && AUDIO.isSleepNoisePlaying()) {
-          AUDIO.stopSleepNoise();
-        }
         emitSound("success");
         populateSettingsControls();
         renderAll(null);
@@ -3105,8 +3318,7 @@
       });
 
       document.getElementById("toggleProFromModalBtn").addEventListener("click", function () {
-        var next = STORE.getPlan() === "free" ? "pro" : "free";
-        toggleProBeta(next);
+        toggleProBeta(STORE.getPlan() === "free" ? "pro" : "free");
         closeModal("proModal");
       });
 
@@ -3114,7 +3326,7 @@
         var m = STORE.setSoundMode(e.target.value);
         populateSettingsControls();
         if (AUDIO) AUDIO.playSoundPreview(m);
-        showToast(t("settings.sound", null, "Звук") + " · " + t("sound." + m, null, m));
+        showToast(t("settings.signal", null, "Сигнализација") + " · " + t("sound." + m, null, m));
       });
 
       document.getElementById("toastModeSelect").addEventListener("change", function (e) {
@@ -3135,7 +3347,7 @@
             var url = URL.createObjectURL(blob);
             var a = document.createElement("a");
             a.href = url;
-            a.download = "dneven-ritam-2028-backup-" + STORE.toDateKey(new Date()) + ".json";
+            a.download = "bioday-backup-" + STORE.toDateKey(new Date()) + ".json";
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -3199,7 +3411,7 @@
         showToast(t("toast.resetDone", null, "Програмот е ресетиран"));
       });
 
-      /* Совети за Одмор и сон */
+      /* Контакт */
       function copyTextSafe(text) {
         try {
           var ta = document.createElement("textarea");
@@ -3215,43 +3427,13 @@
         } catch (err) { return false; }
       }
 
-      document.getElementById("openRestTipsBtn").addEventListener("click", function () {
-        var list = (DATA.HINTS && DATA.HINTS.rest) || [];
-        var body = document.getElementById("tipsModalBody");
-        body.innerHTML = "";
-        list.forEach(function (entry) {
-          var row = document.createElement("div");
-          row.className = "tip-item";
-          row.innerHTML =
-            '<span class="tip-ico-box" aria-hidden="true"><i class="fa-solid ' + (entry.icon || "fa-lightbulb") + '"></i></span>' +
-            '<span class="tip-text"></span>';
-          row.querySelector(".tip-text").textContent = entry.text || "";
-          body.appendChild(row);
-        });
-        openModal("tipsModal");
-      });
-
-      document.getElementById("tipsShareBtn").addEventListener("click", function () {
-        var list = (DATA.HINTS && DATA.HINTS.rest) || [];
-        var txt = t("rest.tipsTitle", null, "Совети · Одмор и сон") + ":\n" +
-          list.map(function (x, i) { return (i + 1) + ". " + x.text; }).join("\n");
-        if (navigator.share) {
-          emitSound("success");
-          navigator.share({ title: t("rest.tipsTitle", null, "Совети"), text: txt }).catch(function () {});
-        } else if (copyTextSafe(txt)) {
-          emitSound("success");
-          showToast(t("toast.copied", null, "Копирано"));
-        }
-      });
-
-      /* Контакт (Web3Forms ако има accessKey · инаку Viber / Сподели fallback) */
       document.getElementById("openContactBtn").addEventListener("click", function () { openModal("contactModal"); });
 
       function buildContactText() {
         var name = document.getElementById("contactNameInput").value.trim();
         var msg = document.getElementById("contactMsgText").value.trim();
         if (!msg) return "";
-        return (name ? ("КОНТАКТ (" + name + "):\n") : "КОНТАКТ:\n") + msg;
+        return (name ? ("BIODAY КОНТАКТ (" + name + "):\n") : "BIODAY КОНТАКТ:\n") + msg;
       }
 
       document.getElementById("contactShareBtn").addEventListener("click", function () {
@@ -3259,7 +3441,7 @@
         if (!txt) { emitSound("error"); showToast(t("toast.enterMessage", null, "Внеси порака"), true); return; }
         if (navigator.share) {
           emitSound("success");
-          navigator.share({ title: t("contact.title", null, "Контакт"), text: txt }).catch(function () {});
+          navigator.share({ title: "BioDay", text: txt }).catch(function () {});
         } else if (copyTextSafe(txt)) {
           emitSound("success");
           showToast(t("toast.copied", null, "Копирано"));
@@ -3278,11 +3460,10 @@
             headers: { "Content-Type": "application/json", "Accept": "application/json" },
             body: JSON.stringify({
               access_key: contactCfg.accessKey,
-              name: name || "Дневен ритам корисник",
+              name: name || "BioDay корисник",
               message: msg,
-              app_version: (CFG.APP && CFG.APP.version) || "2028",
               diet: STORE.getDietId(),
-              lang: STORE.getLang()
+              lang: currentLangCode()
             })
           }).then(function (r) { return r.json(); }).then(function (res) {
             if (res && res.success) {
@@ -3301,13 +3482,11 @@
           return;
         }
 
-        /* Локален fallback преку Viber */
         emitSound("success");
         var viberPrefix = (CFG.APP && CFG.APP.viberUrlPrefix) || "viber://forward?text=";
         window.location.href = viberPrefix + encodeURIComponent(H.toViberCompact(buildContactText()));
       });
 
-      /* Тастатура: Escape затвора модали/тоаст · ← → менува ден */
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") {
           var openModals = document.querySelectorAll(".modal-backdrop.is-open");
@@ -3325,7 +3504,7 @@
       });
 
       /* =====================================================================
-         10. ГЛАВЕН РЕНДЕР, АВТО-ОСВЕЖУВАЊЕ НА ПОЛНОЌ И ИНИЦИЈАЛИЗАЦИЈА
+         11. ГЛАВЕН РЕНДЕР И ИНИЦИЈАЛИЗАЦИЈА
          ===================================================================== */
       function refreshWindowIfMidnight() {
         var todayKey = STORE.toDateKey(new Date());
@@ -3349,15 +3528,13 @@
         activeDayPillEl.querySelector("span").textContent = plan.fullName;
 
         renderScrubber();
-        var tlModel = renderAllTimelines();
-        renderDayPanel();
-        renderFoodPanel(tlModel, animDir);
-        renderWorkoutPanel(tlModel, animDir);
-        renderRestPanel(tlModel);
+        var tl = renderAllTimelines();
+        renderDayPanel(tl, animDir);
+        renderFoodPanel(tl, animDir);
+        renderWorkoutPanel(tl, animDir);
         updateSubBarAndChrome();
       }
 
-      /* Жива синхронизација меѓу табови и при враќање назад */
       STORE.subscribe(function (_st, reason) {
         if (reason === "storage") {
           renderAll(null);
@@ -3386,10 +3563,9 @@
 
       setInterval(function () {
         if (refreshWindowIfMidnight()) { renderAll(null); return; }
-        renderAllTimelines();
+        renderAll(null);
       }, 60000);
 
-      /* Иницијално стартување со избраниот јазик */
       var startLang = STORE.getLang();
       var boot = function () {
         applyStaticTranslations();

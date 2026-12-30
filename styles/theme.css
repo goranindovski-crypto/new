@@ -1,5 +1,5 @@
 /* =========================================================================
-styles/theme.css — ЗАЕДНИЧКИ ДИЗАЈН-СИСТЕМ (Дневен ритам · 2028 / V4)
+styles/theme.css — ЗАЕДНИЧКИ ДИЗАЈН-СИСТЕМ (BioDay)
 • 1 централен фајл за сите страници: index, market, recipes, exercises, help, privacy
 • Варијанта 3: 5px L-акцент (горе + лево) · 4 цилиндар-бои + Маркет црвена
 • Ink (#373737) текст на неактивни копчиња + обоени икони · WCAG AA контраст
@@ -112,26 +112,46 @@ styles/theme.css — ЗАЕДНИЧКИ ДИЗАЈН-СИСТЕМ (Дневен 
 --physio-color: #15803d;
 --physio-bg: #dcfce7;
 
-/* Пастелни бои по тип на ден (Посно · Риба · Јајца · Месо) */
---vegan-color: #29892c;
---vegan-soft: #dcfce7;
---vegan-border: #86efac;
---vegan-text: #15803d;
+/* Заклучена BioDay палета (Животинско · Морско · Посно · Слабеење + Штит/OFF) */
+--vegan-color: #0e863a;
+--vegan-border-on: #0c7131;
+--vegan-soft: #ddeee3;
+--vegan-border: #9accac;
+--vegan-text: #0b682d;
 
---sea-color: #0891b2;
---sea-soft: #e0f2fe;
---sea-border: #7dd3fc;
---sea-text: #0e7490;
+--sea-color: #0886af;
+--sea-border-on: #077193;
+--sea-soft: #dceef4;
+--sea-border: #97ccdd;
+--sea-text: #066888;
 
---egg-color: #e37a32;
---egg-soft: #ffedd5;
---egg-border: #fdba74;
---egg-text: #c2410c;
+--animal-color: #b85d00;
+--animal-border-on: #9a4e00;
+--animal-soft: #f5e8db;
+--animal-border: #e1bb94;
+--animal-text: #904900;
 
---meat-color: #b91c1c;
---meat-soft: #fee2e2;
---meat-border: #fca5a5;
---meat-text: #991b1b;
+--egg-color: var(--animal-color);
+--egg-soft: var(--animal-soft);
+--egg-border: var(--animal-border);
+--egg-text: var(--animal-text);
+
+--meat-color: var(--animal-color);
+--meat-soft: var(--animal-soft);
+--meat-border: var(--animal-border);
+--meat-text: var(--animal-text);
+
+--slim-color: #be4e88;
+--slim-border-on: #a04272;
+--slim-soft: #f6e6ee;
+--slim-border: #e4b5cd;
+--slim-text: #943d6a;
+
+--diet-off-bg: #f8fafc;
+--diet-off-border: #cbd5e1;
+--diet-off-text: #475569;
+--shield-bg: #dc2626;
+--shield-off-bg: #94a3b8;
 
 /* 16h скала (ден / вечер) */
 --am-color: #0284c7;
@@ -412,6 +432,73 @@ transform: scale(0.96);
 .ctx-btn--weather:hover { background: var(--outdoor-bg); border-color: #60a5fa; }
 .ctx-btn--weather.is-gym i { color: var(--gym-color); }
 .ctx-btn--weather.is-gym:hover { background: var(--purple-soft); border-color: #c084fc; }
+
+/* Унифицирано копче Диета + Штит (recipes.html & market.html · ON по дифолт) */
+.diet-filter-btn {
+position: relative;
+appearance: none;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 6px;
+height: var(--btn-height);
+padding: 0 11px;
+border-radius: var(--btn-radius);
+border: 1.5px solid var(--diet-off-border);
+background: var(--diet-off-bg);
+color: var(--diet-off-text);
+font-family: inherit;
+font-size: 13px;
+font-weight: 800;
+line-height: 1;
+text-decoration: none;
+white-space: nowrap;
+flex-shrink: 0;
+cursor: pointer;
+box-shadow: var(--btn-shadow);
+transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+-webkit-tap-highlight-color: transparent;
+}
+
+.diet-filter-btn:active { transform: scale(0.96); }
+.diet-filter-btn > i { font-size: 13px; flex-shrink: 0; }
+
+.diet-filter-btn.is-off {
+background: var(--diet-off-bg);
+border-color: var(--diet-off-border);
+color: var(--diet-off-text);
+}
+.diet-filter-btn.is-off.diet-bal  > i { color: var(--animal-color); }
+.diet-filter-btn.is-off.diet-med  > i { color: var(--sea-color); }
+.diet-filter-btn.is-off.diet-veg  > i { color: var(--vegan-color); }
+.diet-filter-btn.is-off.diet-slim > i { color: var(--slim-color); }
+
+.diet-filter-btn.is-on { color: #ffffff; }
+.diet-filter-btn.is-on > i { color: #ffffff; }
+.diet-filter-btn.is-on.diet-bal  { background: var(--animal-color); border-color: var(--animal-border-on); }
+.diet-filter-btn.is-on.diet-med  { background: var(--sea-color);    border-color: var(--sea-border-on); }
+.diet-filter-btn.is-on.diet-veg  { background: var(--vegan-color);  border-color: var(--vegan-border-on); }
+.diet-filter-btn.is-on.diet-slim { background: var(--slim-color);   border-color: var(--slim-border-on); }
+
+.diet-shield {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: 19px;
+height: 19px;
+border-radius: 999px;
+background: var(--shield-bg);
+color: #ffffff;
+font-size: 9.5px;
+border: 1.5px solid #ffffff;
+margin-left: 1px;
+flex-shrink: 0;
+pointer-events: none;
+}
+
+.diet-filter-btn.is-off .diet-shield {
+background: var(--shield-off-bg);
+}
 
 /* PRO ознаки, заклучени копчиња (+ Ново / ✏️ Уреди / ↻ Замени) и беџ за план */
 .mini-edit-btn {
@@ -803,6 +890,7 @@ min-width: 0;
 .foot-btn {
 appearance: none;
 display: inline-flex;
+text-decoration: none;
 align-items: center;
 justify-content: center;
 gap: 6px;
@@ -888,6 +976,7 @@ margin: 0;
 .ic-sea     { background: var(--sea-soft); color: var(--sea-text); }
 .ic-egg     { background: var(--egg-soft); color: var(--egg-text); }
 .ic-meat    { background: var(--meat-soft); color: var(--meat-text); }
+.ic-slim    { background: var(--slim-soft); color: var(--slim-text); }
 
 /* =========================================================================
 7. TOP SHEET ПРОЗОРЦИ (ПОСТАВКИ · PRO · КОНТАКТ · ПРАТИ · СОВЕТИ · УРЕДИ)
@@ -1299,6 +1388,19 @@ body { padding: 6px 8px 12px; }
 .header-btn,
 .ctx-btn,
 .filter-btn { height: var(--btn-height-mob); padding: 0 9px; font-size: 13px; gap: 4px; }
+.diet-filter-btn { height: var(--btn-height-mob); font-size: 13px; }
+.diet-filter-btn.is-icon-mob { width: var(--btn-height-mob); padding: 0; gap: 0; }
+.diet-filter-btn.is-icon-mob .diet-filter-label { display: none; }
+.diet-filter-btn.is-icon-mob > i { font-size: 14px; }
+.diet-filter-btn.is-icon-mob .diet-shield {
+position: absolute;
+top: -6px;
+right: -6px;
+width: 17px;
+height: 17px;
+margin-left: 0;
+font-size: 8.5px;
+}
 
 .app-timer-bar { padding: 7px 10px; gap: 6px; }
 .timer-info { gap: 5px; }
